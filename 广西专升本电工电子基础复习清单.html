@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广西专升本 · 电工电子基础复习清单</title>
+<style>
+  :root{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#2F8F83; --accent-soft:rgba(148,212,208,0.24);
+    --soft-teal:#94D4D0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+  header{padding:20px 0 12px;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+  .meta{font-size:13px;color:var(--sub);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:#1F6B62;}
+  .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+  .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;}
+  .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(148,212,208,0.16);}
+  .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+  .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+  .chap{flex:1 1 280px;min-width:0;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+  .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+  .arrow{color:var(--soft-teal);font-size:16px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12px;}
+  .table-scroll{overflow-x:auto;}
+  ol.prin{margin:0;padding-left:20px;font-size:13px;}
+  ol.prin li{margin:8px 0;}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(148,212,208,0.16);border-radius:12px;}
+  .check input{width:22px;height:22px;accent-color:var(--accent);}
+  .check .label{font-size:13.5px;font-weight:600;}
+  .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+  .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+  .kpi .num{font-size:18px;font-weight:700;}
+  .kpi .lab{font-size:11.5px;color:var(--sub);}
+  .daylist{display:flex;flex-direction:column;gap:8px;}
+  .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+  .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+  .day .body{flex:1;min-width:0;}
+  .day .tag{display:inline-block;font-size:10.5px;color:#1F6B62;background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+  .day .task{font-size:12.5px;}
+  .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+  .weight-name{flex:0 0 124px;font-size:12.5px;}
+  .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+  .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+  .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+  .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+  .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(148,212,208,0.16);}
+  .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+  .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+  .day{align-items:center;}
+  .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+  .day.done .task{color:var(--sub);text-decoration:line-through;}
+  .day.done .pass{color:var(--sub);}
+  .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 电工电子基础复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· 电工电子技术基础部分｜与数学并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">电工电子技术基础（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">10 个模块</div><div class="lab">电路 → 电子 → 数字逻辑</div></div>
+      <div><div class="num">四类题型</div><div class="lab">单选 · 判断 · 填空 · 应用</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；电工电子基础在其中占 100 分。大纲未单独拆分电工部分题量，以合卷实际为准。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（与数学并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（42 天）</h3>
+        <p>主教材逐节过 + 吃透例题；概念懂、定律会列、基础题算对。按下面 10 个模块分配天数，每模块最后一天复盘+小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 25 天）</h3>
+        <p>按模块专题刷题；补电路计算与运放分析题型，练应用题写全步骤，错题回炉。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>大类模拟卷 / 往届题掐表做；查漏补缺、错题清零，概念本和公式反复回看。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 十模块地图 -->
+  <section class="card">
+    <h2>三、考纲 10 模块 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 电路基本概念<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">电流 / 电压 / 电位 / 电功率</span>
+          <span class="chip">理想电压源 · 电流源特性</span>
+          <span class="chip">万用表测电阻·电压·电流</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 直流电路<span class="tag-days">8 天 · 计算重头</span></h2>
+        <div>
+          <span class="chip">电阻串 / 并联分析</span>
+          <span class="chip">基尔霍夫 KCL / KVL</span>
+          <span class="chip">叠加定理</span>
+          <span class="chip gray">了解：戴维南定理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 单相正弦交流电路<span class="tag-days">6 天</span></h2>
+        <div>
+          <span class="chip">正弦三要素（幅值/频率/初相）</span>
+          <span class="chip">正弦波形分析</span>
+          <span class="chip">电容·伏安关系·容抗</span>
+          <span class="chip">电感·伏安关系·感抗</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 动态电路<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">RC / RL 充放电规律</span>
+          <span class="chip">时间常数 τ 概念</span>
+          <span class="chip">换路定律</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 二极管与直流稳压电源<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">半导体·二极管基础</span>
+          <span class="chip">二极管测量</span>
+          <span class="chip">二极管简单应用电路</span>
+          <span class="chip">线性直流稳压电源分析</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 三极管电路<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">三极管基本知识</span>
+          <span class="chip">三极管测量</span>
+          <span class="chip">开关电路分析</span>
+          <span class="chip">共射 / 共集放大电路</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑦ 运算放大器电路<span class="tag-days">5 天 · 应用题主战场</span></h2>
+        <div>
+          <span class="chip">理想运放：虚短·虚断</span>
+          <span class="chip">非线性：电压比较器</span>
+          <span class="chip">同相 / 反相放大器</span>
+          <span class="chip">加法器·减法器·差动放大器</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑧ 逻辑代数与门电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">逻辑代数基础（与/或/非）</span>
+          <span class="chip">常用逻辑门电路</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑨ 组合逻辑电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">简单组合电路分析</span>
+          <span class="chip">简单组合电路设计</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑩ 时序逻辑电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">RS / JK / D 触发器</span>
+          <span class="chip">简单时序电路分析</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 考点权重参考 -->
+  <section class="card">
+    <h2>四、各模块考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;">官方大纲只公布电工电子基础 100 分和合卷题型，<b>未拆分各模块分值</b>。以下占比按大纲“掌握 / 了解”层级与题型示例（填空考并联电阻、应用考运放、选择考三极管状态）估算，<b>仅供排复习优先级，不是官方分值</b>。</div>
+    <div class="weight-sum">
+      <div><div class="num">约 48%</div><div class="lab">电路部分：① ② ③ ④</div></div>
+      <div><div class="num">约 38%</div><div class="lab">模拟电子：⑤ ⑥ ⑦</div></div>
+      <div><div class="num">约 14%</div><div class="lab">数字逻辑：⑧ ⑨ ⑩</div></div>
+    </div>
+
+    <div class="weight-row"><div class="weight-name">② 直流电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:20%;"></div></div><div class="weight-val">约20分 · 计算</div></div>
+    <div class="weight-row"><div class="weight-name">⑦ 运算放大器</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%;"></div></div><div class="weight-val">约16分 · 应用</div></div>
+    <div class="weight-row"><div class="weight-name">③ 单相交流电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%;"></div></div><div class="weight-val">约12分 · 概念</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 三极管电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%;"></div></div><div class="weight-val">约12分 · 分析</div></div>
+    <div class="weight-row"><div class="weight-name">① 电路基本概念</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%;"></div></div><div class="weight-val">约10分 · 基础</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 二极管·稳压电源</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%;"></div></div><div class="weight-val">约10分 · 分析</div></div>
+    <div class="weight-row"><div class="weight-name">⑨ 组合逻辑电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:8%;"></div></div><div class="weight-val">约8分 · 设计</div></div>
+    <div class="weight-row"><div class="weight-name">④ 动态电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6%;"></div></div><div class="weight-val">约6分 · 概念</div></div>
+    <div class="weight-row"><div class="weight-name">⑧ 逻辑代数·门电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:4%;"></div></div><div class="weight-val">约4分 · 辨识</div></div>
+    <div class="weight-row"><div class="weight-name">⑩ 时序逻辑电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:2%;"></div></div><div class="weight-val">约2分 · 了解</div></div>
+    <div class="note">优先级建议：先吃透 ② 直流电路和 ⑦ 运放（合计约 36 分），再补 ③⑥⑤，最后过 ⑧⑨⑩ 数字逻辑；④ 动态电路抓概念即可。</div>
+  </section>
+
+  <!-- 42天逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 42 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：概念过一遍 → 做对应例题与小节练习 → 复盘错题。过关标准达不到就隔天补，不硬赶进度。</div>
+    <div class="day-progress" id="dayProgress"></div>
+    <div class="daylist" id="dayList">
+      <div class="day"><div class="no">D1</div><div class="body"><div class="task">清单加载中…</div></div></div>
+    </div>
+  </section>
+
+  <!-- 每日循环 -->
+  <section class="card">
+    <h2>六、每天固定循环</h2>
+    <div class="flow">
+      <div class="step">晨读默写 10 分钟<span>翻概念本、默写当天公式定律</span></div>
+      <div class="arrow">→</div>
+      <div class="step">章节学习 + 例题 1.5–2 小时<span>跟教材 / 视频，弄懂再做</span></div>
+      <div class="arrow">→</div>
+      <div class="step">当日小节练习<span>不翻书，独立完成</span></div>
+      <div class="arrow">→</div>
+      <div class="step">错题复盘 20 分钟<span>记题目 + 错因 + 正解步骤</span></div>
+    </div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>资料</th><th>怎么用</th><th>取舍提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主教材（主线）</td>
+            <td>高教社《电工学（第八版）上册·电工技术》（秦曾煌 / 姜三勇）＋ 下册《电子技术》</td>
+            <td>电路部分看上卷，二极管/三极管/运放看下卷；对照考纲章节选读</td>
+            <td>非电类少学时版本，难度友好；考纲不涉及的章节跳过</td>
+          </tr>
+          <tr>
+            <td>配套习题</td>
+            <td>教材章后习题（选择 / 基本题 / 拓宽题分层）</td>
+            <td>先做基本题打基础，拓宽题量力而行</td>
+            <td>例题务必先盖住答案自己做一遍</td>
+          </tr>
+          <tr>
+            <td>本地刷题</td>
+            <td>广西专升本电子信息大类电工电子模拟卷（刷题小程序 / 机构题库）</td>
+            <td>强化阶段按套卷掐表练，重点做电路计算与运放分析</td>
+            <td>选“电子与信息大类”对应题库，别刷成装备制造/能源动力卷</td>
+          </tr>
+          <tr>
+            <td>真题 / 模拟卷</td>
+            <td>广西专升本电子信息大类电工电子往届题、模拟卷</td>
+            <td>冲刺阶段成套复盘，至少二刷错题</td>
+            <td>应用题按步骤给分，过程写全</td>
+          </tr>
+          <tr>
+            <td>概念 / 公式本（自制·最高频）</td>
+            <td>自整理：基本定律、串并联公式、三要素、容抗感抗、运放增益公式、门电路逻辑</td>
+            <td>每天早晚各翻一遍，晨读默写</td>
+            <td>自己抄一遍记得最牢，不用另买厚手册</td>
+          </tr>
+          <tr>
+            <td>视频课（补差）</td>
+            <td>B站 / 机构电工电子基础课，只跟考纲对应章节</td>
+            <td>教材卡壳时看讲解；听不懂就换老师</td>
+            <td>只补卡点章节，别全程刷视频当学习</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 硬原则 -->
+  <section class="card">
+    <h2>八、几条硬原则</h2>
+    <ol class="prin">
+      <li><b>顺序不能跳：</b>电路概念 → 直流 → 交流 → 动态 → 二极管 → 三极管 → 运放 → 逻辑代数 → 组合逻辑 → 时序逻辑。直流电路是后面所有计算的地基。</li>
+      <li><b>先抓“掌握”层级：</b>大纲标“掌握”的是选择、填空、应用题主战场；标“了解”的记结论和套路即可，别陷在推导里。</li>
+      <li><b>电路题靠方法：</b>KCL/KVL 列方程、串并联逐步化简、运放套增益公式，步骤写全、别跳步，做不完也拿过程分。</li>
+      <li><b>错题本记三样：</b>原题、错因（公式记错 / 方法选错 / 计算粗心）、正确步骤；每天复盘前一天错题，比刷新题重要。</li>
+      <li><b>注意大类边界：</b>本清单按电子与信息大类大纲整理；若你报考装备制造或能源动力大类，电机控制等章节以对应大类大纲为准。</li>
+    </ol>
+    <div class="note">大纲依据：广西招生考试院《广西普通高等教育专升本考试大纲与说明（电子与信息大类）（2027 年版）》；教材信息来自高等教育出版社图书目录。</div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  try{
+    var KEY = "zsb_ee_checkins";
+    var box = document.getElementById("todayCheck");
+    var stats = document.getElementById("stats");
+    function today(){
+      var d = new Date();
+      return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; }
+    }
+    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function streak(arr){
+      var set = {}; arr.forEach(function(x){set[x]=1;});
+      var n=0, d=new Date();
+      if(!set[today()]){ d.setDate(d.getDate()-1); }
+      while(set[d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")]){
+        n++; d.setDate(d.getDate()-1);
+      }
+      return n;
+    }
+    var arr = load();
+    var t = today();
+    if(arr.indexOf(t)>=0){ box.checked = true; }
+    function render(){
+      var a = load();
+      stats.innerHTML = "累计打卡 "+a.length+" 天<br>连续 "+streak(a)+" 天";
+    }
+    box.addEventListener("change", function(){
+      var a = load();
+      if(box.checked){ if(a.indexOf(t)<0) a.push(t); }
+      else{ a = a.filter(function(x){return x!==t;}); }
+      save(a); render();
+    });
+    render();
+  }catch(e){
+    var s=document.getElementById("stats");
+    if(s){ s.textContent="打卡记录需在浏览器本地保存"; }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  try{
+    var data=[
+      ["D1","①电路概念","电流、电压、电位、电功率的定义与参考方向","会判断参考方向，算功率正负"],
+      ["D2","①电路概念","理想电压源、理想电流源的特性","能区分两类电源模型"],
+      ["D3","①电路概念","万用表测量电阻、电压、电流","掌握挡位选择与读数方法"],
+      ["D4","①电路概念","第一章复盘：物理量 + 电源 + 仪表综合小题","错题重做 + 基础小测"],
+      ["D5","②直流电路","电阻串联电路分析与等效电阻","会算串联总电阻与分压"],
+      ["D6","②直流电路","电阻并联电路分析与等效电阻","会算并联总电阻与分流"],
+      ["D7","②直流电路","混联电阻电路化简","能逐步化简求等效电阻"],
+      ["D8","②直流电路","基尔霍夫电流定律 KCL","会列节点电流方程"],
+      ["D9","②直流电路","基尔霍夫电压定律 KVL","会列回路电压方程、判电压升降正负"],
+      ["D10","②直流电路","KCL / KVL 综合求解支路电流电压","独立完成基础支路法题"],
+      ["D11","②直流电路","叠加定理","了解原理，会用叠加求简单电路"],
+      ["D12","②直流电路","戴维南定理；本章复盘","了解等效思路，会求简单戴维南等效 + 小测"],
+      ["D13","③交流电路","正弦交流电三要素（幅值 / 频率 / 初相）","会从波形读出三要素"],
+      ["D14","③交流电路","正弦交流电波形分析","会判相位、对应瞬时值"],
+      ["D15","③交流电路","电容伏安关系；容抗概念","理解电容在交流中的作用"],
+      ["D16","③交流电路","电感伏安关系；感抗概念","理解电感在交流中的作用"],
+      ["D17","③交流电路","R / L / C 单一参数交流电路电压电流关系","会定性比较相位关系"],
+      ["D18","③交流电路","第三章复盘：交流基础题串练","错题重做 + 小测"],
+      ["D19","④动态电路","RC、RL 电路充电规律","会画充电过程趋势"],
+      ["D20","④动态电路","RC、RL 电路放电规律","会画放电过程趋势"],
+      ["D21","④动态电路","时间常数概念","会用 τ=RC / L/R 比较充放电快慢"],
+      ["D22","④动态电路","换路定律；第四章复盘","会用换路定律定初始值 + 小测"],
+      ["D23","⑤二极管","半导体及二极管基本知识","认识 PN 结与单向导电性"],
+      ["D24","⑤二极管","二极管测量（万用表）","会判二极管好坏与极性"],
+      ["D25","⑤二极管","二极管简单应用电路分析（整流 / 限幅 / 稳压）","会读简单应用电路"],
+      ["D26","⑤二极管","线性直流稳压电源电路分析；本章复盘","认识整流-滤波-稳压链条 + 小测"],
+      ["D27","⑥三极管","三极管基本知识（结构 / 类型 / 电流放大作用）","认识 NPN / PNP"],
+      ["D28","⑥三极管","三极管测量（万用表判极性、好坏）","会测管脚与判别好坏"],
+      ["D29","⑥三极管","三极管放大 / 饱和 / 截止三种工作状态判断","会由各极电位判工作状态"],
+      ["D30","⑥三极管","三极管开关电路分析","理解饱和-截止对应开关通断"],
+      ["D31","⑥三极管","共发射极、共集电极放大电路；本章复盘","认得两种组态 + 小测"],
+      ["D32","⑦运放电路","运算放大器基本知识（虚短 · 虚断）","记住两个分析依据"],
+      ["D33","⑦运放电路","非线性电路：电压比较器分析","会判输出高低电平"],
+      ["D34","⑦运放电路","同相、反相放大器","会算电压放大倍数与反馈电阻"],
+      ["D35","⑦运放电路","加法器、减法器、差动放大器分析","认得典型电路结构"],
+      ["D36","⑦运放电路","运放综合应用题拆解；本章复盘","对照真题示例练读数 + 小测"],
+      ["D37","⑧逻辑基础","逻辑代数基本知识（与 / 或 / 非、基本定律、真值表）","会写基本逻辑式"],
+      ["D38","⑧逻辑基础","逻辑门电路基本知识（常用门符号与功能）","认得各门电路符号"],
+      ["D39","⑨组合逻辑","简单组合逻辑电路分析","会由电路写表达式、列真值表"],
+      ["D40","⑨组合逻辑","简单组合逻辑电路设计；本章复盘","会由功能搭简单组合逻辑"],
+      ["D41","⑩时序逻辑","RS、JK、D 触发器基本知识","认得触发方式与功能"],
+      ["D42","⑩时序逻辑","简单时序逻辑电路分析；基础阶段总复盘","全章错题清零 + 42 天回顾"]
+    ];
+    var DAY_KEY="zsb_ee_day_checks";
+    function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+    function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+    var done=loadDays();
+    var box=document.getElementById("dayList");
+    var prog=document.getElementById("dayProgress");
+    if(!box) return;
+    function renderProg(){
+      if(!prog) return;
+      var n=done.length;
+      prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+    }
+    box.innerHTML=data.map(function(r){
+      var id=r[0], d=done.indexOf(id)>=0;
+      return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+        '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+        '<div class="no">'+id+'</div>'+
+        '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+    }).join("");
+    renderProg();
+    box.addEventListener("change", function(e){
+      var cb=e.target;
+      if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+      var id=cb.getAttribute("data-day");
+      var row=cb.closest(".day");
+      if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+      else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+      saveDays(done); renderProg();
+    });
+  }catch(e){
+    var b=document.getElementById("dayList");
+    if(b){ b.innerHTML='<div class="day"><div class="body"><div class="task">逐日任务加载失败，按上方 10 个模块顺序复习即可。</div></div></div>'; }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广西专升本 · C 语言程序设计复习清单</title>
+<style>
+  :root{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#C2703A; --accent-soft:rgba(232,178,140,0.26);
+    --soft-warm:#E8B28C; --deep:#8A4A22;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+  header{padding:20px 0 12px;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+  .meta{font-size:13px;color:var(--sub);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+  .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+  .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;}
+  .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(232,178,140,0.16);}
+  .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+  .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+  .chap{flex:1 1 280px;min-width:0;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+  .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+  .arrow{color:var(--soft-warm);font-size:16px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12px;}
+  .table-scroll{overflow-x:auto;}
+  ol.prin{margin:0;padding-left:20px;font-size:13px;}
+  ol.prin li{margin:8px 0;}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(232,178,140,0.16);border-radius:12px;}
+  .check input{width:22px;height:22px;accent-color:var(--accent);}
+  .check .label{font-size:13.5px;font-weight:600;}
+  .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+  .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+  .kpi .num{font-size:18px;font-weight:700;}
+  .kpi .lab{font-size:11.5px;color:var(--sub);}
+  .daylist{display:flex;flex-direction:column;gap:8px;}
+  .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+  .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+  .day .body{flex:1;min-width:0;}
+  .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+  .day .task{font-size:12.5px;}
+  .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+  .weight-name{flex:0 0 124px;font-size:12.5px;}
+  .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+  .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+  .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+  .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+  .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(232,178,140,0.16);}
+  .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+  .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+  .day{align-items:center;}
+  .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+  .day.done .task{color:var(--sub);text-decoration:line-through;}
+  .day.done .pass{color:var(--sub);}
+  .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+  .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+  .sample b{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · C 语言程序设计复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· C 语言程序设计部分｜与数学、电工并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">C 语言程序设计（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">10 章</div><div class="lab">基础语法 → 数据组织 → 函数指针</div></div>
+      <div><div class="num">应用 6 题 75 分</div><div class="lab">合卷大题，C 语言必占一道</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；C 语言在其中占 100 分。大纲未单独拆分 C 语言题量，以合卷实际为准。</div>
+    <div class="note">考纲能力倾斜：第 ① 章、第 ⑨ 章、第 ⑩ 章多为"了解"，重在认得语法；<b>顺序 / 选择 / 循环 / 数组 / 函数</b>五章是"掌握"密集区，占分主体，也是唯一能出大题的章节。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（三门并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（36 天）</h3>
+        <p>主教材逐节过，每节必须上机敲一遍；语法会写、程序能跑对。按下面 10 章分配天数，每章最后一天复盘 + 小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 30 天）</h3>
+        <p>按章节专题刷题：读程序写结果、程序填空、改错、手写小算法。重点练"补全函数"类应用题。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>大类模拟卷掐表做；错题清零，语法卡片和代码模板反复默写。</p>
+      </div>
+    </div>
+    <div class="note">每天固定节奏：15 分钟回顾昨天的代码 → 60~90 分钟新内容（边看边敲） → 20 分钟当日小练。**只看不敲等于没学**，C 语言的分数全在手上。</div>
+  </section>
+
+  <!-- 十章地图 -->
+  <section class="card">
+    <h2>三、考纲 10 章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 程序设计和 C 语言<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">C 程序的结构</span>
+          <span class="chip">运行程序的步骤与方法</span>
+          <span class="chip gray">了解：程序与语言概述</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 数据类型及运算<span class="tag-days">4 天 · 易错区</span></h2>
+        <div>
+          <span class="chip">整型 / 字符型 / 浮点型</span>
+          <span class="chip">数据类型的转换</span>
+          <span class="chip gray">了解：常量与变量的定义</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 顺序程序设计<span class="tag-days">3 天</span></h2>
+        <div>
+          <span class="chip">运算符与表达式</span>
+          <span class="chip">基本 C 语句</span>
+          <span class="chip">数据的输入输出</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 选择结构程序设计<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">关系运算符与表达式</span>
+          <span class="chip">逻辑运算符与表达式</span>
+          <span class="chip">if 语句</span>
+          <span class="chip">switch 语句</span>
+          <span class="chip gray">了解：条件运算符</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 循环结构程序设计<span class="tag-days">5 天 · 读程序主战场</span></h2>
+        <div>
+          <span class="chip">while / do-while / for</span>
+          <span class="chip">break 与 continue</span>
+          <span class="chip gray">了解：三种循环异同、循环嵌套</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 数组<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">一维数组的定义与引用</span>
+          <span class="chip">二维数组的定义与引用</span>
+          <span class="chip gray">了解：字符数组</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑦ 函数<span class="tag-days">6 天 · 应用题必考</span></h2>
+        <div>
+          <span class="chip">函数定义与调用</span>
+          <span class="chip">声明与函数原型</span>
+          <span class="chip">数组作为函数参数</span>
+          <span class="chip gray">了解：嵌套与递归、局部全局变量、编译预处理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑧ 指针<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">指针变量的定义与引用</span>
+          <span class="chip">通过指针引用数组</span>
+          <span class="chip gray">了解：指针引用字符串、指向函数的指针</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑨ 建立数据类型<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip gray">了解：结构体、结构体数组</span>
+          <span class="chip gray">了解：共用体、枚举</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑩ 文件<span class="tag-days">1 天</span></h2>
+        <div>
+          <span class="chip gray">了解：文件分类、打开关闭</span>
+          <span class="chip gray">了解：顺序读写、随机读写</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按"掌握"级别加权：函数 6 天、循环与数组各 5 天；第 ⑨⑩ 章考纲全为"了解"，各给 1~2 天认语法即可，别在这里耗时间。</div>
+  </section>
+
+  <!-- 考点权重 -->
+  <section class="card">
+    <h2>四、各章考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">⚠️ 官方只公布三门各 100 分与合卷题型分布，<b>没有</b>公布 C 语言内部各章分值。下面按大纲"掌握 / 了解"层级数量 + 题型示例反推，<b>非官方分值，仅供排优先级</b>。</div>
+
+    <div class="weight-row"><div class="weight-name">① 程序设计和 C 语言</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:4%"></div></div><div class="weight-val">约 4 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 数据类型及运算</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:8%"></div></div><div class="weight-val">约 8 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 顺序程序设计</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">约 12 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 选择结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">约 12 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 循环结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:14%"></div></div><div class="weight-val">约 14 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 数组</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:14%"></div></div><div class="weight-val">约 14 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑦ 函数</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:18%"></div></div><div class="weight-val">约 18 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑧ 指针</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%"></div></div><div class="weight-val">约 10 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑨ 建立数据类型</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:5%"></div></div><div class="weight-val">约 5 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑩ 文件</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:3%"></div></div><div class="weight-val">约 3 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">约 50%</div><div class="lab">基础语法（①~⑤ 章）</div></div>
+      <div><div class="num">约 29%</div><div class="lab">数据组织（⑥⑧⑨ 章）</div></div>
+      <div><div class="num">约 21%</div><div class="lab">函数与文件（⑦⑩ 章）</div></div>
+    </div>
+    <div class="note">排优先级：<b>⑦ 函数 + ⑤ 循环 + ⑥ 数组</b> 三章合计约 46%，时间不够时先保这三章，再做 ④③②，最后补 ⑧ 指针。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 36 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：回顾昨天的代码 → 学当天任务（边看边敲） → 做对应例题与小练 → 记错题。过关标准达不到就隔天补，不硬赶进度。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="dayProgress"></div>
+    <div class="daylist" id="dayList"></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+    <div class="sample"><b>单选</b>｜下列 C 语言变量命名正确的是：A. ser1　B. if　C. 2ban　D. os-3　→ <b>答案 A</b>（不能是关键字 int/if、不能数字开头、不能含减号）</div>
+    <div class="sample"><b>判断</b>｜执行 <code>int n=2025,m=0; m=n++;</code> 后 m 的值为 2026 → <b>错误</b>（n++ 是后置，m 先得 2025，n 才变 2026）</div>
+    <div class="sample"><b>填空</b>｜执行 <code>int a[5]={6,9,12,15,18};</code> 后 a[0]+a[3] 的值 → <b>21</b>（6 + 15）</div>
+    <div class="sample"><b>应用（15 分，5 空）</b>｜9 名裁判评分，去掉一个最高分和一个最低分，余下 7 个求和作为最终得分，补全程序。考点全在 ⑦ 函数 + ⑥ 数组：①调用时传数组名 <code>scores</code>　②输出变量 <code>result</code>　③函数返回类型与名字 <code>double calcScore</code>　④更新最大值 <code>max=scores[i]</code>　⑤返回 <code>sum-max-min</code></div>
+    <div class="note">注意这题三个隐藏坑：<b>①</b> 函数原型声明与定义必须一致；<b>②</b> 循环里 max/min 初始化为 scores[0]，所以 7 个求和要靠 sum-max-min 扣掉；<b>③</b> 数组作参数传的是地址，函数内能直接改原数组。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>主教材</b></td><td>谭浩强《C 程序设计（第五版）》清华大学出版社（考纲章节名与本书目录几乎一一对应，第 1~10 章正好覆盖考纲 10 章）</td><td>按天读对应小节，例题必须自己敲一遍</td></tr>
+        <tr><td><b>配套题册</b></td><td>该书同步辅导 / 习题解答，或高教社《广西普通高等教育专升本考试复习指导》系列中 C 语言分册</td><td>每天做 5~10 道选择 + 1 道读程序</td></tr>
+        <tr><td><b>真题</b></td><td>近 3~5 年广西专升本电子与信息大类真题中的 C 语言部分（合卷里的单选、判断、填空、应用）</td><td>强化阶段按题型分类刷，冲刺阶段整套掐表</td></tr>
+        <tr><td><b>上机环境</b></td><td>Dev-C++ / Code::Blocks / VS Code + MinGW 任选一个，装好能编译运行</td><td>每天至少敲 1 个完整程序，不敲不算学完</td></tr>
+        <tr><td><b>自制语法卡</b></td><td>A4 一页：printf/scanf 格式符、运算符优先级表、数组/函数/指针三段代码模板</td><td>早晚各看 5 分钟，考前只看这张</td></tr>
+        <tr><td><b>错题本</b></td><td>只记"错因 + 正确写法"，抄整题没用</td><td>每周日回看一遍，重复错的标红</td></tr>
+      </table>
+    </div>
+    <div class="note">教材不必买多，一本主教材 + 一本题册 + 真题足够。C 语言最怕"看懂了但写不出"，所有资料的使用原则都是：<b>看一段，合上，自己敲出来。</b></div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>不跳章。</b>按 ①→⑩ 顺序走，前一天过关标准没过，就不进下一天。跳着学后面全是漏洞。</li>
+      <li><b>只认手上功夫。</b>每个程序至少手敲一遍、跑通一遍；纸上再默写一遍 main 框架。</li>
+      <li><b>读程序题按行推。</b>遇到 for/while 就在纸上画变量表，逐行写 i、sum 的值，不要凭感觉猜结果。</li>
+      <li><b>错题只记错因。</b>例如"m=n++ 又搞反了"，一句话即可，别抄题。</li>
+      <li><b>三门并行不偏科。</b>数学、电工、C 语言各占固定时段；单科突击会让合卷另一门崩盘。</li>
+      <li><b>大题模板化。</b>数组求和/最值、函数传数组、循环嵌套这三类各背一个模板，考试直接套。</li>
+      <li><b>每天留 15 分钟回顾。</b>先看昨天写的代码，再学新的，否则一周后全忘。</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var KEY="zsb_clang_checkins";
+  var box=document.getElementById("todayCheck");
+  var st=document.getElementById("stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var data=[
+    ["D1","①基础","C 语言程序结构（#include、main、语句、注释、花括号）","能不看书画出最小程序框架"],
+    ["D2","①基础","编辑—编译—连接—运行四步；装好环境跑通第一个程序","能独立建文件、编译、运行"],
+    ["D3","②数据类型","常量与变量、标识符命名规则、关键字","会正确命名（数字不开头、不用关键字）"],
+    ["D4","②数据类型","整型 int/short/long、字符型 char、浮点型 float/double 的定义与使用","会按需求选类型并正确输出"],
+    ["D5","②数据类型","数据类型转换：自动转换与强制转换","会算混合运算的结果类型"],
+    ["D6","②数据类型","算术、赋值、自增自减、优先级；本章复盘","会算 a++ 与 ++a 的区别 + 小测"],
+    ["D7","③顺序结构","基本 C 语句、赋值语句、复合语句","会写顺序执行的程序"],
+    ["D8","③顺序结构","printf 格式控制（%d %c %f %.2f %s）与转义字符","能按规定格式输出结果"],
+    ["D9","③顺序结构","scanf 输入、& 地址符、格式匹配常见错误；本章复盘","能写输入—计算—输出三件套 + 小测"],
+    ["D10","④选择结构","关系运算符与关系表达式","会写条件表达式并判真假"],
+    ["D11","④选择结构","逻辑运算符与逻辑表达式（&& || !、短路特性）","会算短路求值结果"],
+    ["D12","④选择结构","if / if-else / if-else if-else 多分支","能把分段函数写成 if 结构"],
+    ["D13","④选择结构","switch 语句与 break 作用；条件运算符（了解）；本章复盘","会写菜单式分支 + 小测"],
+    ["D14","⑤循环结构","while 循环：条件、循环体、死循环防范","会写不定次数的循环"],
+    ["D15","⑤循环结构","do-while 循环，与 while 的区别（先执行后判断）","能说清两者何时结果不同"],
+    ["D16","⑤循环结构","for 循环三个表达式的执行顺序、循环次数的推算","会手推循环次数与终值"],
+    ["D17","⑤循环结构","break 与 continue 的区别","会说清跳出整个循环 vs 本次"],
+    ["D18","⑤循环结构","循环嵌套：九九乘法表、图形打印；本章复盘","会写双重循环 + 小测"],
+    ["D19","⑥数组","一维数组定义、初始化、引用、遍历","会求数组和、均值、最值"],
+    ["D20","⑥数组","一维数组典型算法：冒泡排序、选择排序、顺序查找","能默写冒泡排序"],
+    ["D21","⑥数组","二维数组定义、初始化、按行遍历","会做矩阵输入输出与转置"],
+    ["D22","⑥数组","字符数组与字符串、'\0' 结束标志、常用字符串处理","会用字符数组存字符串并输出"],
+    ["D23","⑥数组","数组综合小练（计数、去重、逆序）；本章复盘","能独立写数组统计类程序 + 小测"],
+    ["D24","⑦函数","函数定义、调用、返回值、返回类型","会把一段代码拆成函数"],
+    ["D25","⑦函数","函数声明与函数原型、形参与实参、值传递","理解参数单向传递"],
+    ["D26","⑦函数","数组作为函数参数（传的是地址，能改原数组）","会写「数组进、结果出」的函数"],
+    ["D27","⑦函数","局部变量与全局变量、作用域；#define 与 #include（了解）","能说清变量的可见范围"],
+    ["D28","⑦函数","递归与嵌套调用（了解，认得阶乘/斐波那契）；本章复盘","认得递归写法 + 小测"],
+    ["D29","⑦函数","应用题专项：读程序补全函数（对照考纲裁判评分题）","能按题意补对 5 个空"],
+    ["D30","⑧指针","指针变量的定义、取地址 & 与解引用 *","会画变量与地址的对应图"],
+    ["D31","⑧指针","指针与一维数组：a[i] 与 *(a+i) 等价、指针遍历","会用指针遍历并输出数组"],
+    ["D32","⑧指针","指针作函数参数：交换两数、数组排序","能默写指针版 swap"],
+    ["D33","⑧指针","指针引用字符串、指向函数的指针（了解）；本章复盘","认得常见指针声明 + 小测"],
+    ["D34","⑨自定义类型","结构体定义、引用、结构体数组（了解）","会定义存学生信息的结构体"],
+    ["D35","⑨自定义类型","共用体与枚举（了解）","认得语法与适用场景"],
+    ["D36","⑩文件","文件打开关闭、顺序读写、随机读写（了解）；基础阶段总复盘","认得 fopen/fclose/fscanf/fprintf + 36 天回顾"]
+  ];
+  var DAY_KEY="zsb_clang_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("dayList");
+  var prog=document.getElementById("dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+</script>
+</body>
+</html>

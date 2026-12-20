@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广西专升本 · 英语复习清单</title>
+<style>
+  :root{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#A9485F; --accent-soft:rgba(232,168,186,0.24);
+    --soft-rose:#E8A8BC; --deep:#7A2F42;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+  header{padding:20px 0 12px;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+  .meta{font-size:13px;color:var(--sub);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+  .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+  .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;}
+  .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(232,168,186,0.16);}
+  .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+  .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+  .chap{flex:1 1 280px;min-width:0;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12px;}
+  .table-scroll{overflow-x:auto;}
+  ol.prin{margin:0;padding-left:20px;font-size:13px;}
+  ol.prin li{margin:8px 0;}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(232,168,186,0.16);border-radius:12px;}
+  .check input{width:22px;height:22px;accent-color:var(--accent);}
+  .check .label{font-size:13.5px;font-weight:600;}
+  .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+  .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+  .kpi .num{font-size:18px;font-weight:700;}
+  .kpi .lab{font-size:11.5px;color:var(--sub);}
+  .daylist{display:flex;flex-direction:column;gap:8px;}
+  .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+  .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+  .day .body{flex:1;min-width:0;}
+  .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+  .day .task{font-size:12.5px;}
+  .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+  .weight-name{flex:0 0 124px;font-size:12.5px;}
+  .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+  .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+  .weight-val{flex:0 0 92px;font-size:12px;text-align:right;color:var(--sub);}
+  .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+  .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(232,168,186,0.16);}
+  .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+  .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+  .day{align-items:center;}
+  .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+  .day.done .task{color:var(--sub);text-decoration:line-through;}
+  .day.done .pass{color:var(--sub);}
+  .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+  .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+  .sample b{color:var(--accent);}
+  .en{font-family:Georgia,'Times New Roman',serif;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 英语复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（英语）2027 年版》· 公共基础课｜与数学、专业综合课并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">150 分</div><div class="lab">英语（公共基础课）</div></div>
+      <div><div class="num">120 分钟</div><div class="lab">闭卷笔试</div></div>
+      <div><div class="num">不考听力</div><div class="lab">四个模块全是读写译</div></div>
+      <div><div class="num">3000 词 + 500 短语</div><div class="lab">按高职英语课程标准</div></div>
+    </div>
+    <div class="note"><b>最重要的一个事实：不考听力。</b>四个模块分别是词汇语法 40 分、阅读 60 分、翻译 32 分、写作 18 分——全部是"看得懂、写得出"的题，没有听说环节。所以复习不必花一分钟在听力上，时间全砸词汇、语法和阅读。</div>
+    <div class="note">英语是所有专业大类都要考的公共课。按"英语 150 + 数学 150 + 专业基础综合 300"算，英语占全卷 600 分里的四分之一，分值比任何一门专业课都实。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（100 天）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（45 天）</h3>
+        <p>语法先把主干打通，再练阅读方法，然后翻译、写作。词汇从第一天起每天都要背，一天不断。按下面四大模块分配天数。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（35 天）</h3>
+        <p>按题型专项刷：语法 20 题一组限时做、阅读每天 2 篇、翻译每天 1 英译汉＋半段汉译英、写作每周 2 篇。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（20 天）</h3>
+        <p>整套卷掐 120 分钟做；错题回炉，词汇只过"顽固词"清单，作文只背模板骨架。</p>
+      </div>
+    </div>
+    <div class="note">每天固定动作：<b>40 个单词 + 20 个短语（30 分钟，静音背，只求认得出、拼得对）</b> → 当天任务（60~90 分钟）→ 睡前 10 分钟回看当天生词。单词是唯一不能断的一项，断了前面全白学。</div>
+  </section>
+
+  <!-- 四大模块地图 -->
+  <section class="card">
+    <h2>三、考纲四大模块 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 词汇和语法结构<span class="tag-days">16 天语法 + 全程词汇</span></h2>
+        <div>
+          <span class="chip">3000 常用词 + 500 短语</span>
+          <span class="chip">句子结构（五大基本句型）</span>
+          <span class="chip">时态 · 语态</span>
+          <span class="chip">三大从句 · 非谓语</span>
+          <span class="chip">主谓一致 · 虚拟语气</span>
+        </div>
+        <div class="note">考纲原文只明示"句子结构、时态、语态等语言规律"，"等"里就是命题空间——三大从句、非谓语、主谓一致是历年必出的填空点。</div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 阅读理解<span class="tag-days">12 天 · 分值第一</span></h2>
+        <div>
+          <span class="chip">主旨大意</span>
+          <span class="chip">具体细节</span>
+          <span class="chip">判断与推论</span>
+          <span class="chip">上下文推测词义</span>
+          <span class="chip">作者观点与写作意图</span>
+          <span class="chip gray">题材：经济/教育/科技/职场文化等</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 翻译<span class="tag-days">8 天</span></h2>
+        <div>
+          <span class="chip">英译汉：8 题单选，3/2/1/0 分档</span>
+          <span class="chip">汉译英：1 段，8 分</span>
+          <span class="chip">核心词识别 · 语法框架</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 写作<span class="tag-days">7 天</span></h2>
+        <div>
+          <span class="chip">应用文，不少于 80 词</span>
+          <span class="chip">标题 · 称呼 · 正文 · 落款</span>
+          <span class="chip">通知 / 书信 / 简历 / 启事</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按分值排：阅读 12 天（60 分）、语法 16 天（40 分且是阅读的地基）、翻译 8 天（32 分）、写作 7 天（18 分）。写作天数少不代表不重要——它是投入产出比最高的一块，模板背熟就能稳拿 12 分以上。</div>
+  </section>
+
+  <!-- 分值结构 -->
+  <section class="card">
+    <h2>四、分值结构（官方公布，非估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">这一份和电工、C 语言那两份不同：<b>英语的分值结构是考纲原文直接公布的</b>，不需要推算。</div>
+
+    <div class="weight-row"><div class="weight-name">① 词汇和语法结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:26.7%"></div></div><div class="weight-val">40 分 / 20 题</div></div>
+    <div class="weight-row"><div class="weight-name">② 阅读理解（选择 25 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:33.3%"></div></div><div class="weight-val">50 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 阅读理解（填空 5 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6.7%"></div></div><div class="weight-val">10 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 翻译 · 英译汉（8 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%"></div></div><div class="weight-val">24 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 翻译 · 汉译英（1 段）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:5.3%"></div></div><div class="weight-val">8 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 写作（应用文 1 篇）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">18 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">100 分</div><div class="lab">客观选择题（词汇语法＋阅读）</div></div>
+      <div><div class="num">32 分</div><div class="lab">翻译（英译汉 24＋汉译英 8）</div></div>
+      <div><div class="num">18 分</div><div class="lab">写作（应用文 ≥80 词）</div></div>
+    </div>
+    <div class="note"><b>算一笔账：</b>阅读 60 + 词汇语法 40 = 100 分全是选择题，这 100 分是基本盘；翻译和写作 50 分是"能练出来的分"。英语想上 100 分，选择题至少拿 70，翻译写作拿 30 就够——这个目标对基础弱的人是够得到的，别一开始就吓自己。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 45 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：40 词 + 20 短语（30 分钟）→ 学当天任务（60~90 分钟）→ 睡前回看生词。过关标准达不到就隔天补，不硬赶。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="dayProgress"></div>
+    <div class="daylist" id="dayList"></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+
+    <div class="sample"><b>词汇和语法结构（单选）</b>｜<span class="en">I didn't receive the email ___ I could not connect to the Internet.</span>　A. if　B. unless　C. although　D. because → <b>D</b>（前后是因果关系：连不上网，所以没收到邮件）</div>
+    <div class="sample"><b>词汇和语法结构（短语）</b>｜<span class="en">The famous technology company will ___ a new research center in the university.</span>　A. break up　B. set up　C. turn up　D. get up → <b>B</b>（set up 建立；break up 分手/解散、turn up 出现、get up 起床）</div>
+
+    <div class="sample"><b>阅读 Task 1（短文，5 题 50 分的组成部分）</b>｜题材是"怪天气"科普文，考了标题题、细节题、词义题（<span class="en">sucked up</span> 意为 lifted）、指代题（<span class="en">This</span> 指什么）、作者态度题。<b>五个能力点全考了一遍</b>——说明阅读不是"读懂就行"，而是要按题型练。</div>
+    <div class="sample"><b>阅读 Task 3（填空，5 题 10 分）</b>｜给一则招聘广告，回答 5 个问题，<b>答案不超过 4 个词</b>。示例答案：<span class="en">Child Care Academy / Salem, NH / $17 per hour / verbal and written communication / First Aid certification</span>。要点：<b>抄原文词组、不超 4 词、大小写照抄</b>。</div>
+
+    <div class="sample"><b>翻译 · 英译汉（8 题 24 分，每题 3 分档）</b>｜<span class="en">Please take a few moments to complete our customer feedback form so that we may serve you better in the future.</span><br>官方采分：选"请拨冗完成我们的顾客反馈表，这样能帮助我们提升未来的服务"得 <b>3 分</b>；选"请花一点时间完成我们的顾客反馈表，我们才能更好地服务"得 <b>2 分</b>；选"请花时间完成这份顾客反应表，所以我们才能有所提高"得 <b>1 分</b>；错译得 0 分。<br><b>这个分档的意思是</b>：英译汉不是"意思对就满分"，而是<b>越通顺、越贴合中文表达越高分</b>。逐字硬译最多 1~2 分。</div>
+    <div class="sample"><b>翻译 · 汉译英（1 段 8 分）</b>｜示例："中国结是一种传统的中国手工艺品，通常由一根红绳编织而成。它象征着团圆、友爱和温暖。许多人相信它能带来好运。因此，它深受外国游客喜爱。"<br>参考译文：<span class="en">The Chinese knot is a traditional Chinese handicraft, usually woven from a single red rope. It symbolizes reunion, friendship, and warmth. Many people believe it can bring good luck. Therefore, it is highly popular among foreign tourists.</span><br><b>要点</b>：中文一逗到底的句子要断成 2~3 个英文短句；文化词（中国结、团圆）要背固定译法。</div>
+
+    <div class="sample"><b>写作（1 题 18 分，≥80 词）</b>｜示例是写一则英文<b>通知</b>：对象全体学生、讲座"如何提高英语写作能力"、主讲李明教授、地点图书馆 2 楼、时间 4 月 25 日 9:00–11:00、联系人张红 gxacd@qq.com、组织单位学生会。<br><b>要求四项齐全</b>：标题、称呼、正文（7 条信息全覆盖）、落款——少一项就扣分。这也是应用文最容易拿的分。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>词汇</b></td><td>考纲对应的 3000 词表（《高等职业教育专科英语课程标准 2021 年版》词汇表）＋ 500 个常用短语</td><td>每天 40 词＋20 短语，只求"认得、拼对、知道词性"</td></tr>
+        <tr><td><b>语法</b></td><td>专升本英语语法专项讲义（时态、语态、三大从句、非谓语四块必须齐）；B 站语法速成课当补差</td><td>按天学一个点，当天做 10 道专项题</td></tr>
+        <tr><td><b>阅读</b></td><td>近 3~5 年广西专升本英语真题；三级/AB 级真题阅读（题材、难度最接近）</td><td>每天 1~2 篇，必须掐时间</td></tr>
+        <tr><td><b>翻译</b></td><td>真题翻译题＋一页"文化类词汇表"（中国结、剪纸、春节、京剧…）</td><td>每天 2 句英译汉＋3 句汉译英</td></tr>
+        <tr><td><b>写作</b></td><td>自建"应用文模板本"：通知、书信（邀请/感谢/道歉/投诉）、简历、启事各一页</td><td>每周 2 篇限时成稿，写完自己改</td></tr>
+        <tr><td><b>错题本</b></td><td>按题型分四栏：语法、阅读、翻译、写作，只记错因</td><td>每周日回看，重复错的红笔标出</td></tr>
+      </table>
+    </div>
+    <div class="note">不用买听力材料、不用买口语书、不用买四级真题全套——考纲不考听说。钱和时间都花在词汇册、语法讲义、真题三样上就够。</div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>单词每天不断。</b>40 词 + 20 短语，一天不背就会掉队；只求认得出、拼得对，不要求会用在句子里。</li>
+      <li><b>语法只学考纲内的。</b>五大句型、时态、语态、三大从句、非谓语、主谓一致、虚拟——这些够了，别去啃考研语法书。</li>
+      <li><b>阅读按题型练，不按"多读"练。</b>主旨题看首末段、细节题回原文找同义替换、词义题看上下文、态度题排除绝对化选项。</li>
+      <li><b>翻译先求通顺，不逐字硬译。</b>英译汉的高分标准是"像中文"，不是"每个词都对"；汉译英先把长句切成短句。</li>
+      <li><b>写作格式分先拿满。</b>标题、称呼、正文、落款四件套齐全，再谈句式漂亮。80 词就够，不要写长。</li>
+      <li><b>不碰听力口语。</b>考纲里没有，一分钟都不花。</li>
+      <li><b>错题按题型归类。</b>同一类错三次，说明是知识漏洞不是粗心，回去补那个语法点。</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var KEY="zsb_eng_checkins";
+  var box=document.getElementById("todayCheck");
+  var st=document.getElementById("stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var data=[
+    ["D1","语法","句子成分与五大基本句型（主谓 / 主谓宾 / 主系表 / 双宾 / 宾补）","能划出任意简单句的主干"],
+    ["D2","语法","词性与句子成分的对应：空格该填名词、动词还是形容词","能据句子结构判词性"],
+    ["D3","语法","时态①：一般现在、一般过去、一般将来","能按时间状语选对时态"],
+    ["D4","语法","时态②：现在进行、过去进行、将来进行","能区分进行时与一般时"],
+    ["D5","语法","时态③：现在完成、过去完成（have done / had done）","能判断动作先后关系"],
+    ["D6","语法","语态：被动语态各时态构成、by 短语的省略","会把主动句改成被动句"],
+    ["D7","语法","情态动词：can/must/should/may ＋ 完成式（must have done）","会判推测语气"],
+    ["D8","语法","三大从句①：定语从句（which/that/who/whose、限制与非限制）","会按先行词选关系词"],
+    ["D9","语法","三大从句②：状语从句（时间、条件、原因、让步、结果）","会区分 because/although/unless"],
+    ["D10","语法","三大从句③：名词性从句（主语、宾语、表语、同位语）","会判从句类型与连接词"],
+    ["D11","语法","非谓语①：不定式与动名词作主语、宾语、表语","会区分 to do 与 doing"],
+    ["D12","语法","非谓语②：分词作定语与状语（现在分词 vs 过去分词）","会判主动用 -ing、被动用 -ed"],
+    ["D13","语法","主谓一致（就近、就远、集合名词、there be 句型）","会判谓语单复数"],
+    ["D14","语法","虚拟语气：if 虚拟三种时态、should 型、wish 从句","会写三种时间的虚拟句"],
+    ["D15","语法","倒装、强调、省略（认得即可，常考 not until 倒装）","认得常见倒装结构"],
+    ["D16","语法","语法复盘：把前 15 天错题按「时态 / 从句 / 非谓语」三类归档","错题归成三类，各补一遍"],
+    ["D17","阅读","Task 1 主旨题：标题题与 main idea 题怎么定位","能用首末段定主旨"],
+    ["D18","阅读","Task 1 细节题：According to the passage 回原文找同义替换","同义替换能对上原文"],
+    ["D19","阅读","Task 1 推断题与作者态度题","会排除绝对化、极端化选项"],
+    ["D20","阅读","Task 1 词义猜测题：上下文线索与构词法","能猜出生词大概意思"],
+    ["D21","阅读","长难句拆解：先找主干，再挂从句","能把 30 词长句拆成主干＋修饰"],
+    ["D22","阅读","Task 2 应用文①：广告、产品说明（注意 EXCEPT 与 NOT 题）","会抓条件与限制词"],
+    ["D23","阅读","Task 2 应用文②：信函、通知、招聘启事","会定位人名、时间、薪资等关键信息"],
+    ["D24","阅读","Task 3 填空：问句对应原文，答案抄词组","答案不超 4 个词"],
+    ["D25","阅读","Task 3 限定陷阱：词数、单位、大小写、单复数","抄写不走样，不超词数"],
+    ["D26","阅读","速度训练：300 词短文 8 分钟做完 5 题","能在 8 分钟内完成一篇"],
+    ["D27","阅读","真题 Task 1 + Task 2 连做，限时 25 分钟","正确率 70% 以上"],
+    ["D28","阅读","阅读复盘：错题分「主旨 / 细节 / 推断 / 词义」四类","每类错因写一句话"],
+    ["D29","翻译","英译汉①：先抓主谓宾，主句先译","能译出句子主干"],
+    ["D30","翻译","英译汉②：定语从句与后置定语的中文语序调整","会前置或断句译"],
+    ["D31","翻译","英译汉③：被动、it 形式主语、插入语的处理","译成中文习惯表达"],
+    ["D32","翻译","英译汉④：3/2/1/0 分档规则，练自评打分","能给自己的译文定档"],
+    ["D33","翻译","汉译英①：中文长句切分，一逗到底要断成 2~3 句","会把长句切短再译"],
+    ["D34","翻译","汉译英②：五个万能句型（it is...that / not only...but also / 定语从句 等）","能套用 5 个句型"],
+    ["D35","翻译","汉译英③：文化类词汇（中国结、剪纸、春节、京剧、团圆）","会译 20 个文化词"],
+    ["D36","翻译","翻译复盘：英译汉 8 题 + 汉译英 1 段，限时 20 分钟","得分 22/32 以上"],
+    ["D37","写作","应用文格式总览：标题、称呼、正文、落款与评分点","四件套摆对位置"],
+    ["D38","写作","通知 Notice：格式与七要素齐全","能独立写 80 词通知"],
+    ["D39","写作","书信 Letter：邀请、感谢、道歉、投诉四类的开头结尾句","背 8 个常用句式"],
+    ["D40","写作","简历与个人简介：姓名、专业、经历、技能怎么表达","会写 5 行英文简历"],
+    ["D41","写作","连接词与加分句式（firstly / besides / as a result；非谓语开头）","一篇里用上 3 个"],
+    ["D42","写作","限时成稿：20 分钟写一篇 80 词通知","能在 20 分钟内交稿"],
+    ["D43","写作","写作批改与重写：自己查拼写、时态、单复数","二稿错误比一稿少一半"],
+    ["D44","复盘","词汇大检查：3000 词里筛出还不认识的，建顽固词清单","顽固词不超过 300 个"],
+    ["D45","复盘","基础阶段总复盘：语法、阅读、翻译、写作四块错题清零","四块各列 3 个薄弱点"]
+  ];
+  var DAY_KEY="zsb_eng_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("dayList");
+  var prog=document.getElementById("dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+</script>
+</body>
+</html>

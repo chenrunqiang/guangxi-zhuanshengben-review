@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广西专升本 · 计算机网络基础复习清单</title>
+<style>
+  :root{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#5B5BD6; --accent-soft:rgba(170,170,235,0.26);
+    --soft-indigo:#AAAAEB; --deep:#3B3B96;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+  header{padding:20px 0 12px;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+  .meta{font-size:13px;color:var(--sub);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+  .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+  .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;}
+  .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(170,170,235,0.16);}
+  .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+  .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+  .chap{flex:1 1 280px;min-width:0;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12px;}
+  .table-scroll{overflow-x:auto;}
+  ol.prin{margin:0;padding-left:20px;font-size:13px;}
+  ol.prin li{margin:8px 0;}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(170,170,235,0.16);border-radius:12px;}
+  .check input{width:22px;height:22px;accent-color:var(--accent);}
+  .check .label{font-size:13.5px;font-weight:600;}
+  .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+  .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+  .kpi .num{font-size:18px;font-weight:700;}
+  .kpi .lab{font-size:11.5px;color:var(--sub);}
+  .daylist{display:flex;flex-direction:column;gap:8px;}
+  .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+  .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+  .day .body{flex:1;min-width:0;}
+  .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+  .day .task{font-size:12.5px;}
+  .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+  .weight-name{flex:0 0 124px;font-size:12.5px;}
+  .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+  .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+  .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+  .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+  .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(170,170,235,0.16);}
+  .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+  .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+  .day{align-items:center;}
+  .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+  .day.done .task{color:var(--sub);text-decoration:line-through;}
+  .day.done .pass{color:var(--sub);}
+  .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+  .jump-btn{display:inline-block;font-size:13.5px;font-weight:600;color:#fff;background:var(--accent);
+    text-decoration:none;border-radius:10px;padding:10px 16px;margin-top:4px;}
+  .jump-btn:hover{opacity:.9;}
+  .jump-btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;font-size:12.5px;}
+  .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+  .sample b{color:var(--accent);}
+
+/* ===== 附录：每日一读（选择器已限定在 #dailyRead 内） ===== */
+#dailyRead{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:rgba(0,0,0,0.08); --accent:#9BBBF4; --accent-deep:#2F5FA8;
+    --m02:#A3D5E8; --m05:#9BBBF4; --m07:#94D4D0; --m10:#94D8C3;
+    --m11:#F4B393; --m12:#E4D48F;
+    --warn:#C2410C; --ok:#15803D;
+  }
+#dailyRead *{box-sizing:border-box;}
+#dailyRead{margin:0;padding:0;background:transparent;-webkit-text-size-adjust:100%;}
+#dailyRead{margin:0;padding:6px 0 4px;background:transparent;color:var(--text);
+       font-family:'PingFang SC','Roboto','Segoe UI',Arial,sans-serif;
+       font-size:15px;line-height:1.65;}
+#dailyRead .wrap{max-width:760px;margin:0 auto;}
+#dailyRead header{background:linear-gradient(135deg,#EAF1FE,#F7F4EC);
+         border:0.5px solid var(--line);border-radius:16px;padding:16px 16px 14px;}
+#dailyRead header h1{font-size:19px;margin:0 0 4px;font-weight:600;letter-spacing:.2px;}
+#dailyRead header .meta{font-size:12px;color:var(--sub);}
+#dailyRead .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+#dailyRead .chip{flex:1 1 108px;background:var(--card);border:0.5px solid var(--line);
+        border-radius:12px;padding:8px 10px;}
+#dailyRead .chip b{display:block;font-size:17px;font-weight:600;color:var(--accent-deep);line-height:1.2;}
+#dailyRead .chip span{display:block;font-size:11px;color:var(--sub);margin-top:2px;}
+#dailyRead h2{font-size:17px;font-weight:600;margin:26px 0 10px;padding-left:10px;
+     border-left:4px solid var(--accent);line-height:1.35;}
+#dailyRead h3{font-size:15px;font-weight:600;margin:16px 0 6px;color:var(--accent-deep);}
+#dailyRead p{margin:6px 0;}
+#dailyRead .card{background:var(--card);border:0.5px solid var(--line);border-radius:14px;
+        padding:12px 13px;margin:10px 0;}
+#dailyRead .card.tight{padding:10px 12px;}
+#dailyRead .note{background:rgba(155,187,244,.13);border-left:3px solid var(--m05);
+        border-radius:10px;padding:9px 12px;font-size:13px;color:#334155;margin:10px 0;}
+#dailyRead .warn{background:rgba(194,65,12,.07);border-left:3px solid var(--warn);
+        border-radius:10px;padding:9px 12px;font-size:13.5px;margin:10px 0;}
+#dailyRead .warn b{color:var(--warn);}
+#dailyRead ul, #dailyRead ol{margin:6px 0 6px;padding-left:20px;}
+#dailyRead li{margin:4px 0;}
+#dailyRead li::marker{color:var(--accent-deep);}
+#dailyRead .k{font-weight:600;color:var(--accent-deep);}
+#dailyRead .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;
+       margin-left:6px;vertical-align:1px;font-weight:600;white-space:nowrap;}
+#dailyRead .t-must{background:rgba(21,128,61,.12);color:#15803D;}
+#dailyRead .t-know{background:rgba(107,114,128,.14);color:#4B5563;}
+#dailyRead /* 分层架构图 */
+  .stack{display:grid;grid-template-columns:88px 78px 1fr;gap:4px;margin-top:6px;}
+#dailyRead .cell{border-radius:9px;padding:7px 8px;font-size:12.5px;line-height:1.4;}
+#dailyRead .osi{background:#FBFBF8;border:0.5px solid var(--line);font-weight:600;display:flex;
+       flex-direction:column;justify-content:center;}
+#dailyRead .osi em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:400;}
+#dailyRead .tcp{border:0.5px solid var(--line);font-weight:600;font-size:12px;display:flex;
+       align-items:center;justify-content:center;text-align:center;color:#334155;}
+#dailyRead .p-app{background:rgba(155,187,244,.22);}
+#dailyRead .p-tra{background:rgba(148,212,208,.28);}
+#dailyRead .p-net{background:rgba(244,179,147,.26);}
+#dailyRead .p-lnk{background:rgba(201,167,232,.22);}
+#dailyRead .p-phy{background:rgba(228,212,143,.26);}
+#dailyRead .proto{background:var(--card);border:0.5px solid var(--line);font-size:12px;}
+#dailyRead .proto .ps{color:var(--accent-deep);font-weight:600;}
+#dailyRead .proto .dv{display:block;color:var(--sub);font-size:11px;margin-top:2px;}
+#dailyRead .legend{font-size:11.5px;color:var(--sub);margin-top:8px;}
+#dailyRead /* 封装 */
+  .enc{margin-top:4px;}
+#dailyRead .enc .bar{display:flex;align-items:center;gap:8px;margin:6px 0;}
+#dailyRead .enc .box{background:rgba(155,187,244,.18);border:0.5px solid var(--line);
+            border-radius:8px;padding:6px 8px;font-size:12px;flex:1 1 auto;min-width:0;}
+#dailyRead .enc .arw{color:var(--sub);font-size:12px;flex:0 0 16px;text-align:center;}
+#dailyRead table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;
+        background:var(--card);border-radius:10px;overflow:hidden;}
+#dailyRead th, #dailyRead td{padding:7px 8px;text-align:left;border-bottom:0.5px solid var(--line);
+        vertical-align:top;}
+#dailyRead th{background:rgba(155,187,244,.18);font-weight:600;font-size:12.5px;color:#334155;}
+#dailyRead tr:last-child td{border-bottom:none;}
+#dailyRead td.c, #dailyRead th.c{text-align:center;}
+#dailyRead details{background:var(--card);border:0.5px solid var(--line);border-radius:12px;
+          padding:10px 12px;margin:8px 0;}
+#dailyRead details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent-deep);
+                  list-style:none;}
+#dailyRead details summary::-webkit-details-marker{display:none;}
+#dailyRead details summary::after{content:"▾ 点开答案";float:right;font-size:11.5px;
+                         color:var(--sub);font-weight:400;}
+#dailyRead details[open] summary::after{content:"▴ 收起";}
+#dailyRead details .ans{font-size:14px;margin-top:8px;padding-top:8px;border-top:0.5px dashed var(--line);}
+#dailyRead details.quiz summary{font-weight:400;font-size:14px;color:var(--text);line-height:1.55;
+                       position:relative;padding-right:52px;display:block;}
+#dailyRead details.quiz summary::after{content:"看答案";position:absolute;right:0;top:2px;
+                              font-size:11px;font-weight:600;color:var(--accent-deep);
+                              background:rgba(155,187,244,.22);border-radius:7px;
+                              padding:1px 7px;line-height:1.6;}
+#dailyRead details.quiz[open] summary::after{content:"收起";}
+#dailyRead details.quiz summary .no{display:inline-block;min-width:20px;font-weight:600;
+                           color:var(--accent-deep);}
+#dailyRead .day{display:flex;gap:10px;align-items:flex-start;padding:9px 0;
+       border-bottom:0.5px dashed var(--line);font-size:13.5px;}
+#dailyRead .day:last-child{border-bottom:none;}
+#dailyRead .day b{flex:0 0 58px;color:var(--accent-deep);font-size:12.5px;white-space:nowrap;}
+#dailyRead footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:26px;}
+
+  @media (max-width:360px){
+#dailyRead .stack{grid-template-columns:72px 66px 1fr;gap:3px;}
+#dailyRead .cell, #dailyRead .proto{font-size:11.5px;}
+#dailyRead{padding:6px 0 4px;}
+  
+}
+
+  /* 分层对照图的标题与表头 */
+  #dailyRead .stack-title{font-size:15.5px;font-weight:700;margin:2px 0 10px;color:#1A1B1C;line-height:1.4;border-left:none;padding-left:0;}
+  #dailyRead .stack-title span{display:block;font-weight:400;font-size:11.5px;color:#6B7280;margin-top:3px;}
+  #dailyRead .stack-head{display:grid;grid-template-columns:88px 78px 1fr;gap:4px;margin-bottom:4px;}
+  #dailyRead .stack-head .sh{font-size:11.5px;font-weight:700;color:#FFFFFF;letter-spacing:.2px;
+    background:#3A4658;border:0.5px solid #3A4658;border-radius:7px;padding:4px 8px;text-align:center;}
+  #dailyRead .stack-head .sh:last-child{text-align:left;}
+  @media (max-width:360px){
+    #dailyRead .stack-head{grid-template-columns:72px 66px 1fr;gap:3px;}
+    #dailyRead .stack-head .sh{font-size:10.5px;padding:3px 5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 计算机网络基础复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· 计算机网络基础部分｜与数学、电工、C 语言并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <!-- 每日一读 跳转 -->
+  <section class="card" id="dailyEntry">
+    <h2>📖 配套 · 网络基础「每日一读」（背诵版）</h2>
+    <p style="font-size:13px;margin:0 0 10px;">《每日一读》已并入本页最底部（附录），不用另开文件：它把概念、端口表、子网划分流程、易错点压缩成的"每天读一遍"版本。两个分工：<b>这份清单管"按天推进"</b>（勾选框记进度），<b>每日一读管"天天复述"</b>（15 分钟过一遍）。</p>
+    <div>
+      <span class="chip">① 分层地图</span>
+      <span class="chip">② 六模块必背清单</span>
+      <span class="chip">③ 速查表</span>
+      <span class="chip">④ 子网划分流程</span>
+      <span class="chip">⑤ 高频易错 10 条</span>
+      <span class="chip">⑥ 每日自测 10 题</span>
+      <span class="chip">⑦ 15 分钟读法</span>
+    </div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <a class="jump-btn" href="#dailyTask">跳到 34 天逐日任务 ↓</a>
+      <a class="jump-btn" href="#dailyRead">跳到「每日一读」（本页底部）↓</a>
+    </div>
+    <div class="note">内容已并到本页底部，点按钮直接滚下去，不会再开新标签页；两页合成一个文件，复制到哪里都不会失效。</div>
+  </section>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">计算机网络基础（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">6 章</div><div class="lab">按 OSI / TCP-IP 层次分层考</div></div>
+      <div><div class="num">应用 6 题 75 分</div><div class="lab">网络必占一道排障 / 配置题</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；计算机网络在其中占 100 分。大纲未单独拆分网络部分题量，以合卷实际为准。</div>
+    <div class="note">考纲能力倾斜：全篇"掌握"集中在 <b>体系结构、交换机与 ARP、CSMA/CD、IP 地址与子网划分、TCP/UDP、DNS 与端口号</b>；"了解"集中在物理层介质编码、路由协议、FTP 邮件 DHCP 的流程细节。分值大头在网络层与传输层。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（四门并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（34 天）</h3>
+        <p>按 ①→⑥ 层次顺序逐节过；概念能默写、子网能算对、拓扑能画清。每章最后一天复盘 + 小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 30 天）</h3>
+        <p>按章刷题：选择题抠概念细节，填空背端口与协议，应用题专练子网划分与故障排查。做 2~3 个仿真实验。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>合卷模拟掐表做；错题清零，端口表与层次表每天默写一遍。</p>
+      </div>
+    </div>
+    <div class="note">每天固定节奏：15 分钟背昨天的端口/协议 → 60 分钟新章节 → 20 分钟算题（子网划分每天至少 2 道）。网络这门课"背一半、算一半"，缺一头都拿不到分。</div>
+  </section>
+
+  <!-- 六章地图 -->
+  <section class="card">
+    <h2>三、考纲 6 章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 计算机网络概述<span class="tag-days">3 天</span></h2>
+        <div>
+          <span class="chip">电路交换 vs 存储转发包交换</span>
+          <span class="chip">协议·层次·接口</span>
+          <span class="chip">OSI 七层 / TCP-IP 四层及各层功能</span>
+          <span class="chip gray">了解：发展、概念、分类、组成</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 物理层<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">物理层与物理协议基本概念</span>
+          <span class="chip">多路复用分类与特点</span>
+          <span class="chip gray">了解：数据通信、传输介质、数据编码</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 数据链路层<span class="tag-days">7 天 · 实验题来源</span></h2>
+        <div>
+          <span class="chip">数据链路层功能与服务</span>
+          <span class="chip">CSMA/CD 工作原理</span>
+          <span class="chip">ARP 协议</span>
+          <span class="chip">二层交换机基本配置</span>
+          <span class="chip gray">了解：差错控制、交换机原理、VLAN 原理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 网络层<span class="tag-days">10 天 · 绝对重心</span></h2>
+        <div>
+          <span class="chip">网络层功能与服务</span>
+          <span class="chip">IP 协议与 IP 路由、IPv4 与 IPv6 区别</span>
+          <span class="chip">IP 地址分类、子网掩码与子网划分</span>
+          <span class="chip">ping / traceroute 排障</span>
+          <span class="chip">路由器与三层交换机配置</span>
+          <span class="chip gray">了解：NAT、ICMP、RIP、OSPF</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 传输层<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">传输层功能与服务</span>
+          <span class="chip">连接管理（三次握手 / 四次挥手）</span>
+          <span class="chip">UDP 与 TCP</span>
+          <span class="chip gray">了解：拥塞控制、流量控制</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 应用层<span class="tag-days">5 天 · 默写得分区</span></h2>
+        <div>
+          <span class="chip">DNS 概念与解析服务过程</span>
+          <span class="chip">WWW 概念与服务过程</span>
+          <span class="chip">常用服务端口</span>
+          <span class="chip gray">了解：FTP、电子邮件、DHCP</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按"掌握"级别加权：网络层 10 天（子网划分要练到成条件反射）、数据链路层 7 天（VLAN 与交换机是应用题来源）；物理层给 4 天认编码与复用即可。</div>
+  </section>
+
+  <!-- 考点权重 -->
+  <section class="card">
+    <h2>四、各章考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">⚠️ 官方只公布三门各 100 分与合卷题型分布，<b>没有</b>公布网络内部各章分值。下面按大纲"掌握 / 了解"层级数量 + 题型示例反推，<b>非官方分值，仅供排优先级</b>。</div>
+
+    <div class="weight-row"><div class="weight-name">① 计算机网络概述</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%"></div></div><div class="weight-val">约 10 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 物理层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6%"></div></div><div class="weight-val">约 6 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 数据链路层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%"></div></div><div class="weight-val">约 16 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 网络层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:28%"></div></div><div class="weight-val">约 28 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 传输层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:18%"></div></div><div class="weight-val">约 18 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 应用层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:22%"></div></div><div class="weight-val">约 22 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">约 32%</div><div class="lab">体系结构与底层（①②③ 章）</div></div>
+      <div><div class="num">约 46%</div><div class="lab">网络层 + 传输层（④⑤ 章）</div></div>
+      <div><div class="num">约 22%</div><div class="lab">应用层（⑥ 章）</div></div>
+    </div>
+    <div class="note">排优先级：<b>④ 网络层 + ⑥ 应用层</b> 合计约 50%，且第六章的端口号、DNS 全是"背了就得分"的填空与选择，性价比最高，别放到最后才看。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card" id="dailyTask">
+    <h2>五、基础阶段 34 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：背昨天的端口/协议 → 学当天任务（手画拓扑、手算子网） → 做对应练习 → 记错题。过关标准达不到就隔天补，不硬赶进度。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="dayProgress"></div>
+    <div class="daylist" id="dayList"></div>
+    <div class="note">勾完当天任务，如果觉得概念还是虚，就跳到背诵版再顺一遍：<a href="#dailyRead" style="color:var(--accent);font-weight:600;">↓ 网络基础 · 每日一读（本页向下）</a></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+    <div class="sample"><b>单选</b>｜某台计算机无法打开网页，但能正常登录 QQ 和微信，最可能的原因是：A. 线路故障　B. 路由故障　C. DNS 解析故障　D. 操作系统故障 → <b>答案 C</b>（能登 QQ 说明连通性与路由都正常，只有域名解析挂了）</div>
+    <div class="sample"><b>判断</b>｜在 TCP/IP 参考模型中，TCP 协议工作在网络层 → <b>错误</b>（TCP 在传输层；网络层是 IP）</div>
+    <div class="sample"><b>填空</b>｜计算机网络系统由通信子网和 ___ 子网组成 → <b>资源</b></div>
+    <div class="sample"><b>应用（15 分，5 空）</b>｜校园网划分 VLAN10（教务处）、VLAN20（学工处），AR2 上配了 DHCP，PC1 接入 SWA 后既 ping 不通 PC2 也 ping 不通学工处。① PC1 的 IP 为 169.254.X.X，说明它未能从 <b>DHCP</b> 服务器获得合法地址②检查网卡是否正常应 ping 本机回环地址 <b>127.0.0.1</b>③要让 VLAN 跨交换机通信，SWA 与 SWB 的互联口 GE0/0/3 必须设为 <b>trunk</b> 模式并放行 VLAN10、20④端口被划进错误 VLAN 时，应把 SWA 的 GE<b>0/0/1</b> 划入 VLAN<b>10</b></div>
+    <div class="note">这题的三个必背点：<b>①</b> 169.254 开头是 APIPA 自动私有地址，出现它＝DHCP 失败；<b>②</b> 同 VLAN 内通信用 access 口二层转发，跨 VLAN 必须走三层（路由或三层交换）；<b>③</b> trunk 是唯一能同时承载多个 VLAN 的链路类型。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>主教材</b></td><td>谢希仁《计算机网络（第八版）》电子工业出版社（五层体系讲法，与考纲 OSI/TCP-IP 要求完全对应）</td><td>按天读对应小节，边读边画层次图</td></tr>
+        <tr><td><b>配套题册</b></td><td>该书同步辅导与习题解析，或高教社《广西普通高等教育专升本考试复习指导》系列</td><td>每天 10 道选择 + 3 道填空</td></tr>
+        <tr><td><b>真题</b></td><td>近 3~5 年广西专升本电子与信息大类真题中的网络部分</td><td>强化阶段分类刷，冲刺阶段整套掐表</td></tr>
+        <tr><td><b>计算专练</b></td><td>自制子网划分练习纸：给 IP + 掩码，求网络号、广播地址、可用主机数、可用范围</td><td>每天 2~3 道，必须手算不许查</td></tr>
+        <tr><td><b>仿真工具</b></td><td>Cisco Packet Tracer 或华为 eNSP：做 VLAN 划分、trunk、静态路由、DHCP 四个实验</td><td>每个实验做完截图存档，考应用題时脑子里有画面</td></tr>
+        <tr><td><b>命令行工具</b></td><td>本机 cmd / PowerShell：ping、tracert、ipconfig /all、arp -a、nslookup</td><td>每天随手敲一次，结果会读</td></tr>
+        <tr><td><b>自制卡片</b></td><td>两张：①端口号表（20/21、22、23、25、53、67/68、80、110、143、443、3389）②分层与协议对应表</td><td>早晚各背一遍，考前只看这两张</td></tr>
+      </table>
+    </div>
+    <div class="note">网络这门课的分数结构：概念题靠"层次图 + 端口表"，计算题靠"子网划分熟练度"，应用題靠"实验里踩过的坑"。三样都缺不了。</div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>不跳章。</b>按 ①→⑥ 层次顺序走，前一天过关标准没过，就不进下一天。网络知识是层层叠的，跳过底层后面全是背不住的名词。</li>
+      <li><b>手画拓扑。</b>每章学完自己画一张层次/拓扑图，不画就不算学完。图能画出来，概念题基本稳了。</li>
+      <li><b>子网划分每天不断。</b>哪怕只有 10 分钟，也要算 1 道。这是全卷最稳的计算分。</li>
+      <li><b>端口号当单词背。</b>整理成一张表，每天早晚各一遍，七天就能默写。</li>
+      <li><b>错题只记错因。</b>例如"把 TCP 记到网络层了""trunk 和 access 搞反了"，一句话即可。</li>
+      <li><b>四门并行不偏科。</b>数学、电工、C 语言、网络各占固定时段，单科突击会让合卷其他门崩盘。</li>
+      <li><b>排障题按层查。</b>物理→链路→网络→传输→应用，自下而上逐层排除，这是应用題的万能答题框架。</li>
+    </ol>
+  </section>
+
+
+  <!-- 附录 · 每日一读（页内融合，无需跳转新页面） -->
+  <section class="card" id="dailyRead">
+    <h2>附录 · 网络基础「每日一读」（15 分钟背诵版）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">以下内容已并入本页，点上方按钮或在下面直接往下翻即可，不会打开新标签页。两个分工：上半页的清单管「按天推进」，这里管「天天复述」——每天勾完任务，往下过一遍。</div>
+
+
+<header>
+  <h1>计算机网络基础 · 每日一读</h1>
+  <div class="meta">广西普通高等教育专升本考试 · 大纲与说明（电子与信息大类）2027 年版 · 专业基础综合课三科之一</div>
+  <div class="chips">
+    <div class="chip"><b>100 分</b><span>本科目满分</span></div>
+    <div class="chip"><b>300 分</b><span>三科合卷满分</span></div>
+    <div class="chip"><b>150 分钟</b><span>全卷考试时间</span></div>
+    <div class="chip"><b>闭卷 笔试</b><span>合卷形式</span></div>
+  </div>
+</header>
+
+<div class="note">
+  <b>全卷题型结构（考纲原文）：</b>单项选择 30 题 120 分 ｜ 判断题 15 题 45 分 ｜ 填空 30 题 60 分 ｜ 应用题 6 题 75 分。
+  考纲未细分到单科题量，但可以确定：<b>选择题＋判断题＋填空题＝225 分，占 75%</b>，网络这科拿分的主战场是「判断对错、填对名词、选对唯一答案」，不是长篇推演。
+</div>
+
+<h2>一、先建地图：网络这科到底考几块</h2>
+<p>考纲把网络基础分成 <b>6 个模块、35 个考点</b>，全部挂在这张分层图上。看图记结构，比按章死背省一半力气。</p>
+
+<div class="card">
+  <h3 class="stack-title">OSI 七层 ↔ TCP/IP 体系结构（对照图）<span>左＝OSI 七层　中＝TCP/IP　右＝该层考点</span></h3>
+  <div class="stack-head">
+    <div class="sh">OSI 七层</div>
+    <div class="sh">TCP/IP</div>
+    <div class="sh">常见协议 · 设备 · 数据单位</div>
+  </div>
+  <div class="stack">
+    <!-- 应用层及上面两层 -->
+    <div class="cell osi p-app" style="grid-row:1;">应用层<em>L7</em></div>
+    <div class="cell tcp p-app" style="grid-row:1 / span 3;">应用层</div>
+    <div class="cell proto" style="grid-row:1;"><span class="ps">DNS · HTTP · FTP · SMTP · DHCP</span><span class="dv">设备：网关 / 应用服务器</span></div>
+
+    <div class="cell osi p-app" style="grid-row:2;">表示层<em>L6</em></div>
+    <div class="cell proto" style="grid-row:2;"><span class="ps">编码 / 加密 / 压缩</span><span class="dv">教材里并入应用层考</span></div>
+
+    <div class="cell osi p-app" style="grid-row:3;">会话层<em>L5</em></div>
+    <div class="cell proto" style="grid-row:3;"><span class="ps">会话建立 / 同步</span><span class="dv">教材里并入应用层考</span></div>
+
+    <!-- 传输层 -->
+    <div class="cell osi p-tra" style="grid-row:4;">传输层<em>L4 · 端到端</em></div>
+    <div class="cell tcp p-tra" style="grid-row:4;">传输层</div>
+    <div class="cell proto" style="grid-row:4;"><span class="ps">TCP · UDP</span><span class="dv">数据单位：报文段 / 用户数据报</span></div>
+
+    <!-- 网络层 -->
+    <div class="cell osi p-net" style="grid-row:5;">网络层<em>L3 · 寻址路由</em></div>
+    <div class="cell tcp p-net" style="grid-row:5;">网际层</div>
+    <div class="cell proto" style="grid-row:5;"><span class="ps">IP · ICMP · NAT · RIP · OSPF</span><span class="dv">设备：路由器 / 三层交换机　单位：分组（数据报）</span></div>
+
+    <!-- 链路层 + 物理层 -->
+    <div class="cell osi p-lnk" style="grid-row:6;">数据链路层<em>L2 · 相邻结点</em></div>
+    <div class="cell tcp p-lnk" style="grid-row:6 / span 2;">网络接口层</div>
+    <div class="cell proto" style="grid-row:6;"><span class="ps">以太网帧 · CSMA/CD · ARP · VLAN</span><span class="dv">设备：交换机 / 网桥　单位：帧</span></div>
+
+    <div class="cell osi p-phy" style="grid-row:7;">物理层<em>L1 · 比特流</em></div>
+    <div class="cell proto" style="grid-row:7;"><span class="ps">双绞线 · 光纤 · 编码 · 多路复用</span><span class="dv">设备：中继器 / 集线器　单位：比特</span></div>
+  </div>
+  <div class="legend">
+    左边灰色块＝<b>OSI 七层</b>（考纲要求掌握体系结构与各层功能）；中间色块＝<b>TCP/IP 体系</b>（网络接口层／网际层／传输层／应用层）；
+    右边＝该层常考协议与设备。颜色只作分组用，不代表分值。
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">数据往下走，一层包一层</h3>
+  <div class="enc">
+    <div class="bar"><div class="box">应用数据「GET /index.html」</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋TCP 头 ＝ <b>报文段</b>（源/目的端口）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋IP 头 ＝ <b>数据报／分组</b>（源/目的 IP）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋帧头＋帧尾 ＝ <b>帧</b>（源/目的 MAC＋FCS）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＝ <b>比特流</b> 010110… 上线传输</div></div>
+  </div>
+  <div class="legend">填空题最爱问：「数据在传输层叫＿＿，在网络层叫＿＿，在链路层叫＿＿」。顺序就是：报文段 → 分组 → 帧。</div>
+</div>
+
+<h2>二、六个模块的必背清单</h2>
+
+<!-- ========== 模块1 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 1　计算机网络概述<span class="tag t-must">掌握</span></h3>
+  <ul>
+    <li><span class="k">定义</span>：把地理位置不同、具有独立功能的多台计算机，用通信设备和线路连起来，在网络协议和软件管理下实现<b>资源共享与信息传递</b>的系统。</li>
+    <li><span class="k">功能</span>：数据通信、资源共享、分布式处理、提高可靠性。</li>
+    <li><span class="k">组成（高频填空）</span>：网络＝<b>资源子网</b>（主机、终端、软件、数据）＋<b>通信子网</b>（通信设备、传输介质、协议）。</li>
+    <li><span class="k">分类</span>：按范围 PAN／LAN／MAN／WAN；按拓扑 星型／总线／环型／树型／网状；按使用者 公用网／专用网。</li>
+    <li><span class="k">三种交换方式</span>：
+      <br>· <b>电路交换</b>：建立连接→通信→释放，独占物理通路，时延小、实时性好，线路利用率低；
+      <br>· <b>报文交换</b>：整个报文存储转发，无需建链，时延大，不适合实时；
+      <br>· <b>分组交换</b>：切成分组存储转发，线路利用率最高、灵活可靠，可能失序需重组。</li>
+    <li><span class="k">协议三要素</span>：<b>语法</b>（格式）、<b>语义</b>（含义与应答）、<b>时序／同步</b>（顺序与时机）——三要素必背，选择题常考。</li>
+    <li><span class="k">时延</span>：发送时延＝数据长度／带宽；传播时延＝距离／传播速率；再加处理时延、排队时延。RTT＝往返时间。</li>
+  </ul>
+  <div class="warn"><b>易错：</b>「协议」是水平方向同层之间的规则；「接口／服务」是垂直方向上下层之间的调用。别把服务当协议考。</div>
+</div>
+
+<!-- ========== 模块2 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 2　物理层<span class="tag t-know">基本是了解</span></h3>
+  <ul>
+    <li><span class="k">四大特性</span>：机械、电气、功能、过程（规程）——「机、电、功、过」四个字记死。</li>
+    <li><span class="k">基本概念</span>：数据／信号；模拟／数字；<b>码元</b>；<b>波特率</b>（码元/秒）与 <b>比特率</b>（bps），关系：比特率 ＝ 波特率 × log₂N。</li>
+    <li><span class="k">信道容量</span>：奈氏准则 C＝2W·log₂N（无噪声）；香农定理 C＝W·log₂(1+S/N)，信噪比 dB＝10lg(S/N)。</li>
+    <li><span class="k">传输介质</span>：双绞线（UTP/STP，五类/超五类/六类）、同轴电缆、光纤（单模远距离、多模近距离）、无线（无线电、微波、红外）。</li>
+    <li><span class="k">数据编码</span>：不归零、归零、<b>曼彻斯特编码</b>（每位中间必跳变、自带同步、编码效率 50%）、差分曼彻斯特（看位<b>开始</b>有无跳变判 0/1）。</li>
+    <li><span class="k">多路复用</span>：频分 FDM、时分 TDM、统计时分 STDM、波分 WDM、码分 CDM（各用户用正交码，抗干扰强、保密好）。</li>
+  </ul>
+  <div class="note">物理层设备只有两个：<b>中继器</b>（放大整形）、<b>集线器</b>（多端口中继器）。二者都工作在物理层，<b>既不隔离冲突域也不隔离广播域</b>，所有端口共享带宽——这是判断题的老陷阱。</div>
+</div>
+
+<!-- ========== 模块3 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 3　数据链路层<span class="tag t-must">掌握 ARP / CSMA-CD / 交换机配置</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：成帧、差错控制、流量控制、介质访问控制。</li>
+    <li><span class="k">差错控制</span>：<b>奇偶校验</b>（只能检出奇数位错，不能纠错）；<b>CRC 循环冗余校验</b>（模 2 除法，余数为 0 判无错，检错强、不能纠错）；海明码（可纠 1 位错）。</li>
+    <li><span class="k">交换机工作原理（必考）</span>：收到帧→记录<b>源 MAC 与入端口</b>进 MAC 地址表（自学习）→按<b>目的 MAC</b> 查表：查到就单播转发，查不到就<b>泛洪</b>；广播帧也泛洪。</li>
+    <li><span class="k">冲突域／广播域</span>：交换机<b>隔离冲突域</b>（每端口一个冲突域），但<b>不隔离广播域</b>；路由器、VLAN 才隔离广播域。</li>
+    <li><span class="k">VLAN</span>：逻辑上把一台交换机切成多个广播域，与物理位置无关；<b>Access 口</b>接终端、只属于一个 VLAN；<b>Trunk 口</b>连交换机/路由器、可承载多个 VLAN（打 802.1Q 标签）。</li>
+    <li><span class="k">ARP 协议</span>：已知 IP 求 MAC，<b>请求用广播、应答用单播</b>，结果存 ARP 缓存。同网段直接 ARP，跨网段 ARP 的是网关。</li>
+    <li><span class="k">CSMA/CD</span>：先听后发→边发边听→冲突停发→随机退避重发。10 Mbps 以太网争用期 2τ＝51.2 μs，<b>最小帧长 64 字节</b>。</li>
+    <li><span class="k">二层交换机基本配置</span>（考纲明确不要求具体软件命令）：建 VLAN、把端口划进 VLAN、把互联端口设为 trunk 并放行相应 VLAN、查看 MAC 地址表。</li>
+  </ul>
+  <div class="warn"><b>应用题原型（考纲示例）：</b>PC 从 DHCP 拿到 <b>169.254.x.x</b> → 说明没拿到合法地址（DHCP 失败）；查网卡好不好 → ping <b>127.0.0.1</b>；两台交换机要通两个 VLAN → 互联口必须设成 <b>trunk</b>；某 PC 上不了网 → 检查它接的端口有没有被划进对的 VLAN。</div>
+</div>
+
+<!-- ========== 模块4 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 4　网络层<span class="tag t-must">掌握 IP 与子网划分</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：逻辑寻址、路由选择、分组转发、拥塞控制、异构网络互联。</li>
+    <li><span class="k">IP 协议</span>：无连接、不可靠、尽力而为；首部固定 20 字节；<b>TTL</b> 每过一台路由器减 1，减到 0 丢弃并回 ICMP 超时——防环、限制生存时间。</li>
+    <li><span class="k">IP 地址分类</span>：IPv4 是 32 位地址，分成 4 段、每段 8 位（0–255），<b>看第一段（首字节）的数字落在哪个区间，就能判断是第几类</b>。下面每类单独一行：
+      <div class="table-scroll" style="margin:8px 0;">
+        <table>
+          <tr>
+            <th style="width:52px;">分类</th>
+            <th style="width:96px;">首字节范围</th>
+            <th style="width:104px;">判断看首位</th>
+            <th style="width:132px;">默认掩码</th>
+            <th style="width:92px;">每网可用主机</th>
+            <th style="width:118px;">完整地址举例</th>
+            <th>用途</th>
+          </tr>
+          <tr>
+            <td><b>A 类</b></td>
+            <td>1 ～ 126</td>
+            <td>0xxxxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 0</span></td>
+            <td>255.0.0.0<br><span style="font-size:11px;color:var(--sub);">＝ /8（网络 8 位＋主机 24 位）</span></td>
+            <td>16 777 214</td>
+            <td>10.1.2.3<br>网络地址 10.0.0.0<br>广播 10.255.255.255</td>
+            <td>超大型网络，早已分完</td>
+          </tr>
+          <tr>
+            <td><b>B 类</b></td>
+            <td>128 ～ 191</td>
+            <td>10xxxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 10</span></td>
+            <td>255.255.0.0<br><span style="font-size:11px;color:var(--sub);">＝ /16（16＋16）</span></td>
+            <td>65 534</td>
+            <td>172.16.5.8<br>网络地址 172.16.0.0<br>广播 172.16.255.255</td>
+            <td>中型网络（高校、企业）</td>
+          </tr>
+          <tr>
+            <td><b>C 类</b></td>
+            <td>192 ～ 223</td>
+            <td>110xxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 110</span></td>
+            <td>255.255.255.0<br><span style="font-size:11px;color:var(--sub);">＝ /24（24＋8）</span></td>
+            <td>254</td>
+            <td>192.168.1.100<br>网络地址 192.168.1.0<br>广播 192.168.1.255</td>
+            <td>小型网络，<b>考试最常见</b></td>
+          </tr>
+          <tr>
+            <td><b>D 类</b></td>
+            <td>224 ～ 239</td>
+            <td>1110xxxx<br><span style="font-size:11px;color:var(--sub);">首位是 1110</span></td>
+            <td>无掩码<br><span style="font-size:11px;color:var(--sub);">不划分子网</span></td>
+            <td>不适用</td>
+            <td>239.1.1.1</td>
+            <td><b>组播（多播）地址</b>，一对多发送</td>
+          </tr>
+          <tr>
+            <td><b>E 类</b></td>
+            <td>240 ～ 255</td>
+            <td>1111xxxx<br><span style="font-size:11px;color:var(--sub);">首位是 1111</span></td>
+            <td>无掩码</td>
+            <td>不适用</td>
+            <td>250.0.0.1</td>
+            <td>保留做研究，<b>不分配给用户</b></td>
+          </tr>
+        </table>
+      </div>
+      <div class="note" style="margin:8px 0;">
+        <b>三个必记的点：</b>①<b>边界数字</b>：126 / 127、191 / 192、223 / 224、239 / 240，考"127 属于哪类""224 是什么地址"就靠它；②<b>127.0.0.0/8 不是普通 A 类网</b>，它是环回地址（127.0.0.1＝本机），所以 A 类首字节只到 126；③<b>可用主机数＝2^主机位 − 2</b>，减掉的两个就是网络地址（主机位全 0）和广播地址（主机位全 1）。
+      </div>
+      <div style="margin:12px 0 4px;font-weight:700;font-size:13.5px;">怎么判断一个地址属于哪一类（三步照套）</div>
+      <ol style="margin:6px 0;">
+        <li><b>只看第一段</b>（最左边那一个数），后三段一律不管。</li>
+        <li><b>拿它去对区间</b>：1~126＝A 类 ｜ 128~191＝B 类 ｜ 192~223＝C 类 ｜ 224~239＝D 类 ｜ 240~255＝E 类。</li>
+        <li><b>顺手写出默认掩码和网络地址</b>：A 类 /8（255.0.0.0）、B 类 /16、C 类 /24；网络地址＝第一段照着写、后面全补 0。</li>
+      </ol>
+      <div style="margin:10px 0 4px;font-weight:700;font-size:13.5px;">套一遍（考试就考这种）</div>
+      <div class="note" style="margin:6px 0;">
+        <b>192.168.1.100</b> → 第一段是 <b>192</b> → 192 落在 192~223 这个区间 → 所以它是 <b>C 类地址</b>；默认掩码 255.255.255.0（/24）；网络地址 192.168.1.0；广播地址 192.168.1.255；可用主机 254 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>10.1.2.3</b> → 第一段 <b>10</b> → 落在 1~126 → <b>A 类地址</b>；掩码 255.0.0.0（/8）；网络地址 10.0.0.0；广播 10.255.255.255；可用主机 16 777 214 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>172.16.5.8</b> → 第一段 <b>172</b> → 落在 128~191 → <b>B 类地址</b>；掩码 255.255.0.0（/16）；网络地址 172.16.0.0；广播 172.16.255.255；可用主机 65 534 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>239.1.1.1</b> → 第一段 <b>239</b> → 落在 224~239 → <b>D 类地址</b>；它是组播地址，没有掩码、不能分配给某台主机。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>127.0.0.1</b> → 第一段 <b>127</b> → 它<b>不属于 A 类</b>（A 类只到 126）→ 这是<b>环回地址</b>，代表本机自己，不参与分类。
+      </div>
+    </li>
+    <li><span class="k">私有地址（必背）</span>：10.0.0.0/8（例 10.1.2.3）、172.16.0.0/12（例 172.16.5.8）、192.168.0.0/16（例 192.168.1.100）。这三段只能在内网使用，出公网必须经 NAT 转换。</li>
+    <li><span class="k">特殊地址</span>：127.0.0.0/8 环回（本机 127.0.0.1）；169.254.0.0/16 链路本地（DHCP 失败自动配置）；主机位全 0＝网络地址；主机位全 1＝广播地址；255.255.255.255 受限广播。</li>
+    <li><span class="k">IPv4 与 IPv6 区别</span>：32 位→128 位；首部简化、取消首部校验和；取消广播、改用组播；支持地址自动配置、内置 IPSec；地址空间与安全性大幅提升。</li>
+    <li><span class="k">路由器</span>：按路由表<b>最长前缀匹配</b>转发，逐跳下一跳；隔离广播域；三层交换机＝交换＋路由。</li>
+    <li><span class="k">NAT</span>：私有地址↔公有地址转换；常用 NAPT（PAT）用端口区分多台主机共享一个公网 IP。</li>
+    <li><span class="k">ICMP</span>：差错报告（目的不可达、超时）+ 询问报文（回送请求/应答）。<b>ping</b> 用它测连通；<b>traceroute</b> 靠逐次增大 TTL 找出路径。</li>
+    <li><span class="k">RIP 与 OSPF</span><span class="tag t-know">了解</span>：RIP 是距离矢量、以<b>跳数</b>为度量、最大 15 跳、30 s 周期更新、用 UDP 520 端口；OSPF 是链路状态、用 Dijkstra 算最短路径、按区域划分（0 区骨干）、以<b>带宽</b>算 cost、直接封装在 IP 上。</li>
+  </ul>
+  <div class="warn"><b>易错：</b>路由器封装的是 IP 分组，不负责纠错重传（可靠传输是 TCP 的事）；ARP 不属于网络层协议，但教材常和 IP 一起讲，考试出现时按「IP 求 MAC」的功能去判断。</div>
+</div>
+
+<!-- ========== 模块5 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 5　传输层<span class="tag t-must">掌握 TCP/UDP</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：为<b>进程之间</b>提供端到端通信，用<b>端口号</b>做复用／分用，附带差错检测与流量控制。</li>
+    <li><span class="k">端口分类</span>：0–1023 熟知端口；1024–49151 登记端口；49152–65535 动态端口。</li>
+    <li><span class="k">UDP</span>：无连接、不可靠、首部仅 8 字节、支持广播/组播、开销小、实时性好（视频、语音、DNS 查询）。</li>
+    <li><span class="k">TCP</span>：面向连接、可靠（序号＋确认＋重传）、字节流、全双工、首部 20 字节。</li>
+    <li><span class="k">三次握手</span>：SYN → SYN+ACK → ACK，目的是<b>同步序号、确认双方收发能力、防止失效的连接请求</b>。</li>
+    <li><span class="k">四次挥手</span>：FIN → ACK → FIN → ACK，主动关闭方最后进入 <b>TIME_WAIT</b>，等 2MSL。</li>
+    <li><span class="k">流量控制</span>：滑动窗口，接收方通过窗口字段（rwnd）告诉发送方还能收多少，防止把接收方淹没。</li>
+    <li><span class="k">拥塞控制</span>：慢开始（拥塞窗口指数增长）→ 拥塞避免（线性增长）→ 快重传（收到 3 个重复 ACK 立即重传）→ 快恢复。<b>流量控制是端到端，拥塞控制是全局</b>，二者常被混考。</li>
+  </ul>
+</div>
+
+<!-- ========== 模块6 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 6　应用层<span class="tag t-must">掌握 DNS / WWW / 端口</span></h3>
+  <ul>
+    <li><span class="k">DNS</span>：层次化域名系统，根→顶级域→权威域；域名解析有<b>递归查询</b>（交给别人查到底）与<b>迭代查询</b>（别人只告诉你下一步问谁）；默认 UDP 53。</li>
+    <li><span class="k">WWW</span>：URL 定位资源、HTTP 传输、HTML 描述页面。HTTP 是<b>无状态</b>协议，常用 GET／POST；状态码 200 成功、301/302 重定向、404 资源不存在、500 服务器错误。</li>
+    <li><span class="k">FTP</span>：<b>控制连接 21、数据连接 20</b>，两条连接分开——这是填空常考点。</li>
+    <li><span class="k">电子邮件</span>：<b>SMTP（25）发送／推送</b>，<b>POP3（110）或 IMAP（143）接收／拉取</b>。发送用推、接收用拉，别反。</li>
+    <li><span class="k">DHCP</span>：自动分配 IP，流程 <b>DISCOVER → OFFER → REQUEST → ACK</b>（四步记作 DORA），服务器 67／客户端 68，用广播，按<b>租约</b>使用。</li>
+  </ul>
+</div>
+
+<h2>三、必须背下来的速查表</h2>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">① 常用服务端口</h3>
+  <table>
+    <tr><th>端口</th><th>服务</th><th>端口</th><th>服务</th></tr>
+    <tr><td class="c">20 / 21</td><td>FTP 数据 / 控制</td><td class="c">80</td><td>HTTP</td></tr>
+    <tr><td class="c">22</td><td>SSH</td><td class="c">110</td><td>POP3</td></tr>
+    <tr><td class="c">23</td><td>Telnet</td><td class="c">143</td><td>IMAP</td></tr>
+    <tr><td class="c">25</td><td>SMTP</td><td class="c">443</td><td>HTTPS</td></tr>
+    <tr><td class="c">53</td><td>DNS</td><td class="c">161 / 162</td><td>SNMP</td></tr>
+    <tr><td class="c">67 / 68</td><td>DHCP 服务器 / 客户端</td><td class="c">3389</td><td>远程桌面</td></tr>
+  </table>
+</div>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">② TCP 与 UDP 对照</h3>
+  <table>
+    <tr><th>对比项</th><th>TCP</th><th>UDP</th></tr>
+    <tr><td>连接</td><td>面向连接（三次握手）</td><td>无连接</td></tr>
+    <tr><td>可靠性</td><td>可靠，确认＋重传</td><td>不可靠，尽力而为</td></tr>
+    <tr><td>数据形式</td><td>字节流</td><td>独立报文，保留边界</td></tr>
+    <tr><td>首部</td><td>20 字节</td><td>8 字节</td></tr>
+    <tr><td>通信方式</td><td>点对点、全双工</td><td>支持广播、组播</td></tr>
+    <tr><td>适用</td><td>文件、网页、邮件</td><td>视频、语音、DNS、DHCP</td></tr>
+  </table>
+</div>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">③ 设备工作在哪一层（判断题密集区）</h3>
+  <table>
+    <tr><th>设备</th><th>层</th><th>关键结论</th></tr>
+    <tr><td>中继器 / 集线器</td><td>物理层</td><td>不隔离冲突域，也不隔离广播域</td></tr>
+    <tr><td>网桥 / 二层交换机</td><td>数据链路层</td><td>隔离冲突域，<b>不</b>隔离广播域</td></tr>
+    <tr><td>路由器 / 三层交换机</td><td>网络层</td><td>隔离冲突域，也隔离广播域</td></tr>
+    <tr><td>网关</td><td>应用层</td><td>协议转换，可跨异构网络</td></tr>
+  </table>
+</div>
+
+<h2>四、子网划分：一套能默写的流程</h2>
+<div class="card">
+  <p><span class="k">第一步　写掩码</span>：把 /n 换成二进制，前 n 位是网络位，后面是主机位。</p>
+  <p><span class="k">第二步　算块大小</span>：块＝2<sup>主机位数</sup>；落在哪个块的起点，网络地址就是那个数。</p>
+  <p><span class="k">第三步　报三个数</span>：网络地址＝起始值；广播地址＝网络地址＋块−1；可用主机范围＝网络地址＋1 ～ 广播地址−1；<b>可用主机数＝2<sup>主机位</sup>−2</b>（减去网络地址和广播地址）。</p>
+
+  <h3>例 1</h3>
+  <p>192.168.1.0/26 默认掩码 255.255.255.192，主机位 6 位 → 块 64，可切 <b>4 个子网</b>，每个子网 <b>2⁶−2＝62</b> 台可用主机。</p>
+  <h3>例 2</h3>
+  <p>172.16.10.33/27：块 32，33 落在 32–63 区间 → 网络地址 <b>172.16.10.32</b>，广播地址 <b>172.16.10.63</b>，可用 <b>.33 – .62</b>。</p>
+  <div class="note">应用题还有一种问法：给主机数和子网数，反推借几位。主机数 ≥ 2<sup>n</sup>−2 且子网数 ≤ 2<sup>借位数</sup>，两个条件同时满足的那个位数才是答案。</div>
+</div>
+
+<h2>五、高频易错 10 条</h2>
+<div class="card">
+  <ol>
+    <li>TCP 工作在<b>传输层</b>，不是网络层（考纲判断示例就考这个）。</li>
+    <li>交换机<b>不</b>隔离广播域；划分 VLAN 或上路由器才能隔离。</li>
+    <li>ARP <b>请求广播、应答单播</b>，不是双向广播。</li>
+    <li>169.254.x.x 不是私有地址，是 <b>DHCP 失败后的链路本地地址</b>。</li>
+    <li>127.0.0.1 用来测<b>本机协议栈/网卡</b>是否正常，通了不代表能上外网。</li>
+    <li>SMTP 是<b>发送</b>邮件，POP3/IMAP 是<b>接收</b>。</li>
+    <li>FTP 有<b>两条</b>连接：21 控制、20 数据。</li>
+    <li>子网划分的可用主机数要 <b>减 2</b>，别直接写 2<sup>n</sup>。</li>
+    <li>流量控制针对接收方（滑动窗口），拥塞控制针对整个网络，别互换。</li>
+    <li>TTL 是<b>生存时间/跳数</b>，不是延迟时间；过一台路由器减 1。</li>
+  </ol>
+</div>
+
+<h2>六、每日自测：10 题轮着做</h2>
+<p>每天挑 3 题遮住答案口答，答不出来的当天回去补那一块。</p>
+
+<details class="quiz"><summary><span class="no">1.</span> 计算机网络系统由通信子网和＿＿＿子网组成。</summary><div class="ans"><b>资源</b>子网（主机、终端、软件、数据）。</div></details>
+
+<details class="quiz"><summary><span class="no">2.</span> 二层交换机可以隔离＿＿＿域，但不能隔离＿＿＿域。</summary><div class="ans">隔离<b>冲突</b>域；不隔离<b>广播</b>域。</div></details>
+
+<details class="quiz"><summary><span class="no">3.</span> 主机 IP 为 192.168.10.100/26，写出网络地址、广播地址和可用范围。</summary><div class="ans">块 64，100 落在 64–127 → 网络地址 <b>192.168.10.64</b>，广播地址 <b>192.168.10.127</b>，可用 <b>.65 – .126</b>（62 台）。</div></details>
+
+<details class="quiz"><summary><span class="no">4.</span> 某 PC 拿到 169.254.20.5 的地址，最可能的原因是什么？</summary><div class="ans">没有从 <b>DHCP 服务器</b>获得合法 IP，系统自动配置了链路本地地址。</div></details>
+
+<details class="quiz"><summary><span class="no">5.</span> TCP 三次握手的第二步，标志位是什么？</summary><div class="ans"><b>SYN＝1、ACK＝1</b>（服务器同意并确认）；第三步是 ACK＝1。</div></details>
+
+<details class="quiz"><summary><span class="no">6.</span> 交换机收到一个目的 MAC 不在地址表里的帧，怎么处理？</summary><div class="ans"><b>泛洪</b>：从除入端口外的所有端口转发出去。</div></details>
+
+<details class="quiz"><summary><span class="no">7.</span> ARP 协议解决什么问题？请求和应答分别怎么发？</summary><div class="ans">解决 <b>已知 IP 求 MAC</b>；请求<b>广播</b>，应答<b>单播</b>。</div></details>
+
+<details class="quiz"><summary><span class="no">8.</span> 发送电子邮件用哪个协议、什么端口？接收呢？</summary><div class="ans">发送 <b>SMTP，25</b>；接收 <b>POP3（110）或 IMAP（143）</b>。</div></details>
+
+<details class="quiz"><summary><span class="no">9.</span> 100 Mbps 的链路传一个 100 MB 的文件，理论最短传输时间约多少？（不计开销）</summary><div class="ans">100 MB＝800 Mbit，800÷100＝<b>约 8 秒</b>。注意 B 是字节、b 是比特，差 8 倍。</div></details>
+
+<details class="quiz"><summary><span class="no">10.</span> TTL 字段的作用是什么？</summary><div class="ans"><b>限制分组的生存时间（跳数）</b>，每过一台路由器减 1，减到 0 丢弃并回 ICMP 超时，防止分组在网络里无限循环。</div></details>
+
+<h2>七、每天 15 分钟怎么读</h2>
+<div class="card">
+  <div class="day"><b>0–3 min</b><span>只看<b>第三部分速查表</b>（端口、TCP/UDP、设备层）。这三张表是白送分，天天过一遍，考场上不用想。</span></div>
+  <div class="day"><b>3–11 min</b><span>精读<b>一个模块</b>，按下面的循环轮：</span></div>
+  <div class="day"><b>循环</b><span>周一 → 模块 1 概述｜周二 → 模块 2 物理层｜周三 → 模块 3 链路层（最重）｜周四 → 模块 4 网络层＋子网划分（最重）｜周五 → 模块 5 传输层｜周六 → 模块 6 应用层｜周日 → 只看易错 10 条＋自测题</span></div>
+  <div class="day"><b>11–15 min</b><span>做 3 道自测，答错的题回到对应模块原文，只看那一行。</span></div>
+  <div class="day"><b>周末加练</b><span>拿一张白纸默写「分层图＋每层协议＋设备」和「子网划分三步」，写得出来才算真记住。</span></div>
+</div>
+
+<div class="note">
+  <b>优先级判断依据：</b>本页所有“掌握／了解”标签都直接对应考纲原文措辞——考纲写「掌握」的（交换机与 ARP、CSMA/CD、二层配置、IP 地址与子网划分、TCP/UDP、DNS/WWW/端口）出题概率最高；写「了解」的（RIP/OSPF、编码类型、传输介质特性）先过一遍有印象即可，别在这里耗时间。
+</div>
+
+<footer>
+  依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）》2027 年版整理 · 内容范围与考纲条目一一对应<br>
+  每日一读 · 计算机网络基础
+</footer>
+
+
+    <div style="margin-top:18px;"><a class="jump-btn ghost" href="#dailyEntry">↑ 回到顶部（跳转入口）</a></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var KEY="zsb_net_checkins";
+  var box=document.getElementById("todayCheck");
+  var st=document.getElementById("stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var data=[
+    ["D1","①概述","网络发展、概念、分类（按范围/拓扑）、组成","能说清 LAN/MAN/WAN 区别"],
+    ["D2","①概述","电路交换与存储转发包交换的概念及特点","会比较两种交换方式的优缺点"],
+    ["D3","①概述","协议、层次、接口；OSI 七层与 TCP-IP 四层及各层功能","能默写两层体系对应关系"],
+    ["D4","②物理层","物理层与物理协议基本概念；数据通信基础（码元、带宽、速率）","认得术语并换算速率"],
+    ["D5","②物理层","传输介质类型及主要特性（双绞线/同轴/光纤/无线）","会说清各介质适用场景"],
+    ["D6","②物理层","数据编码类型与基本方法（曼彻斯特、差分曼彻斯特、NRZ）","认得出编码波形"],
+    ["D7","②物理层","多路复用分类与特点（频分/时分/波分/码分）；本章复盘","会区分四种复用 + 小测"],
+    ["D8","③链路层","数据链路层功能与服务（成帧、差错控制、流量控制）","会背三大功能"],
+    ["D9","③链路层","差错控制方法：奇偶校验、CRC 循环冗余校验","会算校验位与 CRC 余数"],
+    ["D10","③链路层","CSMA/CD 工作原理（载波监听、冲突检测、退避重发）","能完整讲清工作过程"],
+    ["D11","③链路层","ARP 协议：同网段与跨网段的解析过程","会画 ARP 请求与应答"],
+    ["D12","③链路层","交换机工作原理、MAC 地址表、转发与泛洪","能说清收到帧后怎么处理"],
+    ["D13","③链路层","虚拟局域网 VLAN 原理、access 口与 trunk 口","理解 VLAN 隔离广播域"],
+    ["D14","③链路层","二层交换机基本配置思路（建 VLAN、端口划分、trunk）；本章复盘","会口述配置步骤 + 小测"],
+    ["D15","④网络层","网络层功能与服务；IP 协议与 IP 数据报格式","能说清路由转发做什么"],
+    ["D16","④网络层","IP 地址分类 A/B/C/D/E、私有地址、特殊地址","会判地址类别与可用性"],
+    ["D17","④网络层","子网掩码与子网划分核心算法（求网络号、广播地址）","会由 IP + 掩码算网络号"],
+    ["D18","④网络层","子网划分实战：等长子网、可用主机数、可用地址范围","会给部门划子网并写出范围"],
+    ["D19","④网络层","变长子网掩码思路；按主机数反推掩码","会按需求选掩码"],
+    ["D20","④网络层","IP 路由与路由表、直连/静态/默认路由","会读路由表选下一跳"],
+    ["D21","④网络层","IPv4 与 IPv6 区别（地址长度、表示法、首部简化）","会说清三条主要区别"],
+    ["D22","④网络层","路由器工作原理；NAT 与 ICMP（了解）","理解私有地址如何转公网"],
+    ["D23","④网络层","路由选择协议 RIP 与 OSPF（了解，距离矢量 vs 链路状态）","会区分两者特点"],
+    ["D24","④网络层","排障工具 ping、traceroute 用法与结果判读；路由器/三层交换机配置思路；本章复盘","会用 ping 定位故障层 + 小测"],
+    ["D25","⑤传输层","传输层功能与服务、端口号与复用分用","会说清端口的作用"],
+    ["D26","⑤传输层","TCP 连接管理：三次握手、四次挥手、状态与序号","会完整画握手挥手图"],
+    ["D27","⑤传输层","UDP 协议特点（无连接、不可靠、首部简单）与 TCP 对比","会做 TCP/UDP 对比表"],
+    ["D28","⑤传输层","TCP 流量控制（滑动窗口）与拥塞控制（了解）","认得窗口怎么变"],
+    ["D29","⑤传输层","传输层综合对比与真题小练；本章复盘","判断题正确率 80% 以上 + 小测"],
+    ["D30","⑥应用层","DNS：域名层次结构、递归与迭代解析过程","会讲清一次域名解析流程"],
+    ["D31","⑥应用层","WWW 与 HTTP：URL、请求响应过程、常见状态码","会说 HTTP 取网页全过程"],
+    ["D32","⑥应用层","FTP、电子邮件（SMTP/POP3/IMAP）、DHCP（了解）","认得各协议用途与角色"],
+    ["D33","⑥应用层","常用服务端口号（20/21、22、23、25、53、67/68、80、110、143、443、3389）","能默写全部端口号"],
+    ["D34","⑥应用层","应用层综合 + 考纲 VLAN/DHCP 应用题拆解；基础阶段总复盘","会答 DHCP/回环/trunk 类填空 + 34 天回顾"]
+  ];
+  var DAY_KEY="zsb_net_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("dayList");
+  var prog=document.getElementById("dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+</script>
+</body>
+</html>

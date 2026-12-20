@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广西专升本数学 · 100天每日复习清单</title>
+<style>
+  :root{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#3B6FD4; --accent-soft:rgba(155,187,244,0.20);
+    --soft-blue:#9BBBF4;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+  header{padding:20px 0 12px;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+  .meta{font-size:13px;color:var(--sub);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:#2B4E8F;}
+  .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+  .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+  .grid{display:flex;flex-wrap:wrap;gap:12px;}
+  .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(155,187,244,0.12);}
+  .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+  .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+  .chap{flex:1 1 280px;min-width:0;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+  .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+  .arrow{color:var(--soft-blue);font-size:16px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12px;}
+  .table-scroll{overflow-x:auto;}
+  ol.prin{margin:0;padding-left:20px;font-size:13px;}
+  ol.prin li{margin:8px 0;}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(155,187,244,0.12);border-radius:12px;}
+  .check input{width:22px;height:22px;accent-color:var(--accent);}
+  .check .label{font-size:13.5px;font-weight:600;}
+  .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+  .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+  .kpi .num{font-size:18px;font-weight:700;}
+  .kpi .lab{font-size:11.5px;color:var(--sub);}
+  .daylist{display:flex;flex-direction:column;gap:8px;}
+  .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+  .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+  .day .body{flex:1;min-width:0;}
+  .day .tag{display:inline-block;font-size:10.5px;color:#2B4E8F;background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+  .day .task{font-size:12.5px;}
+  .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .day{align-items:center;}
+  .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+  .day.done .task{color:var(--sub);text-decoration:line-through;}
+  .day.done .pass{color:var(--sub);}
+  .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本数学 · 100 天每日复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（数学）2027 年版》｜距考试约 100 天｜基础弱适用</div>
+    <div class="check">
+      <input type="checkbox" id="todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">150 分</div><div class="lab">满分 · 120 分钟 · 闭卷笔试</div></div>
+      <div><div class="num">50 分</div><div class="lab">单选 10×5</div></div>
+      <div><div class="num">20 分</div><div class="lab">填空 4×5</div></div>
+      <div><div class="num">56 分</div><div class="lab">解答 7×8</div></div>
+      <div><div class="num">24 分</div><div class="lab">应用 2×12</div></div>
+    </div>
+    <div class="note">基础盘：选择 + 填空共 70 分，靠公式直接套用；解答 + 应用共 80 分，按步骤给分，写全过程。</div>
+  </section>
+
+  <!-- 100天三段 -->
+  <section class="card">
+    <h2>二、100 天三段节奏</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（55 天）</h3>
+        <p>主教材逐节过 + 吃透例题；概念懂、公式会写、基础题算对。不碰综合卷，按下面五章天数分配。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（30 天）</h3>
+        <p>试题分类汇编 + 专题；按题型提速，练解答题步骤规范，错题回炉。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺真题（15 天）</h3>
+        <p>近 5 年真题掐表 120 分钟；模拟节奏、查漏补缺、错题清零，公式本反复回看。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五章地图 -->
+  <section class="card">
+    <h2>三、考纲五章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 函数·极限·连续<span class="tag-days">15 天 · 地基</span></h2>
+        <div>
+          <span class="chip">定义域 / 值域</span>
+          <span class="chip">四性：单调·奇偶·有界·周期</span>
+          <span class="chip">复合函数分解</span>
+          <span class="chip">初等函数判定</span>
+          <span class="chip">极限四则与复合运算</span>
+          <span class="chip">两个重要极限</span>
+          <span class="chip">等价无穷小代换</span>
+          <span class="chip">连续 / 间断判定</span>
+          <span class="chip gray">了解：反函数、闭区间连续性质</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 导数·微分<span class="tag-days">12 天</span></h2>
+        <div>
+          <span class="chip">导数定义与几何意义</span>
+          <span class="chip">切线 / 法线方程</span>
+          <span class="chip">求导公式·四则·复合求导</span>
+          <span class="chip">隐函数 / 对数求导</span>
+          <span class="chip">高阶导数</span>
+          <span class="chip">微分公式</span>
+          <span class="chip gray">会：参数方程求导｜了解：微分形式不变性</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 导数的应用<span class="tag-days">8 天</span></h2>
+        <div>
+          <span class="chip">洛必达法则求极限</span>
+          <span class="chip">单调性判定</span>
+          <span class="chip">极值求法</span>
+          <span class="chip">最值及简单应用</span>
+          <span class="chip">凹凸性 · 拐点</span>
+          <span class="chip gray">了解：罗尔 / 拉格朗日 / 柯西中值定理、作图步骤</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 一元积分学<span class="tag-days">15 天 · 大头</span></h2>
+        <div>
+          <span class="chip">基本积分公式</span>
+          <span class="chip">直接 / 换元 / 分部积分</span>
+          <span class="chip">定积分几何意义</span>
+          <span class="chip">变上限积分求导</span>
+          <span class="chip">牛顿-莱布尼茨公式</span>
+          <span class="chip">定积分简单应用</span>
+          <span class="chip gray">会：广义积分计算</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 常微分方程<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">可分离变量</span>
+          <span class="chip">一阶线性</span>
+          <span class="chip">二阶常系数齐次</span>
+          <span class="chip">降阶法解高阶</span>
+          <span class="chip gray">了解：二阶线性解结构、二阶非齐次</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 55天逐日任务 -->
+  <section class="card">
+    <h2>四、基础阶段 55 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：晨读默写 → 学当天任务 → 做对应例题与小节练习 → 复盘错题。过关标准达不到就隔天补，不硬赶进度。</div>
+    <div class="day-progress" id="dayProgress"></div>
+    <div class="daylist" id="dayList">
+      <div class="day"><div class="no">D1</div><div class="body"><div class="task">清单加载中…</div></div></div>
+    </div>
+  </section>
+
+  <!-- 每日循环 -->
+  <section class="card">
+    <h2>五、基础弱 · 每天固定循环</h2>
+    <div class="flow">
+      <div class="step">晨读默写 10 分钟<span>翻公式本、默写当天公式</span></div>
+      <div class="arrow">→</div>
+      <div class="step">章节学习 + 例题 1.5–2 小时<span>跟教材 / 视频，弄懂再做</span></div>
+      <div class="arrow">→</div>
+      <div class="step">当日小节练习<span>不翻书，独立完成</span></div>
+      <div class="arrow">→</div>
+      <div class="step">错题复盘 20 分钟<span>记题目 + 错因 + 正解步骤</span></div>
+    </div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>六、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>资料</th><th>怎么用</th><th>取舍提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主教材（主线）</td>
+            <td>高教社《广西普通高等教育专升本考试复习指导·数学（第2版）》覃海英、梁东颖，ISBN 978-7-04-065651-0</td>
+            <td>阶段一逐节跟：概念 → 例题做一遍 → 小节练习</td>
+            <td>广西本地按考纲编写，优先于通用教材</td>
+          </tr>
+          <tr>
+            <td>配套题册</td>
+            <td>同系列《模拟卷及试题分类汇编（第2版）》ISBN 978-7-04-065652-7</td>
+            <td>阶段二按题型专题刷，配合错题本</td>
+            <td>教材例题吃透后再上题册，别一上来刷题</td>
+          </tr>
+          <tr>
+            <td>历年真题</td>
+            <td>广西专升本数学近 5 年真题</td>
+            <td>阶段三掐表 120 分钟，做完逐题复盘，至少二刷</td>
+            <td>真题是难度与手感基准</td>
+          </tr>
+          <tr>
+            <td>工具书（备查）</td>
+            <td>同济《高等数学（第七版）上册》</td>
+            <td>只在概念、推导看不懂时翻对应章节</td>
+            <td>基础弱别拿它当起步课本，很多内容考纲不涉及</td>
+          </tr>
+          <tr>
+            <td>公式本（自制·最高频）</td>
+            <td>自整理：求导公式表、基本积分表、等价无穷小、两个重要极限、微分方程解法分类</td>
+            <td>每天早晚各翻一遍，晨读默写</td>
+            <td>不用另买厚手册，自己抄一遍记得最牢</td>
+          </tr>
+          <tr>
+            <td>视频课（补差）</td>
+            <td>B站 / 专升本机构高数系统课，只跟考纲对应章节</td>
+            <td>教材卡壳时看讲解；听不懂就换老师</td>
+            <td>只补卡点章节，别全程刷视频当学习</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 硬原则 -->
+  <section class="card">
+    <h2>七、几条硬原则</h2>
+    <ol class="prin">
+      <li><b>顺序不能跳：</b>函数极限连续 → 导数微分 → 导数应用 → 积分 → 微分方程。极限是地基，这里卡壳后面全听天书。</li>
+      <li><b>先保 70 分基础盘：</b>选择 + 填空把公式本和例题练熟就能拿；大题步骤写全、别跳步，做不完也拿过程分。</li>
+      <li><b>错题本记三样：</b>原题、错因（公式记错 / 方法选错 / 计算粗心）、正确步骤。每天复盘前一天错题，比刷新题重要。</li>
+      <li><b>"了解"层级不硬抠：</b>中值定理证明、微分形式不变性、二阶非齐次方程，记住结论和套路即可，别陷在推导里。</li>
+    </ol>
+    <div class="note">大纲依据：广西招生考试院《广西普通高等教育专升本考试大纲与说明（数学）（2027 年版）》。教材信息来自高等教育出版社图书目录。</div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  try{
+    var KEY = "zsb_math_checkins";
+    var box = document.getElementById("todayCheck");
+    var stats = document.getElementById("stats");
+    function today(){
+      var d = new Date();
+      return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; }
+    }
+    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function streak(arr){
+      var set = {}; arr.forEach(function(x){set[x]=1;});
+      var n=0, d=new Date();
+      if(!set[today()]){ d.setDate(d.getDate()-1); }
+      while(set[d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")]){
+        n++; d.setDate(d.getDate()-1);
+      }
+      return n;
+    }
+    var arr = load();
+    var t = today();
+    if(arr.indexOf(t)>=0){ box.checked = true; }
+    function render(){
+      var a = load();
+      stats.innerHTML = "累计打卡 "+a.length+" 天<br>连续 "+streak(a)+" 天";
+    }
+    box.addEventListener("change", function(){
+      var a = load();
+      if(box.checked){ if(a.indexOf(t)<0) a.push(t); }
+      else{ a = a.filter(function(x){return x!==t;}); }
+      save(a); render();
+    });
+    render();
+  }catch(e){
+    var s=document.getElementById("stats");
+    if(s){ s.textContent="打卡记录需在浏览器本地保存"; }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  try{
+    var data=[
+      ["D1","①极限连续","函数概念与三要素；求定义域、值域","能求分式、根式、对数复合的定义域"],
+      ["D2","①极限连续","函数四性：有界、单调、奇偶、周期","会判断常见函数奇偶性与单调区间"],
+      ["D3","①极限连续","反函数概念与简单求法；函数四则运算","能由原函数写出简单反函数"],
+      ["D4","①极限连续","复合函数的复合与分解","能把复合函数拆到基本初等函数"],
+      ["D5","①极限连续","基本初等函数图像与性质；初等函数判定","认得出五类基本初等函数图像"],
+      ["D6","①极限连续","极限概念与性质；极限四则运算","会算直接代入型极限"],
+      ["D7","①极限连续","复合函数极限运算法则","中等代入型极限练熟"],
+      ["D8","①极限连续","重要极限①：lim sinx/x = 1","套用①求含三角函数的极限"],
+      ["D9","①极限连续","重要极限②：lim(1+1/x)^x = e","套用②求 1^∞ 型极限"],
+      ["D10","①极限连续","无穷小与无穷大概念、关系及阶的比较","会比较无穷小阶"],
+      ["D11","①极限连续","等价无穷小代换求极限","熟记常用等价无穷小并用于代换"],
+      ["D12","①极限连续","连续概念；某点连续判定","会判分段函数在分段点是否连续"],
+      ["D13","①极限连续","间断点定义与判定","能找间断点并判断类型"],
+      ["D14","①极限连续","连续函数运算连续性、初等函数连续性；闭区间连续性质","记住结论与用途"],
+      ["D15","①极限连续","第一章综合复盘","极限求法串讲 + 错题重做 + 基础小测"],
+      ["D16","②导数微分","导数定义；可导与连续的关系","理解定义式，知道可导必连续"],
+      ["D17","②导数微分","导数几何意义；切线、法线方程","会求曲线在指定点的切线与法线"],
+      ["D18","②导数微分","基本初等函数导数公式","背熟并默写求导公式表"],
+      ["D19","②导数微分","导数四则运算法则","会用和、差、积、商求导"],
+      ["D20","②导数微分","复合函数求导法则","重点多练多层复合求导"],
+      ["D21","②导数微分","反函数求导法","会求简单反函数的导数"],
+      ["D22","②导数微分","隐函数求导法","会对隐函数两边求导"],
+      ["D23","②导数微分","对数求导法","会用于幂指函数与连乘除形式"],
+      ["D24","②导数微分","参数方程确定函数求导","会求一阶导数"],
+      ["D25","②导数微分","高阶导数","会求二阶及简单 n 阶导数"],
+      ["D26","②导数微分","微分定义、公式与法则；可微/可导/连续关系","会求微分 dy"],
+      ["D27","②导数微分","第二章综合复盘","求导综合题 + 错题重做 + 小测"],
+      ["D28","③导数应用","罗尔、拉格朗日、柯西中值定理","记条件与结论，不硬抠证明"],
+      ["D29","③导数应用","洛必达法则求极限","会处理 0/0、∞/∞ 型"],
+      ["D30","③导数应用","函数单调性判定","会求单调区间"],
+      ["D31","③导数应用","函数极值概念与求法","会找驻点并判断极值"],
+      ["D32","③导数应用","最值求法及简单应用","会求闭区间最值与简单实际最值"],
+      ["D33","③导数应用","凹凸性判定；拐点求法","会判凹凸、找拐点"],
+      ["D34","③导数应用","函数作图步骤（了解）","本章题型串练"],
+      ["D35","③导数应用","第三章综合复盘","错题重做 + 小测"],
+      ["D36","④积分学","原函数与不定积分概念；基本性质","理解原函数与不定积分的关系"],
+      ["D37","④积分学","基本积分公式","背熟并默写积分公式表"],
+      ["D38","④积分学","直接积分法","用公式直接凑出被积函数"],
+      ["D39","④积分学","第一类换元法（凑微分）","掌握常见凑微分形式"],
+      ["D40","④积分学","第二类换元法（简单根式）","会用根式换元去根号"],
+      ["D41","④积分学","分部积分法","掌握 u 的选择规律与典型题型"],
+      ["D42","④积分学","定积分概念与性质；几何意义","会用几何意义读定积分"],
+      ["D43","④积分学","变上限积分函数及求导定理","会对变上限积分求导"],
+      ["D44","④积分学","牛顿-莱布尼茨公式","会用公式计算定积分"],
+      ["D45","④积分学","定积分换元积分法","会定积分换元（含上下限变换）"],
+      ["D46","④积分学","定积分分部积分法","会定积分分部积分"],
+      ["D47","④积分学","广义积分概念与计算","会判收敛并算简单广义积分"],
+      ["D48","④积分学","定积分简单应用","会求平面图形面积等几何应用"],
+      ["D49","④积分学","积分综合题型串练","不定 + 定积分混合练"],
+      ["D50","④积分学","第四章综合复盘","错题重做 + 小测"],
+      ["D51","⑤微分方程","微分方程概念：阶、解、通解、初始条件、特解","能识别基本概念"],
+      ["D52","⑤微分方程","可分离变量微分方程","会分离变量并积分求解"],
+      ["D53","⑤微分方程","一阶线性微分方程","会套通解公式求解"],
+      ["D54","⑤微分方程","降阶法高阶；二阶常系数齐次线性微分方程","会解齐次方程"],
+      ["D55","⑤微分方程","二阶线性解结构、二阶非齐次（了解）；基础阶段总复盘","全章错题清零 + 55 天回顾"]
+    ];
+    var DAY_KEY="zsb_math_day_checks";
+    function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+    function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+    var done=loadDays();
+    var box=document.getElementById("dayList");
+    var prog=document.getElementById("dayProgress");
+    if(!box) return;
+    function renderProg(){
+      if(!prog) return;
+      var n=done.length;
+      prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+    }
+    box.innerHTML=data.map(function(r){
+      var id=r[0], d=done.indexOf(id)>=0;
+      return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+        '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+        '<div class="no">'+id+'</div>'+
+        '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+    }).join("");
+    renderProg();
+    box.addEventListener("change", function(e){
+      var cb=e.target;
+      if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+      var id=cb.getAttribute("data-day");
+      var row=cb.closest(".day");
+      if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+      else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+      saveDays(done); renderProg();
+    });
+  }catch(e){
+    var b=document.getElementById("dayList");
+    if(b){ b.innerHTML='<div class="day"><div class="body"><div class="task">逐日任务加载失败，按上方五章考点顺序复习即可。</div></div></div>'; }
+  }
+})();
+</script>
+</body>
+</html>

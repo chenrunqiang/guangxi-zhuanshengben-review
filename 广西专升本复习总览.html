@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F3EE">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>广西专升本 · 复习总览（五科合并）</title>
+<style>
+
+  :root{
+    --page-bg:#F4F3EE; --page-text:#1A1B1C; --page-sub:#6B7280;
+    --page-card:#FFFFFF; --page-line:#E4E3DD;
+    --bar-bg:rgba(255,255,255,0.88);
+    --bar-h:56px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{margin:0;padding:0;background:var(--page-bg);color:var(--page-text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;
+    -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+
+  /* ===== 顶部导航 ===== */
+  .topbar{position:sticky;top:0;z-index:100;background:var(--bar-bg);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--page-line);}
+  .topbar-inner{max-width:960px;margin:0 auto;padding:0 12px;height:var(--bar-h);
+    padding-left:calc(12px + env(safe-area-inset-left, 0px));
+    padding-right:calc(12px + env(safe-area-inset-right, 0px));
+    display:flex;align-items:center;gap:10px;}
+  .brand{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;
+    text-decoration:none;white-space:nowrap;}
+  .brand small{font-size:11px;font-weight:400;color:var(--page-sub);}
+  .nav{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    touch-action:pan-x;scrollbar-width:none;padding:4px 2px;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:38px;
+    font-size:13px;font-weight:600;color:#44474E;text-decoration:none;padding:6px 11px;
+    border-radius:9px;white-space:nowrap;touch-action:manipulation;
+    border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+  .nav a:hover{background:rgba(0,0,0,0.05);}
+  .nav a.active{background:#1A1B1C;color:#fff;}
+
+  /* ===== 总览页 ===== */
+  #home{display:none;max-width:960px;margin:0 auto;padding:26px 16px 60px;
+    padding-bottom:calc(60px + env(safe-area-inset-bottom, 0px));}
+  #home.active{display:block;}
+  .home-kicker{font-size:12.5px;color:var(--page-sub);letter-spacing:.3px;margin-bottom:6px;}
+  #home h1{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:.2px;}
+  .home-lead{font-size:14px;color:#4B5563;margin:0 0 22px;max-width:720px;}
+  .home-lead b{color:var(--page-text);}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+  .subj-card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;
+    background:var(--page-card);border:1px solid var(--page-line);border-radius:16px;
+    padding:18px 16px 14px 18px;overflow:hidden;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;}
+  .subj-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sa);}
+  .subj-card:hover{transform:translateY(-2px);border-color:var(--sa);
+    box-shadow:0 10px 26px rgba(26,27,28,0.10);}
+  .subj-card:focus-visible{outline:2px solid var(--sa);outline-offset:2px;}
+  .subj-emoji{font-size:22px;line-height:1;}
+  .subj-name{font-size:17px;font-weight:700;color:var(--page-text);}
+  .subj-desc{font-size:12.5px;color:var(--page-sub);min-height:38px;}
+  .subj-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .subj-pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:7px;
+    background:var(--sa-soft);color:var(--sa);}
+  .subj-pill:empty{display:none;}
+  .subj-go{margin-top:8px;font-size:13px;font-weight:700;color:var(--sa);}
+  .site-footer{max-width:960px;margin:26px auto 0;padding:16px 16px 30px;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px));
+    border-top:1px solid var(--page-line);color:var(--page-sub);font-size:11.5px;line-height:1.85;}
+  .site-footer-title{font-size:12.5px;font-weight:700;color:#44474E;margin:0 0 6px;}
+  .site-footer p{margin:0 0 6px;}
+  .site-footer p:last-child{margin-bottom:0;}
+
+  /* ===== 每日打卡 ===== */
+  .ck-wrap{max-width:760px;margin:0 auto;padding:6px 14px 0;}
+  .ck-head{padding:14px 2px 4px;}
+  .ck-head h1{font-size:20px;margin:0 0 4px;font-weight:700;}
+  .ck-date{font-size:13px;color:var(--page-sub);}
+  .ck-card{background:var(--page-card);border:1px solid var(--page-line);border-radius:14px;
+    padding:14px;margin:14px 0;}
+  .ck-card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .ck-sum-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .ck-sum-title{font-size:15px;font-weight:700;}
+  .ck-sum-sub{font-size:12.5px;color:var(--page-sub);margin-top:3px;}
+  .ck-ring{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:13.5px;font-weight:800;color:#2E7D5B;position:relative;
+    background:conic-gradient(#2E7D5B var(--pct,0%), rgba(0,0,0,0.07) 0);}
+  .ck-ring::before{content:"";position:absolute;top:5px;right:5px;bottom:5px;left:5px;
+    border-radius:50%;background:var(--page-card);}
+  .ck-ring span{position:relative;z-index:1;}
+  .ck-bar{height:8px;border-radius:99px;background:rgba(0,0,0,0.07);margin-top:12px;overflow:hidden;}
+  .ck-bar span{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#3B6FD4,#2F8F83);transition:width .25s ease;}
+  .ck-list{display:flex;flex-direction:column;gap:8px;}
+  .ck-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
+    background:rgba(0,0,0,0.025);border:1px solid transparent;cursor:pointer;
+    touch-action:manipulation;transition:background .15s,border-color .15s;}
+  .ck-row:hover{border-color:var(--page-line);background:#FCFBF8;}
+  .ck-row.done{background:var(--cs);border-color:transparent;}
+  .ck-check{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--c);cursor:pointer;}
+  .ck-emoji{flex:0 0 auto;font-size:16px;line-height:1;}
+  .ck-name{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;}
+  .ck-row.done .ck-name{color:#6B7280;text-decoration:line-through;}
+  .ck-total{flex:0 0 auto;font-size:11.5px;color:var(--page-sub);white-space:nowrap;}
+  .ck-go{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--c);text-decoration:none;
+    padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.72);
+    border:1px solid var(--page-line);white-space:nowrap;}
+  .ck-go:hover{border-color:var(--c);}
+  .ck-note{font-size:11.5px;color:var(--page-sub);margin-top:10px;line-height:1.7;}
+  .ck-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .ck-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .ck-table th,.ck-table td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--page-line);}
+  .ck-table thead th{font-size:11px;color:var(--page-sub);font-weight:600;line-height:1.35;}
+  .ck-table thead th.today{color:#1A1B1C;}
+  .ck-table tbody th{text-align:left;font-weight:600;font-size:12.5px;white-space:nowrap;
+    padding-right:8px;}
+  .ck-table tr:last-child th,.ck-table tr:last-child td{border-bottom:none;}
+  .ck-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+  .ck-table td{font-size:14px;line-height:1;}
+  .ck-table td.on{color:#2E7D5B;}
+  .ck-table td.off{color:#C9C8C2;}
+  .ck-table td.today{background:rgba(0,0,0,0.035);}
+
+  /* ===== 学习网站 / AI 工具模块 ===== */
+  .tools-module{margin-top:16px;background:var(--page-card);border:1px solid var(--page-line);
+    border-radius:16px;overflow:hidden;}
+  .tools-module>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
+    padding:16px 18px;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+  .tools-module>summary::-webkit-details-marker{display:none;}
+  .tools-module>summary:hover{background:rgba(0,0,0,0.02);}
+  .tools-module>summary:focus-visible{outline:2px solid #1A1B1C;outline-offset:-2px;}
+  .tools-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;font-size:21px;background:linear-gradient(135deg,#EAF1FE,#F7F4EC);
+    border:1px solid var(--page-line);}
+  .tools-head{flex:1 1 auto;min-width:0;}
+  .tools-title{display:block;font-size:16.5px;font-weight:700;line-height:1.35;}
+  .tools-sub{display:block;font-size:12.5px;color:var(--page-sub);margin-top:2px;}
+  .tools-arrow{flex:0 0 auto;font-size:12px;font-weight:600;color:#44474E;border:1px solid var(--page-line);
+    border-radius:9px;padding:4px 10px;background:#F7F6F2;white-space:nowrap;}
+  .tools-arrow::after{content:"展开 ▾";}
+  .tools-module[open]>summary .tools-arrow{background:#1A1B1C;color:#fff;border-color:#1A1B1C;}
+  .tools-module[open]>summary .tools-arrow::after{content:"收起 ▴";}
+  .tools-body{padding:2px 18px 18px;border-top:1px dashed var(--page-line);}
+  .tool-group{margin-top:14px;--tc:#3B6FD4;--tc-soft:rgba(155,187,244,0.24);}
+  .tool-group.g-ai{--tc:#7C5BD6;--tc-soft:rgba(180,160,240,0.24);}
+  .tool-group.g-tool{--tc:#2F8F83;--tc-soft:rgba(148,212,208,0.28);}
+  .tool-group-title{font-size:12.5px;font-weight:700;color:#44474E;margin-bottom:8px;display:flex;
+    align-items:center;gap:6px;}
+  .tool-group-title::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--tc);}
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:9px;}
+  .tool-link{display:flex;align-items:center;gap:8px;text-decoration:none;padding:9px 11px;
+    min-height:42px;touch-action:manipulation;
+    border:1px solid var(--page-line);border-radius:11px;background:#FCFBF8;
+    font-size:13px;font-weight:600;color:var(--page-text);
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease,background .15s ease;}
+  .tool-link:hover{transform:translateY(-1px);border-color:var(--tc);box-shadow:0 6px 16px rgba(26,27,28,.08);background:#fff;}
+  .tool-link:focus-visible{outline:2px solid var(--tc);outline-offset:2px;}
+  .tool-emoji{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;font-size:14px;background:var(--tc-soft);}
+  .tool-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tool-ext{flex:0 0 auto;font-size:11px;color:var(--page-sub);}
+  .tools-tip{margin-top:14px;font-size:11.5px;color:var(--page-sub);}
+
+  /* ===== 科目复习区 ===== */
+  .subject-panel{display:none;}
+  .subject-panel.active{display:block;}
+  .subject-panel [id]{scroll-margin-top:calc(var(--bar-h) + 12px);}
+  .panel-bar{max-width:760px;margin:0 auto;padding:12px 14px 0;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;}
+  .back-home{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;
+    text-decoration:none;color:#44474E;background:#fff;border:1px solid var(--page-line);
+    border-radius:10px;padding:6px 12px;min-height:38px;touch-action:manipulation;}
+  .back-home:hover{border-color:#A8A79F;}
+  .panel-bar-title{font-size:12px;color:var(--page-sub);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;}
+  .subject-body{padding-bottom:56px;
+    padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px));}
+
+  @media (max-width:520px){
+    .brand small{display:none;}
+    #home{padding-top:20px;}
+    #home h1{font-size:22px;}
+    .panel-bar{padding-top:10px;}
+    .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .tool-link{padding:8px 9px;font-size:12.5px;gap:6px;}
+    .tool-emoji{width:24px;height:24px;font-size:13px;}
+    .tool-ext{display:none;}
+    .tools-body{padding:2px 14px 16px;}
+    .tools-module>summary{padding:14px 14px;gap:10px;}
+    .tools-ico{width:38px;height:38px;font-size:19px;}
+    .tools-title{font-size:15.5px;}
+  }
+
+  @media print{
+    .topbar,.panel-bar,.tools-module,.home-lead,.home-kicker{display:none !important;}
+    body{background:#fff;}
+    #home{padding:0;max-width:none;}
+    .subj-card,.card,.day,details{break-inside:avoid;}
+    .subj-card:hover{transform:none;box-shadow:none;}
+    .subject-body{padding-bottom:0;}
+  }
+
+/* ===== C 语言程序设计 ===== */
+#clang{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#C2703A; --accent-soft:rgba(232,178,140,0.26);
+    --soft-warm:#E8B28C; --deep:#8A4A22;
+  }
+#clang *{box-sizing:border-box;}
+#clang .subject-body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+#clang .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+#clang header{padding:20px 0 12px;}
+#clang h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+#clang .meta{font-size:13px;color:var(--sub);}
+#clang .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+#clang .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+#clang .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+#clang .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+#clang .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+#clang .grid{display:flex;flex-wrap:wrap;gap:12px;}
+#clang .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(232,178,140,0.16);}
+#clang .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+#clang .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+#clang .chap{flex:1 1 280px;min-width:0;}
+#clang .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+#clang .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+#clang .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+#clang .arrow{color:var(--soft-warm);font-size:16px;}
+#clang table{width:100%;border-collapse:collapse;font-size:12.5px;}
+#clang th, #clang td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+#clang th{color:var(--sub);font-weight:600;font-size:12px;}
+#clang .table-scroll{overflow-x:auto;}
+#clang ol.prin{margin:0;padding-left:20px;font-size:13px;}
+#clang ol.prin li{margin:8px 0;}
+#clang .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(232,178,140,0.16);border-radius:12px;}
+#clang .check input{width:22px;height:22px;accent-color:var(--accent);}
+#clang .check .label{font-size:13.5px;font-weight:600;}
+#clang .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+#clang .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+#clang .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+#clang .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+#clang .kpi .num{font-size:18px;font-weight:700;}
+#clang .kpi .lab{font-size:11.5px;color:var(--sub);}
+#clang .daylist{display:flex;flex-direction:column;gap:8px;}
+#clang .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+#clang .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+#clang .day .body{flex:1;min-width:0;}
+#clang .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+#clang .day .task{font-size:12.5px;}
+#clang .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+#clang .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+#clang .weight-name{flex:0 0 124px;font-size:12.5px;}
+#clang .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+#clang .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+#clang .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+#clang .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+#clang .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(232,178,140,0.16);}
+#clang .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+#clang .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+#clang .day{align-items:center;}
+#clang .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+#clang .day.done .task{color:var(--sub);text-decoration:line-through;}
+#clang .day.done .pass{color:var(--sub);}
+#clang .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+#clang .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+#clang .sample b{color:var(--accent);}
+/* ===== 数学 ===== */
+#math{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#3B6FD4; --accent-soft:rgba(155,187,244,0.20);
+    --soft-blue:#9BBBF4;
+  }
+#math *{box-sizing:border-box;}
+#math .subject-body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+#math .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+#math header{padding:20px 0 12px;}
+#math h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+#math .meta{font-size:13px;color:var(--sub);}
+#math .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+#math .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+#math .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:#2B4E8F;}
+#math .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+#math .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+#math .grid{display:flex;flex-wrap:wrap;gap:12px;}
+#math .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(155,187,244,0.12);}
+#math .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+#math .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+#math .chap{flex:1 1 280px;min-width:0;}
+#math .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+#math .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+#math .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+#math .arrow{color:var(--soft-blue);font-size:16px;}
+#math table{width:100%;border-collapse:collapse;font-size:12.5px;}
+#math th, #math td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+#math th{color:var(--sub);font-weight:600;font-size:12px;}
+#math .table-scroll{overflow-x:auto;}
+#math ol.prin{margin:0;padding-left:20px;font-size:13px;}
+#math ol.prin li{margin:8px 0;}
+#math .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(155,187,244,0.12);border-radius:12px;}
+#math .check input{width:22px;height:22px;accent-color:var(--accent);}
+#math .check .label{font-size:13.5px;font-weight:600;}
+#math .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+#math .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+#math .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+#math .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+#math .kpi .num{font-size:18px;font-weight:700;}
+#math .kpi .lab{font-size:11.5px;color:var(--sub);}
+#math .daylist{display:flex;flex-direction:column;gap:8px;}
+#math .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+#math .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+#math .day .body{flex:1;min-width:0;}
+#math .day .tag{display:inline-block;font-size:10.5px;color:#2B4E8F;background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+#math .day .task{font-size:12.5px;}
+#math .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+#math .day{align-items:center;}
+#math .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+#math .day.done .task{color:var(--sub);text-decoration:line-through;}
+#math .day.done .pass{color:var(--sub);}
+#math .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+/* ===== 英语 ===== */
+#eng{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#A9485F; --accent-soft:rgba(232,168,186,0.24);
+    --soft-rose:#E8A8BC; --deep:#7A2F42;
+  }
+#eng *{box-sizing:border-box;}
+#eng .subject-body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+#eng .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+#eng header{padding:20px 0 12px;}
+#eng h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+#eng .meta{font-size:13px;color:var(--sub);}
+#eng .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+#eng .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+#eng .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+#eng .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+#eng .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+#eng .grid{display:flex;flex-wrap:wrap;gap:12px;}
+#eng .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(232,168,186,0.16);}
+#eng .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+#eng .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+#eng .chap{flex:1 1 280px;min-width:0;}
+#eng table{width:100%;border-collapse:collapse;font-size:12.5px;}
+#eng th, #eng td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+#eng th{color:var(--sub);font-weight:600;font-size:12px;}
+#eng .table-scroll{overflow-x:auto;}
+#eng ol.prin{margin:0;padding-left:20px;font-size:13px;}
+#eng ol.prin li{margin:8px 0;}
+#eng .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(232,168,186,0.16);border-radius:12px;}
+#eng .check input{width:22px;height:22px;accent-color:var(--accent);}
+#eng .check .label{font-size:13.5px;font-weight:600;}
+#eng .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+#eng .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+#eng .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+#eng .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+#eng .kpi .num{font-size:18px;font-weight:700;}
+#eng .kpi .lab{font-size:11.5px;color:var(--sub);}
+#eng .daylist{display:flex;flex-direction:column;gap:8px;}
+#eng .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+#eng .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+#eng .day .body{flex:1;min-width:0;}
+#eng .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+#eng .day .task{font-size:12.5px;}
+#eng .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+#eng .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+#eng .weight-name{flex:0 0 124px;font-size:12.5px;}
+#eng .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+#eng .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+#eng .weight-val{flex:0 0 92px;font-size:12px;text-align:right;color:var(--sub);}
+#eng .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+#eng .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(232,168,186,0.16);}
+#eng .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+#eng .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+#eng .day{align-items:center;}
+#eng .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+#eng .day.done .task{color:var(--sub);text-decoration:line-through;}
+#eng .day.done .pass{color:var(--sub);}
+#eng .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+#eng .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+#eng .sample b{color:var(--accent);}
+#eng .en{font-family:Georgia,'Times New Roman',serif;font-style:italic;}
+/* ===== 电工电子基础 ===== */
+#ee{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#2F8F83; --accent-soft:rgba(148,212,208,0.24);
+    --soft-teal:#94D4D0;
+  }
+#ee *{box-sizing:border-box;}
+#ee .subject-body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+#ee .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+#ee header{padding:20px 0 12px;}
+#ee h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+#ee .meta{font-size:13px;color:var(--sub);}
+#ee .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+#ee .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+#ee .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:#1F6B62;}
+#ee .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+#ee .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+#ee .grid{display:flex;flex-wrap:wrap;gap:12px;}
+#ee .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(148,212,208,0.16);}
+#ee .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+#ee .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+#ee .chap{flex:1 1 280px;min-width:0;}
+#ee .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+#ee .step{flex:1 1 130px;min-width:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;}
+#ee .step span{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+#ee .arrow{color:var(--soft-teal);font-size:16px;}
+#ee table{width:100%;border-collapse:collapse;font-size:12.5px;}
+#ee th, #ee td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+#ee th{color:var(--sub);font-weight:600;font-size:12px;}
+#ee .table-scroll{overflow-x:auto;}
+#ee ol.prin{margin:0;padding-left:20px;font-size:13px;}
+#ee ol.prin li{margin:8px 0;}
+#ee .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(148,212,208,0.16);border-radius:12px;}
+#ee .check input{width:22px;height:22px;accent-color:var(--accent);}
+#ee .check .label{font-size:13.5px;font-weight:600;}
+#ee .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+#ee .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+#ee .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+#ee .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+#ee .kpi .num{font-size:18px;font-weight:700;}
+#ee .kpi .lab{font-size:11.5px;color:var(--sub);}
+#ee .daylist{display:flex;flex-direction:column;gap:8px;}
+#ee .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+#ee .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+#ee .day .body{flex:1;min-width:0;}
+#ee .day .tag{display:inline-block;font-size:10.5px;color:#1F6B62;background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+#ee .day .task{font-size:12.5px;}
+#ee .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+#ee .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+#ee .weight-name{flex:0 0 124px;font-size:12.5px;}
+#ee .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+#ee .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+#ee .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+#ee .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+#ee .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(148,212,208,0.16);}
+#ee .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+#ee .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+#ee .day{align-items:center;}
+#ee .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+#ee .day.done .task{color:var(--sub);text-decoration:line-through;}
+#ee .day.done .pass{color:var(--sub);}
+#ee .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+/* ===== 计算机网络基础 ===== */
+#net{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:#E4E3DD; --accent:#5B5BD6; --accent-soft:rgba(170,170,235,0.26);
+    --soft-indigo:#AAAAEB; --deep:#3B3B96;
+  }
+#net *{box-sizing:border-box;}
+#net .subject-body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);
+    font-family:'PingFang SC','Segoe UI','Microsoft YaHei',Arial,sans-serif;line-height:1.6;}
+#net .wrap{max-width:760px;margin:0 auto;padding:0 14px;}
+#net header{padding:20px 0 12px;}
+#net h1{font-size:20px;margin:0 0 6px;font-weight:700;}
+#net .meta{font-size:13px;color:var(--sub);}
+#net .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;}
+#net .card h2{font-size:16px;margin:0 0 10px;font-weight:600;}
+#net .chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--deep);}
+#net .chip.gray{background:rgba(0,0,0,0.05);color:var(--sub);}
+#net .tag-days{display:inline-block;font-size:11px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600;}
+#net .grid{display:flex;flex-wrap:wrap;gap:12px;}
+#net .stage{flex:1 1 210px;min-width:0;padding:12px;border-radius:12px;background:rgba(170,170,235,0.16);}
+#net .stage h3{font-size:14px;margin:0 0 6px;color:var(--accent);}
+#net .stage p{font-size:12.5px;color:#4B5563;margin:0;}
+#net .chap{flex:1 1 280px;min-width:0;}
+#net table{width:100%;border-collapse:collapse;font-size:12.5px;}
+#net th, #net td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+#net th{color:var(--sub);font-weight:600;font-size:12px;}
+#net .table-scroll{overflow-x:auto;}
+#net ol.prin{margin:0;padding-left:20px;font-size:13px;}
+#net ol.prin li{margin:8px 0;}
+#net .check{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:rgba(170,170,235,0.16);border-radius:12px;}
+#net .check input{width:22px;height:22px;accent-color:var(--accent);}
+#net .check .label{font-size:13.5px;font-weight:600;}
+#net .stats{font-size:12px;color:var(--sub);margin-left:auto;text-align:right;}
+#net .note{font-size:11.5px;color:var(--sub);margin-top:10px;}
+#net .kpi{display:flex;flex-wrap:wrap;gap:10px;}
+#net .kpi div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.025);}
+#net .kpi .num{font-size:18px;font-weight:700;}
+#net .kpi .lab{font-size:11.5px;color:var(--sub);}
+#net .daylist{display:flex;flex-direction:column;gap:8px;}
+#net .day{display:flex;gap:10px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;}
+#net .day .no{flex:0 0 54px;font-weight:700;font-size:13px;color:var(--accent);}
+#net .day .body{flex:1;min-width:0;}
+#net .day .tag{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--accent-soft);border-radius:5px;padding:0 6px;margin-left:6px;}
+#net .day .task{font-size:12.5px;}
+#net .day .pass{font-size:11.5px;color:var(--sub);margin-top:2px;}
+#net .weight-row{display:flex;align-items:center;gap:10px;padding:7px 0;}
+#net .weight-name{flex:0 0 124px;font-size:12.5px;}
+#net .weight-bar-wrap{flex:1;min-width:0;background:rgba(0,0,0,0.05);border-radius:8px;height:18px;overflow:hidden;}
+#net .weight-bar{height:100%;background:var(--accent);border-radius:8px;}
+#net .weight-val{flex:0 0 84px;font-size:12px;text-align:right;color:var(--sub);}
+#net .weight-sum{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;}
+#net .weight-sum div{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:10px;background:rgba(170,170,235,0.16);}
+#net .weight-sum .num{font-size:16px;font-weight:700;color:var(--accent);}
+#net .weight-sum .lab{font-size:11.5px;color:var(--sub);}
+#net .day{align-items:center;}
+#net .day-check{flex:0 0 20px;width:20px;height:20px;accent-color:var(--accent);margin:0;}
+#net .day.done .task{color:var(--sub);text-decoration:line-through;}
+#net .day.done .pass{color:var(--sub);}
+#net .day-progress{font-size:12.5px;color:var(--accent);font-weight:600;margin:2px 0 10px;}
+#net .jump-btn{display:inline-block;font-size:13.5px;font-weight:600;color:#fff;background:var(--accent);
+    text-decoration:none;border-radius:10px;padding:10px 16px;margin-top:4px;}
+#net .jump-btn:hover{opacity:.9;}
+#net .jump-btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;font-size:12.5px;}
+#net .sample{font-size:12.5px;padding:10px 12px;background:rgba(0,0,0,0.025);border-radius:10px;margin-top:8px;}
+#net .sample b{color:var(--accent);}
+#net #dailyRead{
+    --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+    --line:rgba(0,0,0,0.08); --accent:#9BBBF4; --accent-deep:#2F5FA8;
+    --m02:#A3D5E8; --m05:#9BBBF4; --m07:#94D4D0; --m10:#94D8C3;
+    --m11:#F4B393; --m12:#E4D48F;
+    --warn:#C2410C; --ok:#15803D;
+  }
+#net #dailyRead *{box-sizing:border-box;}
+#net #dailyRead{margin:0;padding:0;background:transparent;-webkit-text-size-adjust:100%;}
+#net #dailyRead{margin:0;padding:6px 0 4px;background:transparent;color:var(--text);
+       font-family:'PingFang SC','Roboto','Segoe UI',Arial,sans-serif;
+       font-size:15px;line-height:1.65;}
+#net #dailyRead .wrap{max-width:760px;margin:0 auto;}
+#net #dailyRead header{background:linear-gradient(135deg,#EAF1FE,#F7F4EC);
+         border:0.5px solid var(--line);border-radius:16px;padding:16px 16px 14px;}
+#net #dailyRead header h1{font-size:19px;margin:0 0 4px;font-weight:600;letter-spacing:.2px;}
+#net #dailyRead header .meta{font-size:12px;color:var(--sub);}
+#net #dailyRead .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+#net #dailyRead .chip{flex:1 1 108px;background:var(--card);border:0.5px solid var(--line);
+        border-radius:12px;padding:8px 10px;}
+#net #dailyRead .chip b{display:block;font-size:17px;font-weight:600;color:var(--accent-deep);line-height:1.2;}
+#net #dailyRead .chip span{display:block;font-size:11px;color:var(--sub);margin-top:2px;}
+#net #dailyRead h2{font-size:17px;font-weight:600;margin:26px 0 10px;padding-left:10px;
+     border-left:4px solid var(--accent);line-height:1.35;}
+#net #dailyRead h3{font-size:15px;font-weight:600;margin:16px 0 6px;color:var(--accent-deep);}
+#net #dailyRead p{margin:6px 0;}
+#net #dailyRead .card{background:var(--card);border:0.5px solid var(--line);border-radius:14px;
+        padding:12px 13px;margin:10px 0;}
+#net #dailyRead .card.tight{padding:10px 12px;}
+#net #dailyRead .note{background:rgba(155,187,244,.13);border-left:3px solid var(--m05);
+        border-radius:10px;padding:9px 12px;font-size:13px;color:#334155;margin:10px 0;}
+#net #dailyRead .warn{background:rgba(194,65,12,.07);border-left:3px solid var(--warn);
+        border-radius:10px;padding:9px 12px;font-size:13.5px;margin:10px 0;}
+#net #dailyRead .warn b{color:var(--warn);}
+#net #dailyRead ul, #net #dailyRead ol{margin:6px 0 6px;padding-left:20px;}
+#net #dailyRead li{margin:4px 0;}
+#net #dailyRead li::marker{color:var(--accent-deep);}
+#net #dailyRead .k{font-weight:600;color:var(--accent-deep);}
+#net #dailyRead .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;
+       margin-left:6px;vertical-align:1px;font-weight:600;white-space:nowrap;}
+#net #dailyRead .t-must{background:rgba(21,128,61,.12);color:#15803D;}
+#net #dailyRead .t-know{background:rgba(107,114,128,.14);color:#4B5563;}
+#net #dailyRead 
+  .stack{display:grid;grid-template-columns:88px 78px 1fr;gap:4px;margin-top:6px;}
+#net #dailyRead .cell{border-radius:9px;padding:7px 8px;font-size:12.5px;line-height:1.4;}
+#net #dailyRead .osi{background:#FBFBF8;border:0.5px solid var(--line);font-weight:600;display:flex;
+       flex-direction:column;justify-content:center;}
+#net #dailyRead .osi em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:400;}
+#net #dailyRead .tcp{border:0.5px solid var(--line);font-weight:600;font-size:12px;display:flex;
+       align-items:center;justify-content:center;text-align:center;color:#334155;}
+#net #dailyRead .p-app{background:rgba(155,187,244,.22);}
+#net #dailyRead .p-tra{background:rgba(148,212,208,.28);}
+#net #dailyRead .p-net{background:rgba(244,179,147,.26);}
+#net #dailyRead .p-lnk{background:rgba(201,167,232,.22);}
+#net #dailyRead .p-phy{background:rgba(228,212,143,.26);}
+#net #dailyRead .proto{background:var(--card);border:0.5px solid var(--line);font-size:12px;}
+#net #dailyRead .proto .ps{color:var(--accent-deep);font-weight:600;}
+#net #dailyRead .proto .dv{display:block;color:var(--sub);font-size:11px;margin-top:2px;}
+#net #dailyRead .legend{font-size:11.5px;color:var(--sub);margin-top:8px;}
+#net #dailyRead 
+  .enc{margin-top:4px;}
+#net #dailyRead .enc .bar{display:flex;align-items:center;gap:8px;margin:6px 0;}
+#net #dailyRead .enc .box{background:rgba(155,187,244,.18);border:0.5px solid var(--line);
+            border-radius:8px;padding:6px 8px;font-size:12px;flex:1 1 auto;min-width:0;}
+#net #dailyRead .enc .arw{color:var(--sub);font-size:12px;flex:0 0 16px;text-align:center;}
+#net #dailyRead table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;
+        background:var(--card);border-radius:10px;overflow:hidden;}
+#net #dailyRead th, #net #dailyRead td{padding:7px 8px;text-align:left;border-bottom:0.5px solid var(--line);
+        vertical-align:top;}
+#net #dailyRead th{background:rgba(155,187,244,.18);font-weight:600;font-size:12.5px;color:#334155;}
+#net #dailyRead tr:last-child td{border-bottom:none;}
+#net #dailyRead td.c, #net #dailyRead th.c{text-align:center;}
+#net #dailyRead details{background:var(--card);border:0.5px solid var(--line);border-radius:12px;
+          padding:10px 12px;margin:8px 0;}
+#net #dailyRead details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent-deep);
+                  list-style:none;}
+#net #dailyRead details summary::-webkit-details-marker{display:none;}
+#net #dailyRead details summary::after{content:"▾ 点开答案";float:right;font-size:11.5px;
+                         color:var(--sub);font-weight:400;}
+#net #dailyRead details[open] summary::after{content:"▴ 收起";}
+#net #dailyRead details .ans{font-size:14px;margin-top:8px;padding-top:8px;border-top:0.5px dashed var(--line);}
+#net #dailyRead details.quiz summary{font-weight:400;font-size:14px;color:var(--text);line-height:1.55;
+                       position:relative;padding-right:52px;display:block;}
+#net #dailyRead details.quiz summary::after{content:"看答案";position:absolute;right:0;top:2px;
+                              font-size:11px;font-weight:600;color:var(--accent-deep);
+                              background:rgba(155,187,244,.22);border-radius:7px;
+                              padding:1px 7px;line-height:1.6;}
+#net #dailyRead details.quiz[open] summary::after{content:"收起";}
+#net #dailyRead details.quiz summary .no{display:inline-block;min-width:20px;font-weight:600;
+                           color:var(--accent-deep);}
+#net #dailyRead .day{display:flex;gap:10px;align-items:flex-start;padding:9px 0;
+       border-bottom:0.5px dashed var(--line);font-size:13.5px;}
+#net #dailyRead .day:last-child{border-bottom:none;}
+#net #dailyRead .day b{flex:0 0 58px;color:var(--accent-deep);font-size:12.5px;white-space:nowrap;}
+#net #dailyRead footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:26px;}
+@media (max-width:360px){#net #dailyRead .stack{grid-template-columns:72px 66px 1fr;gap:3px;}
+#net #dailyRead .cell, #net #dailyRead .proto{font-size:11.5px;}
+#net #dailyRead{padding:6px 0 4px;}}
+#net #dailyRead .stack-title{font-size:15.5px;font-weight:700;margin:2px 0 10px;color:#1A1B1C;line-height:1.4;border-left:none;padding-left:0;}
+#net #dailyRead .stack-title span{display:block;font-weight:400;font-size:11.5px;color:#6B7280;margin-top:3px;}
+#net #dailyRead .stack-head{display:grid;grid-template-columns:88px 78px 1fr;gap:4px;margin-bottom:4px;}
+#net #dailyRead .stack-head .sh{font-size:11.5px;font-weight:700;color:#FFFFFF;letter-spacing:.2px;
+    background:#3A4658;border:0.5px solid #3A4658;border-radius:7px;padding:4px 8px;text-align:center;}
+#net #dailyRead .stack-head .sh:last-child{text-align:left;}
+@media (max-width:360px){#net #dailyRead .stack-head{grid-template-columns:72px 66px 1fr;gap:3px;}
+#net #dailyRead .stack-head .sh{font-size:10.5px;padding:3px 5px;}}
+</style>
+</head>
+<body>
+<nav class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home">📚 广西专升本<small>复习总览</small></a>
+    <div class="nav">
+      <a href="#home" data-nav="home">🏠 总览</a>
+      <a href="#math" data-nav="math">📐 数学</a>
+      <a href="#eng" data-nav="eng">📖 英语</a>
+      <a href="#clang" data-nav="clang">💻 C 语言程序设计</a>
+      <a href="#ee" data-nav="ee">⚡ 电工电子基础</a>
+      <a href="#net" data-nav="net">🌐 计算机网络基础</a>
+      <a href="#checkin" data-nav="checkin">✅ 每日打卡</a>
+    </div>
+  </div>
+</nav>
+
+<main id="home" class="active">
+  <div class="home-kicker">2027 · 广西普通高等教育专升本（电子与信息大类）</div>
+  <h1>五科复习清单 · 总入口</h1>
+  <p class="home-lead">点下面任意一张卡片，或点顶部导航，直接进入对应科目的复习区 / 每日打卡区。</p>
+  <div class="home-grid">
+<a class="subj-card" href="#math" data-card="math" style="--sa:#3B6FD4;--sa-soft:rgba(155,187,244,0.24);">
+  <span class="subj-emoji" aria-hidden="true">📐</span>
+  <div class="subj-name">数学</div>
+  <div class="subj-desc">100 天每日清单 · 五章考点 / 权重分析 / 公式节奏</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-stat="math"></span>
+    <span class="subj-pill" data-prog="math"></span>
+  </div>
+  <div class="subj-go">进入复习区 →</div>
+</a>
+<a class="subj-card" href="#eng" data-card="eng" style="--sa:#A9485F;--sa-soft:rgba(232,168,186,0.24);">
+  <span class="subj-emoji" aria-hidden="true">📖</span>
+  <div class="subj-name">英语</div>
+  <div class="subj-desc">语法 · 阅读 · 翻译 · 写作 四模块逐日清单</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-stat="eng"></span>
+    <span class="subj-pill" data-prog="eng"></span>
+  </div>
+  <div class="subj-go">进入复习区 →</div>
+</a>
+<a class="subj-card" href="#clang" data-card="clang" style="--sa:#C2703A;--sa-soft:rgba(232,178,140,0.26);">
+  <span class="subj-emoji" aria-hidden="true">💻</span>
+  <div class="subj-name">C 语言程序设计</div>
+  <div class="subj-desc">考纲 10 章逐日任务 · 考情速览 / 三段节奏 / 题型样本</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-stat="clang"></span>
+    <span class="subj-pill" data-prog="clang"></span>
+  </div>
+  <div class="subj-go">进入复习区 →</div>
+</a>
+<a class="subj-card" href="#ee" data-card="ee" style="--sa:#2F8F83;--sa-soft:rgba(148,212,208,0.24);">
+  <span class="subj-emoji" aria-hidden="true">⚡</span>
+  <div class="subj-name">电工电子基础</div>
+  <div class="subj-desc">考纲 10 模块逐日任务 · 电路 / 交流 / 数字电子</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-stat="ee"></span>
+    <span class="subj-pill" data-prog="ee"></span>
+  </div>
+  <div class="subj-go">进入复习区 →</div>
+</a>
+<a class="subj-card" href="#net" data-card="net" style="--sa:#5B5BD6;--sa-soft:rgba(170,170,235,0.26);">
+  <span class="subj-emoji" aria-hidden="true">🌐</span>
+  <div class="subj-name">计算机网络基础</div>
+  <div class="subj-desc">34 天逐日清单 ＋ 内置「每日一读」背诵版（含自测 10 题）</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-stat="net"></span>
+    <span class="subj-pill" data-prog="net"></span>
+  </div>
+  <div class="subj-go">进入复习区 →</div>
+</a>
+<a class="subj-card" href="#checkin" data-card="checkin" style="--sa:#2E7D5B;--sa-soft:rgba(140,205,170,0.28);">
+  <span class="subj-emoji" aria-hidden="true">✅</span>
+  <div class="subj-name">每日打卡</div>
+  <div class="subj-desc">按天记录五科复习情况：今日各科勾选 · 最近 7 天记录 · 累计打卡</div>
+  <div class="subj-meta">
+    <span class="subj-pill" data-ck-today></span>
+    <span class="subj-pill" data-ck-total></span>
+  </div>
+  <div class="subj-go">进入打卡区 →</div>
+</a>
+  </div>
+  <details class="tools-module" id="tools">
+    <summary>
+      <span class="tools-ico" aria-hidden="true">🧭</span>
+      <span class="tools-head">
+        <span class="tools-title">学习网站 &amp; AI 工具</span>
+        <span class="tools-sub">点这里展开，选择要跳转的网站：B 站、MOOC、DeepSeek、豆包等（新窗口打开）</span>
+      </span>
+      <span class="tools-arrow" aria-hidden="true"></span>
+    </summary>
+    <div class="tools-body">
+      <div class="tool-group">
+        <div class="tool-group-title">学习 / 视频网课</div>
+        <div class="tool-grid">
+          <a class="tool-link" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">📺</span><span class="tool-name">哔哩哔哩 B 站</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.icourse163.org" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🎓</span><span class="tool-name">中国大学 MOOC</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.xuetangx.com" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🏫</span><span class="tool-name">学堂在线</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://open.163.com" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🎬</span><span class="tool-name">网易公开课</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.runoob.com" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">📗</span><span class="tool-name">菜鸟教程</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.gxeea.cn" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">📝</span><span class="tool-name">广西招生考试院</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="tool-group g-ai">
+        <div class="tool-group-title">AI 对话</div>
+        <div class="tool-grid">
+          <a class="tool-link" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🐋</span><span class="tool-name">DeepSeek</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🫘</span><span class="tool-name">豆包</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🌙</span><span class="tool-name">Kimi</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.tongyi.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">☁️</span><span class="tool-name">通义千问</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">💎</span><span class="tool-name">腾讯元宝</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🤖</span><span class="tool-name">ChatGPT</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="tool-group g-tool">
+        <div class="tool-group-title">查词 / 检索工具</div>
+        <div class="tool-grid">
+          <a class="tool-link" href="https://dict.youdao.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">📕</span><span class="tool-name">有道词典</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://fanyi.baidu.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🔤</span><span class="tool-name">百度翻译</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.bing.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🔎</span><span class="tool-name">必应搜索</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+          <a class="tool-link" href="https://www.baidu.com/" target="_blank" rel="noopener noreferrer"><span class="tool-emoji" aria-hidden="true">🐾</span><span class="tool-name">百度</span><span class="tool-ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="tools-tip">外部链接均在新标签页打开，需联网。</div>
+    </div>
+  </details>
+</main>
+
+<div class="subject-panel" id="checkin" data-subject="checkin">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">每日打卡</span>
+  </div>
+  <div class="subject-body">
+    <div class="ck-wrap">
+      <header class="ck-head">
+        <h1>每日打卡 · 五科复习情况</h1>
+        <div class="ck-date" id="ckDate"></div>
+      </header>
+      <section class="ck-card">
+        <div class="ck-sum-row">
+          <div>
+            <div class="ck-sum-title">今日完成 <span id="ckTodayNum">0 / 5 科</span></div>
+            <div class="ck-sum-sub" id="ckSumSub"></div>
+          </div>
+          <div class="ck-ring" id="ckRing" style="--pct:0%;"><span id="ckPct">0%</span></div>
+        </div>
+        <div class="ck-bar"><span id="ckBarFill"></span></div>
+      </section>
+      <section class="ck-card">
+        <h2>今日各科打卡</h2>
+        <div class="ck-list" id="ckList"></div>
+        <div class="ck-note">勾选即写入对应科目的「今日已复习」，与该科目页面里的勾选框共用同一份记录；在科目页面里勾选，这里也会同步显示。点「进入 →」可直接跳到该科复习区。</div>
+      </section>
+      <section class="ck-card">
+        <h2>最近 7 天打卡记录</h2>
+        <div class="ck-table-scroll">
+          <table class="ck-table" id="ckHistory"></table>
+        </div>
+        <div class="ck-note">● 已打卡　○ 未打卡；记录仅保存在本机浏览器中。</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="subject-panel" id="clang" data-subject="clang">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">C 语言程序设计</span>
+  </div>
+  <div class="subject-body">
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · C 语言程序设计复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· C 语言程序设计部分｜与数学、电工并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="clang_todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="clang_stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">C 语言程序设计（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">10 章</div><div class="lab">基础语法 → 数据组织 → 函数指针</div></div>
+      <div><div class="num">应用 6 题 75 分</div><div class="lab">合卷大题，C 语言必占一道</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；C 语言在其中占 100 分。大纲未单独拆分 C 语言题量，以合卷实际为准。</div>
+    <div class="note">考纲能力倾斜：第 ① 章、第 ⑨ 章、第 ⑩ 章多为"了解"，重在认得语法；<b>顺序 / 选择 / 循环 / 数组 / 函数</b>五章是"掌握"密集区，占分主体，也是唯一能出大题的章节。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（三门并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（36 天）</h3>
+        <p>主教材逐节过，每节必须上机敲一遍；语法会写、程序能跑对。按下面 10 章分配天数，每章最后一天复盘 + 小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 30 天）</h3>
+        <p>按章节专题刷题：读程序写结果、程序填空、改错、手写小算法。重点练"补全函数"类应用题。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>大类模拟卷掐表做；错题清零，语法卡片和代码模板反复默写。</p>
+      </div>
+    </div>
+    <div class="note">每天固定节奏：15 分钟回顾昨天的代码 → 60~90 分钟新内容（边看边敲） → 20 分钟当日小练。**只看不敲等于没学**，C 语言的分数全在手上。</div>
+  </section>
+
+  <!-- 十章地图 -->
+  <section class="card">
+    <h2>三、考纲 10 章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 程序设计和 C 语言<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">C 程序的结构</span>
+          <span class="chip">运行程序的步骤与方法</span>
+          <span class="chip gray">了解：程序与语言概述</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 数据类型及运算<span class="tag-days">4 天 · 易错区</span></h2>
+        <div>
+          <span class="chip">整型 / 字符型 / 浮点型</span>
+          <span class="chip">数据类型的转换</span>
+          <span class="chip gray">了解：常量与变量的定义</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 顺序程序设计<span class="tag-days">3 天</span></h2>
+        <div>
+          <span class="chip">运算符与表达式</span>
+          <span class="chip">基本 C 语句</span>
+          <span class="chip">数据的输入输出</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 选择结构程序设计<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">关系运算符与表达式</span>
+          <span class="chip">逻辑运算符与表达式</span>
+          <span class="chip">if 语句</span>
+          <span class="chip">switch 语句</span>
+          <span class="chip gray">了解：条件运算符</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 循环结构程序设计<span class="tag-days">5 天 · 读程序主战场</span></h2>
+        <div>
+          <span class="chip">while / do-while / for</span>
+          <span class="chip">break 与 continue</span>
+          <span class="chip gray">了解：三种循环异同、循环嵌套</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 数组<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">一维数组的定义与引用</span>
+          <span class="chip">二维数组的定义与引用</span>
+          <span class="chip gray">了解：字符数组</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑦ 函数<span class="tag-days">6 天 · 应用题必考</span></h2>
+        <div>
+          <span class="chip">函数定义与调用</span>
+          <span class="chip">声明与函数原型</span>
+          <span class="chip">数组作为函数参数</span>
+          <span class="chip gray">了解：嵌套与递归、局部全局变量、编译预处理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑧ 指针<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">指针变量的定义与引用</span>
+          <span class="chip">通过指针引用数组</span>
+          <span class="chip gray">了解：指针引用字符串、指向函数的指针</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑨ 建立数据类型<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip gray">了解：结构体、结构体数组</span>
+          <span class="chip gray">了解：共用体、枚举</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑩ 文件<span class="tag-days">1 天</span></h2>
+        <div>
+          <span class="chip gray">了解：文件分类、打开关闭</span>
+          <span class="chip gray">了解：顺序读写、随机读写</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按"掌握"级别加权：函数 6 天、循环与数组各 5 天；第 ⑨⑩ 章考纲全为"了解"，各给 1~2 天认语法即可，别在这里耗时间。</div>
+  </section>
+
+  <!-- 考点权重 -->
+  <section class="card">
+    <h2>四、各章考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">⚠️ 官方只公布三门各 100 分与合卷题型分布，<b>没有</b>公布 C 语言内部各章分值。下面按大纲"掌握 / 了解"层级数量 + 题型示例反推，<b>非官方分值，仅供排优先级</b>。</div>
+
+    <div class="weight-row"><div class="weight-name">① 程序设计和 C 语言</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:4%"></div></div><div class="weight-val">约 4 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 数据类型及运算</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:8%"></div></div><div class="weight-val">约 8 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 顺序程序设计</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">约 12 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 选择结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">约 12 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 循环结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:14%"></div></div><div class="weight-val">约 14 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 数组</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:14%"></div></div><div class="weight-val">约 14 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑦ 函数</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:18%"></div></div><div class="weight-val">约 18 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑧ 指针</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%"></div></div><div class="weight-val">约 10 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑨ 建立数据类型</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:5%"></div></div><div class="weight-val">约 5 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑩ 文件</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:3%"></div></div><div class="weight-val">约 3 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">约 50%</div><div class="lab">基础语法（①~⑤ 章）</div></div>
+      <div><div class="num">约 29%</div><div class="lab">数据组织（⑥⑧⑨ 章）</div></div>
+      <div><div class="num">约 21%</div><div class="lab">函数与文件（⑦⑩ 章）</div></div>
+    </div>
+    <div class="note">排优先级：<b>⑦ 函数 + ⑤ 循环 + ⑥ 数组</b> 三章合计约 46%，时间不够时先保这三章，再做 ④③②，最后补 ⑧ 指针。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 36 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：回顾昨天的代码 → 学当天任务（边看边敲） → 做对应例题与小练 → 记错题。过关标准达不到就隔天补，不硬赶进度。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="clang_dayProgress"></div>
+    <div class="daylist" id="clang_dayList"></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+    <div class="sample"><b>单选</b>｜下列 C 语言变量命名正确的是：A. ser1　B. if　C. 2ban　D. os-3　→ <b>答案 A</b>（不能是关键字 int/if、不能数字开头、不能含减号）</div>
+    <div class="sample"><b>判断</b>｜执行 <code>int n=2025,m=0; m=n++;</code> 后 m 的值为 2026 → <b>错误</b>（n++ 是后置，m 先得 2025，n 才变 2026）</div>
+    <div class="sample"><b>填空</b>｜执行 <code>int a[5]={6,9,12,15,18};</code> 后 a[0]+a[3] 的值 → <b>21</b>（6 + 15）</div>
+    <div class="sample"><b>应用（15 分，5 空）</b>｜9 名裁判评分，去掉一个最高分和一个最低分，余下 7 个求和作为最终得分，补全程序。考点全在 ⑦ 函数 + ⑥ 数组：①调用时传数组名 <code>scores</code>　②输出变量 <code>result</code>　③函数返回类型与名字 <code>double calcScore</code>　④更新最大值 <code>max=scores[i]</code>　⑤返回 <code>sum-max-min</code></div>
+    <div class="note">注意这题三个隐藏坑：<b>①</b> 函数原型声明与定义必须一致；<b>②</b> 循环里 max/min 初始化为 scores[0]，所以 7 个求和要靠 sum-max-min 扣掉；<b>③</b> 数组作参数传的是地址，函数内能直接改原数组。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>主教材</b></td><td>谭浩强《C 程序设计（第五版）》清华大学出版社（考纲章节名与本书目录几乎一一对应，第 1~10 章正好覆盖考纲 10 章）</td><td>按天读对应小节，例题必须自己敲一遍</td></tr>
+        <tr><td><b>配套题册</b></td><td>该书同步辅导 / 习题解答，或高教社《广西普通高等教育专升本考试复习指导》系列中 C 语言分册</td><td>每天做 5~10 道选择 + 1 道读程序</td></tr>
+        <tr><td><b>真题</b></td><td>近 3~5 年广西专升本电子与信息大类真题中的 C 语言部分（合卷里的单选、判断、填空、应用）</td><td>强化阶段按题型分类刷，冲刺阶段整套掐表</td></tr>
+        <tr><td><b>上机环境</b></td><td>Dev-C++ / Code::Blocks / VS Code + MinGW 任选一个，装好能编译运行</td><td>每天至少敲 1 个完整程序，不敲不算学完</td></tr>
+        <tr><td><b>自制语法卡</b></td><td>A4 一页：printf/scanf 格式符、运算符优先级表、数组/函数/指针三段代码模板</td><td>早晚各看 5 分钟，考前只看这张</td></tr>
+        <tr><td><b>错题本</b></td><td>只记"错因 + 正确写法"，抄整题没用</td><td>每周日回看一遍，重复错的标红</td></tr>
+      </table>
+    </div>
+    <div class="note">教材不必买多，一本主教材 + 一本题册 + 真题足够。C 语言最怕"看懂了但写不出"，所有资料的使用原则都是：<b>看一段，合上，自己敲出来。</b></div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>不跳章。</b>按 ①→⑩ 顺序走，前一天过关标准没过，就不进下一天。跳着学后面全是漏洞。</li>
+      <li><b>只认手上功夫。</b>每个程序至少手敲一遍、跑通一遍；纸上再默写一遍 main 框架。</li>
+      <li><b>读程序题按行推。</b>遇到 for/while 就在纸上画变量表，逐行写 i、sum 的值，不要凭感觉猜结果。</li>
+      <li><b>错题只记错因。</b>例如"m=n++ 又搞反了"，一句话即可，别抄题。</li>
+      <li><b>三门并行不偏科。</b>数学、电工、C 语言各占固定时段；单科突击会让合卷另一门崩盘。</li>
+      <li><b>大题模板化。</b>数组求和/最值、函数传数组、循环嵌套这三类各背一个模板，考试直接套。</li>
+      <li><b>每天留 15 分钟回顾。</b>先看昨天写的代码，再学新的，否则一周后全忘。</li>
+    </ol>
+  </section>
+
+</div>
+  </div>
+</div>
+
+<div class="subject-panel" id="math" data-subject="math">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">数学</span>
+  </div>
+  <div class="subject-body">
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本数学 · 100 天每日复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（数学）2027 年版》｜距考试约 100 天｜基础弱适用</div>
+    <div class="check">
+      <input type="checkbox" id="math_todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="math_stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">150 分</div><div class="lab">满分 · 120 分钟 · 闭卷笔试</div></div>
+      <div><div class="num">50 分</div><div class="lab">单选 10×5</div></div>
+      <div><div class="num">20 分</div><div class="lab">填空 4×5</div></div>
+      <div><div class="num">56 分</div><div class="lab">解答 7×8</div></div>
+      <div><div class="num">24 分</div><div class="lab">应用 2×12</div></div>
+    </div>
+    <div class="note">基础盘：选择 + 填空共 70 分，靠公式直接套用；解答 + 应用共 80 分，按步骤给分，写全过程。</div>
+  </section>
+
+  <!-- 100天三段 -->
+  <section class="card">
+    <h2>二、100 天三段节奏</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（55 天）</h3>
+        <p>主教材逐节过 + 吃透例题；概念懂、公式会写、基础题算对。不碰综合卷，按下面五章天数分配。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（30 天）</h3>
+        <p>试题分类汇编 + 专题；按题型提速，练解答题步骤规范，错题回炉。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺真题（15 天）</h3>
+        <p>近 5 年真题掐表 120 分钟；模拟节奏、查漏补缺、错题清零，公式本反复回看。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五章地图 -->
+  <section class="card">
+    <h2>三、考纲五章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 函数·极限·连续<span class="tag-days">15 天 · 地基</span></h2>
+        <div>
+          <span class="chip">定义域 / 值域</span>
+          <span class="chip">四性：单调·奇偶·有界·周期</span>
+          <span class="chip">复合函数分解</span>
+          <span class="chip">初等函数判定</span>
+          <span class="chip">极限四则与复合运算</span>
+          <span class="chip">两个重要极限</span>
+          <span class="chip">等价无穷小代换</span>
+          <span class="chip">连续 / 间断判定</span>
+          <span class="chip gray">了解：反函数、闭区间连续性质</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 导数·微分<span class="tag-days">12 天</span></h2>
+        <div>
+          <span class="chip">导数定义与几何意义</span>
+          <span class="chip">切线 / 法线方程</span>
+          <span class="chip">求导公式·四则·复合求导</span>
+          <span class="chip">隐函数 / 对数求导</span>
+          <span class="chip">高阶导数</span>
+          <span class="chip">微分公式</span>
+          <span class="chip gray">会：参数方程求导｜了解：微分形式不变性</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 导数的应用<span class="tag-days">8 天</span></h2>
+        <div>
+          <span class="chip">洛必达法则求极限</span>
+          <span class="chip">单调性判定</span>
+          <span class="chip">极值求法</span>
+          <span class="chip">最值及简单应用</span>
+          <span class="chip">凹凸性 · 拐点</span>
+          <span class="chip gray">了解：罗尔 / 拉格朗日 / 柯西中值定理、作图步骤</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 一元积分学<span class="tag-days">15 天 · 大头</span></h2>
+        <div>
+          <span class="chip">基本积分公式</span>
+          <span class="chip">直接 / 换元 / 分部积分</span>
+          <span class="chip">定积分几何意义</span>
+          <span class="chip">变上限积分求导</span>
+          <span class="chip">牛顿-莱布尼茨公式</span>
+          <span class="chip">定积分简单应用</span>
+          <span class="chip gray">会：广义积分计算</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 常微分方程<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">可分离变量</span>
+          <span class="chip">一阶线性</span>
+          <span class="chip">二阶常系数齐次</span>
+          <span class="chip">降阶法解高阶</span>
+          <span class="chip gray">了解：二阶线性解结构、二阶非齐次</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 55天逐日任务 -->
+  <section class="card">
+    <h2>四、基础阶段 55 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：晨读默写 → 学当天任务 → 做对应例题与小节练习 → 复盘错题。过关标准达不到就隔天补，不硬赶进度。</div>
+    <div class="day-progress" id="math_dayProgress"></div>
+    <div class="daylist" id="math_dayList">
+      <div class="day"><div class="no">D1</div><div class="body"><div class="task">清单加载中…</div></div></div>
+    </div>
+  </section>
+
+  <!-- 每日循环 -->
+  <section class="card">
+    <h2>五、基础弱 · 每天固定循环</h2>
+    <div class="flow">
+      <div class="step">晨读默写 10 分钟<span>翻公式本、默写当天公式</span></div>
+      <div class="arrow">→</div>
+      <div class="step">章节学习 + 例题 1.5–2 小时<span>跟教材 / 视频，弄懂再做</span></div>
+      <div class="arrow">→</div>
+      <div class="step">当日小节练习<span>不翻书，独立完成</span></div>
+      <div class="arrow">→</div>
+      <div class="step">错题复盘 20 分钟<span>记题目 + 错因 + 正解步骤</span></div>
+    </div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>六、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>资料</th><th>怎么用</th><th>取舍提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主教材（主线）</td>
+            <td>高教社《广西普通高等教育专升本考试复习指导·数学（第2版）》覃海英、梁东颖，ISBN 978-7-04-065651-0</td>
+            <td>阶段一逐节跟：概念 → 例题做一遍 → 小节练习</td>
+            <td>广西本地按考纲编写，优先于通用教材</td>
+          </tr>
+          <tr>
+            <td>配套题册</td>
+            <td>同系列《模拟卷及试题分类汇编（第2版）》ISBN 978-7-04-065652-7</td>
+            <td>阶段二按题型专题刷，配合错题本</td>
+            <td>教材例题吃透后再上题册，别一上来刷题</td>
+          </tr>
+          <tr>
+            <td>历年真题</td>
+            <td>广西专升本数学近 5 年真题</td>
+            <td>阶段三掐表 120 分钟，做完逐题复盘，至少二刷</td>
+            <td>真题是难度与手感基准</td>
+          </tr>
+          <tr>
+            <td>工具书（备查）</td>
+            <td>同济《高等数学（第七版）上册》</td>
+            <td>只在概念、推导看不懂时翻对应章节</td>
+            <td>基础弱别拿它当起步课本，很多内容考纲不涉及</td>
+          </tr>
+          <tr>
+            <td>公式本（自制·最高频）</td>
+            <td>自整理：求导公式表、基本积分表、等价无穷小、两个重要极限、微分方程解法分类</td>
+            <td>每天早晚各翻一遍，晨读默写</td>
+            <td>不用另买厚手册，自己抄一遍记得最牢</td>
+          </tr>
+          <tr>
+            <td>视频课（补差）</td>
+            <td>B站 / 专升本机构高数系统课，只跟考纲对应章节</td>
+            <td>教材卡壳时看讲解；听不懂就换老师</td>
+            <td>只补卡点章节，别全程刷视频当学习</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 硬原则 -->
+  <section class="card">
+    <h2>七、几条硬原则</h2>
+    <ol class="prin">
+      <li><b>顺序不能跳：</b>函数极限连续 → 导数微分 → 导数应用 → 积分 → 微分方程。极限是地基，这里卡壳后面全听天书。</li>
+      <li><b>先保 70 分基础盘：</b>选择 + 填空把公式本和例题练熟就能拿；大题步骤写全、别跳步，做不完也拿过程分。</li>
+      <li><b>错题本记三样：</b>原题、错因（公式记错 / 方法选错 / 计算粗心）、正确步骤。每天复盘前一天错题，比刷新题重要。</li>
+      <li><b>"了解"层级不硬抠：</b>中值定理证明、微分形式不变性、二阶非齐次方程，记住结论和套路即可，别陷在推导里。</li>
+    </ol>
+    <div class="note">大纲依据：广西招生考试院《广西普通高等教育专升本考试大纲与说明（数学）（2027 年版）》。教材信息来自高等教育出版社图书目录。</div>
+  </section>
+
+</div>
+  </div>
+</div>
+
+<div class="subject-panel" id="eng" data-subject="eng">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">英语</span>
+  </div>
+  <div class="subject-body">
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 英语复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（英语）2027 年版》· 公共基础课｜与数学、专业综合课并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="eng_todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="eng_stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">150 分</div><div class="lab">英语（公共基础课）</div></div>
+      <div><div class="num">120 分钟</div><div class="lab">闭卷笔试</div></div>
+      <div><div class="num">不考听力</div><div class="lab">四个模块全是读写译</div></div>
+      <div><div class="num">3000 词 + 500 短语</div><div class="lab">按高职英语课程标准</div></div>
+    </div>
+    <div class="note"><b>最重要的一个事实：不考听力。</b>四个模块分别是词汇语法 40 分、阅读 60 分、翻译 32 分、写作 18 分——全部是"看得懂、写得出"的题，没有听说环节。所以复习不必花一分钟在听力上，时间全砸词汇、语法和阅读。</div>
+    <div class="note">英语是所有专业大类都要考的公共课。按"英语 150 + 数学 150 + 专业基础综合 300"算，英语占全卷 600 分里的四分之一，分值比任何一门专业课都实。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（100 天）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（45 天）</h3>
+        <p>语法先把主干打通，再练阅读方法，然后翻译、写作。词汇从第一天起每天都要背，一天不断。按下面四大模块分配天数。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（35 天）</h3>
+        <p>按题型专项刷：语法 20 题一组限时做、阅读每天 2 篇、翻译每天 1 英译汉＋半段汉译英、写作每周 2 篇。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（20 天）</h3>
+        <p>整套卷掐 120 分钟做；错题回炉，词汇只过"顽固词"清单，作文只背模板骨架。</p>
+      </div>
+    </div>
+    <div class="note">每天固定动作：<b>40 个单词 + 20 个短语（30 分钟，静音背，只求认得出、拼得对）</b> → 当天任务（60~90 分钟）→ 睡前 10 分钟回看当天生词。单词是唯一不能断的一项，断了前面全白学。</div>
+  </section>
+
+  <!-- 四大模块地图 -->
+  <section class="card">
+    <h2>三、考纲四大模块 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 词汇和语法结构<span class="tag-days">16 天语法 + 全程词汇</span></h2>
+        <div>
+          <span class="chip">3000 常用词 + 500 短语</span>
+          <span class="chip">句子结构（五大基本句型）</span>
+          <span class="chip">时态 · 语态</span>
+          <span class="chip">三大从句 · 非谓语</span>
+          <span class="chip">主谓一致 · 虚拟语气</span>
+        </div>
+        <div class="note">考纲原文只明示"句子结构、时态、语态等语言规律"，"等"里就是命题空间——三大从句、非谓语、主谓一致是历年必出的填空点。</div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 阅读理解<span class="tag-days">12 天 · 分值第一</span></h2>
+        <div>
+          <span class="chip">主旨大意</span>
+          <span class="chip">具体细节</span>
+          <span class="chip">判断与推论</span>
+          <span class="chip">上下文推测词义</span>
+          <span class="chip">作者观点与写作意图</span>
+          <span class="chip gray">题材：经济/教育/科技/职场文化等</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 翻译<span class="tag-days">8 天</span></h2>
+        <div>
+          <span class="chip">英译汉：8 题单选，3/2/1/0 分档</span>
+          <span class="chip">汉译英：1 段，8 分</span>
+          <span class="chip">核心词识别 · 语法框架</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 写作<span class="tag-days">7 天</span></h2>
+        <div>
+          <span class="chip">应用文，不少于 80 词</span>
+          <span class="chip">标题 · 称呼 · 正文 · 落款</span>
+          <span class="chip">通知 / 书信 / 简历 / 启事</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按分值排：阅读 12 天（60 分）、语法 16 天（40 分且是阅读的地基）、翻译 8 天（32 分）、写作 7 天（18 分）。写作天数少不代表不重要——它是投入产出比最高的一块，模板背熟就能稳拿 12 分以上。</div>
+  </section>
+
+  <!-- 分值结构 -->
+  <section class="card">
+    <h2>四、分值结构（官方公布，非估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">这一份和电工、C 语言那两份不同：<b>英语的分值结构是考纲原文直接公布的</b>，不需要推算。</div>
+
+    <div class="weight-row"><div class="weight-name">① 词汇和语法结构</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:26.7%"></div></div><div class="weight-val">40 分 / 20 题</div></div>
+    <div class="weight-row"><div class="weight-name">② 阅读理解（选择 25 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:33.3%"></div></div><div class="weight-val">50 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 阅读理解（填空 5 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6.7%"></div></div><div class="weight-val">10 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 翻译 · 英译汉（8 题）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%"></div></div><div class="weight-val">24 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 翻译 · 汉译英（1 段）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:5.3%"></div></div><div class="weight-val">8 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 写作（应用文 1 篇）</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%"></div></div><div class="weight-val">18 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">100 分</div><div class="lab">客观选择题（词汇语法＋阅读）</div></div>
+      <div><div class="num">32 分</div><div class="lab">翻译（英译汉 24＋汉译英 8）</div></div>
+      <div><div class="num">18 分</div><div class="lab">写作（应用文 ≥80 词）</div></div>
+    </div>
+    <div class="note"><b>算一笔账：</b>阅读 60 + 词汇语法 40 = 100 分全是选择题，这 100 分是基本盘；翻译和写作 50 分是"能练出来的分"。英语想上 100 分，选择题至少拿 70，翻译写作拿 30 就够——这个目标对基础弱的人是够得到的，别一开始就吓自己。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 45 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：40 词 + 20 短语（30 分钟）→ 学当天任务（60~90 分钟）→ 睡前回看生词。过关标准达不到就隔天补，不硬赶。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="eng_dayProgress"></div>
+    <div class="daylist" id="eng_dayList"></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+
+    <div class="sample"><b>词汇和语法结构（单选）</b>｜<span class="en">I didn't receive the email ___ I could not connect to the Internet.</span>　A. if　B. unless　C. although　D. because → <b>D</b>（前后是因果关系：连不上网，所以没收到邮件）</div>
+    <div class="sample"><b>词汇和语法结构（短语）</b>｜<span class="en">The famous technology company will ___ a new research center in the university.</span>　A. break up　B. set up　C. turn up　D. get up → <b>B</b>（set up 建立；break up 分手/解散、turn up 出现、get up 起床）</div>
+
+    <div class="sample"><b>阅读 Task 1（短文，5 题 50 分的组成部分）</b>｜题材是"怪天气"科普文，考了标题题、细节题、词义题（<span class="en">sucked up</span> 意为 lifted）、指代题（<span class="en">This</span> 指什么）、作者态度题。<b>五个能力点全考了一遍</b>——说明阅读不是"读懂就行"，而是要按题型练。</div>
+    <div class="sample"><b>阅读 Task 3（填空，5 题 10 分）</b>｜给一则招聘广告，回答 5 个问题，<b>答案不超过 4 个词</b>。示例答案：<span class="en">Child Care Academy / Salem, NH / $17 per hour / verbal and written communication / First Aid certification</span>。要点：<b>抄原文词组、不超 4 词、大小写照抄</b>。</div>
+
+    <div class="sample"><b>翻译 · 英译汉（8 题 24 分，每题 3 分档）</b>｜<span class="en">Please take a few moments to complete our customer feedback form so that we may serve you better in the future.</span><br>官方采分：选"请拨冗完成我们的顾客反馈表，这样能帮助我们提升未来的服务"得 <b>3 分</b>；选"请花一点时间完成我们的顾客反馈表，我们才能更好地服务"得 <b>2 分</b>；选"请花时间完成这份顾客反应表，所以我们才能有所提高"得 <b>1 分</b>；错译得 0 分。<br><b>这个分档的意思是</b>：英译汉不是"意思对就满分"，而是<b>越通顺、越贴合中文表达越高分</b>。逐字硬译最多 1~2 分。</div>
+    <div class="sample"><b>翻译 · 汉译英（1 段 8 分）</b>｜示例："中国结是一种传统的中国手工艺品，通常由一根红绳编织而成。它象征着团圆、友爱和温暖。许多人相信它能带来好运。因此，它深受外国游客喜爱。"<br>参考译文：<span class="en">The Chinese knot is a traditional Chinese handicraft, usually woven from a single red rope. It symbolizes reunion, friendship, and warmth. Many people believe it can bring good luck. Therefore, it is highly popular among foreign tourists.</span><br><b>要点</b>：中文一逗到底的句子要断成 2~3 个英文短句；文化词（中国结、团圆）要背固定译法。</div>
+
+    <div class="sample"><b>写作（1 题 18 分，≥80 词）</b>｜示例是写一则英文<b>通知</b>：对象全体学生、讲座"如何提高英语写作能力"、主讲李明教授、地点图书馆 2 楼、时间 4 月 25 日 9:00–11:00、联系人张红 gxacd@qq.com、组织单位学生会。<br><b>要求四项齐全</b>：标题、称呼、正文（7 条信息全覆盖）、落款——少一项就扣分。这也是应用文最容易拿的分。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>词汇</b></td><td>考纲对应的 3000 词表（《高等职业教育专科英语课程标准 2021 年版》词汇表）＋ 500 个常用短语</td><td>每天 40 词＋20 短语，只求"认得、拼对、知道词性"</td></tr>
+        <tr><td><b>语法</b></td><td>专升本英语语法专项讲义（时态、语态、三大从句、非谓语四块必须齐）；B 站语法速成课当补差</td><td>按天学一个点，当天做 10 道专项题</td></tr>
+        <tr><td><b>阅读</b></td><td>近 3~5 年广西专升本英语真题；三级/AB 级真题阅读（题材、难度最接近）</td><td>每天 1~2 篇，必须掐时间</td></tr>
+        <tr><td><b>翻译</b></td><td>真题翻译题＋一页"文化类词汇表"（中国结、剪纸、春节、京剧…）</td><td>每天 2 句英译汉＋3 句汉译英</td></tr>
+        <tr><td><b>写作</b></td><td>自建"应用文模板本"：通知、书信（邀请/感谢/道歉/投诉）、简历、启事各一页</td><td>每周 2 篇限时成稿，写完自己改</td></tr>
+        <tr><td><b>错题本</b></td><td>按题型分四栏：语法、阅读、翻译、写作，只记错因</td><td>每周日回看，重复错的红笔标出</td></tr>
+      </table>
+    </div>
+    <div class="note">不用买听力材料、不用买口语书、不用买四级真题全套——考纲不考听说。钱和时间都花在词汇册、语法讲义、真题三样上就够。</div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>单词每天不断。</b>40 词 + 20 短语，一天不背就会掉队；只求认得出、拼得对，不要求会用在句子里。</li>
+      <li><b>语法只学考纲内的。</b>五大句型、时态、语态、三大从句、非谓语、主谓一致、虚拟——这些够了，别去啃考研语法书。</li>
+      <li><b>阅读按题型练，不按"多读"练。</b>主旨题看首末段、细节题回原文找同义替换、词义题看上下文、态度题排除绝对化选项。</li>
+      <li><b>翻译先求通顺，不逐字硬译。</b>英译汉的高分标准是"像中文"，不是"每个词都对"；汉译英先把长句切成短句。</li>
+      <li><b>写作格式分先拿满。</b>标题、称呼、正文、落款四件套齐全，再谈句式漂亮。80 词就够，不要写长。</li>
+      <li><b>不碰听力口语。</b>考纲里没有，一分钟都不花。</li>
+      <li><b>错题按题型归类。</b>同一类错三次，说明是知识漏洞不是粗心，回去补那个语法点。</li>
+    </ol>
+  </section>
+
+</div>
+  </div>
+</div>
+
+<div class="subject-panel" id="ee" data-subject="ee">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">电工电子基础</span>
+  </div>
+  <div class="subject-body">
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 电工电子基础复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· 电工电子技术基础部分｜与数学并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="ee_todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="ee_stats"></div>
+    </div>
+  </header>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">电工电子技术基础（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">10 个模块</div><div class="lab">电路 → 电子 → 数字逻辑</div></div>
+      <div><div class="num">四类题型</div><div class="lab">单选 · 判断 · 填空 · 应用</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；电工电子基础在其中占 100 分。大纲未单独拆分电工部分题量，以合卷实际为准。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（与数学并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（42 天）</h3>
+        <p>主教材逐节过 + 吃透例题；概念懂、定律会列、基础题算对。按下面 10 个模块分配天数，每模块最后一天复盘+小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 25 天）</h3>
+        <p>按模块专题刷题；补电路计算与运放分析题型，练应用题写全步骤，错题回炉。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>大类模拟卷 / 往届题掐表做；查漏补缺、错题清零，概念本和公式反复回看。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 十模块地图 -->
+  <section class="card">
+    <h2>三、考纲 10 模块 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 电路基本概念<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">电流 / 电压 / 电位 / 电功率</span>
+          <span class="chip">理想电压源 · 电流源特性</span>
+          <span class="chip">万用表测电阻·电压·电流</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 直流电路<span class="tag-days">8 天 · 计算重头</span></h2>
+        <div>
+          <span class="chip">电阻串 / 并联分析</span>
+          <span class="chip">基尔霍夫 KCL / KVL</span>
+          <span class="chip">叠加定理</span>
+          <span class="chip gray">了解：戴维南定理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 单相正弦交流电路<span class="tag-days">6 天</span></h2>
+        <div>
+          <span class="chip">正弦三要素（幅值/频率/初相）</span>
+          <span class="chip">正弦波形分析</span>
+          <span class="chip">电容·伏安关系·容抗</span>
+          <span class="chip">电感·伏安关系·感抗</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 动态电路<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">RC / RL 充放电规律</span>
+          <span class="chip">时间常数 τ 概念</span>
+          <span class="chip">换路定律</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 二极管与直流稳压电源<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">半导体·二极管基础</span>
+          <span class="chip">二极管测量</span>
+          <span class="chip">二极管简单应用电路</span>
+          <span class="chip">线性直流稳压电源分析</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 三极管电路<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">三极管基本知识</span>
+          <span class="chip">三极管测量</span>
+          <span class="chip">开关电路分析</span>
+          <span class="chip">共射 / 共集放大电路</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑦ 运算放大器电路<span class="tag-days">5 天 · 应用题主战场</span></h2>
+        <div>
+          <span class="chip">理想运放：虚短·虚断</span>
+          <span class="chip">非线性：电压比较器</span>
+          <span class="chip">同相 / 反相放大器</span>
+          <span class="chip">加法器·减法器·差动放大器</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑧ 逻辑代数与门电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">逻辑代数基础（与/或/非）</span>
+          <span class="chip">常用逻辑门电路</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑨ 组合逻辑电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">简单组合电路分析</span>
+          <span class="chip">简单组合电路设计</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑩ 时序逻辑电路<span class="tag-days">2 天</span></h2>
+        <div>
+          <span class="chip">RS / JK / D 触发器</span>
+          <span class="chip">简单时序电路分析</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 考点权重参考 -->
+  <section class="card">
+    <h2>四、各模块考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;">官方大纲只公布电工电子基础 100 分和合卷题型，<b>未拆分各模块分值</b>。以下占比按大纲“掌握 / 了解”层级与题型示例（填空考并联电阻、应用考运放、选择考三极管状态）估算，<b>仅供排复习优先级，不是官方分值</b>。</div>
+    <div class="weight-sum">
+      <div><div class="num">约 48%</div><div class="lab">电路部分：① ② ③ ④</div></div>
+      <div><div class="num">约 38%</div><div class="lab">模拟电子：⑤ ⑥ ⑦</div></div>
+      <div><div class="num">约 14%</div><div class="lab">数字逻辑：⑧ ⑨ ⑩</div></div>
+    </div>
+
+    <div class="weight-row"><div class="weight-name">② 直流电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:20%;"></div></div><div class="weight-val">约20分 · 计算</div></div>
+    <div class="weight-row"><div class="weight-name">⑦ 运算放大器</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%;"></div></div><div class="weight-val">约16分 · 应用</div></div>
+    <div class="weight-row"><div class="weight-name">③ 单相交流电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%;"></div></div><div class="weight-val">约12分 · 概念</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 三极管电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:12%;"></div></div><div class="weight-val">约12分 · 分析</div></div>
+    <div class="weight-row"><div class="weight-name">① 电路基本概念</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%;"></div></div><div class="weight-val">约10分 · 基础</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 二极管·稳压电源</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%;"></div></div><div class="weight-val">约10分 · 分析</div></div>
+    <div class="weight-row"><div class="weight-name">⑨ 组合逻辑电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:8%;"></div></div><div class="weight-val">约8分 · 设计</div></div>
+    <div class="weight-row"><div class="weight-name">④ 动态电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6%;"></div></div><div class="weight-val">约6分 · 概念</div></div>
+    <div class="weight-row"><div class="weight-name">⑧ 逻辑代数·门电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:4%;"></div></div><div class="weight-val">约4分 · 辨识</div></div>
+    <div class="weight-row"><div class="weight-name">⑩ 时序逻辑电路</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:2%;"></div></div><div class="weight-val">约2分 · 了解</div></div>
+    <div class="note">优先级建议：先吃透 ② 直流电路和 ⑦ 运放（合计约 36 分），再补 ③⑥⑤，最后过 ⑧⑨⑩ 数字逻辑；④ 动态电路抓概念即可。</div>
+  </section>
+
+  <!-- 42天逐日任务 -->
+  <section class="card">
+    <h2>五、基础阶段 42 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：概念过一遍 → 做对应例题与小节练习 → 复盘错题。过关标准达不到就隔天补，不硬赶进度。</div>
+    <div class="day-progress" id="ee_dayProgress"></div>
+    <div class="daylist" id="ee_dayList">
+      <div class="day"><div class="no">D1</div><div class="body"><div class="task">清单加载中…</div></div></div>
+    </div>
+  </section>
+
+  <!-- 每日循环 -->
+  <section class="card">
+    <h2>六、每天固定循环</h2>
+    <div class="flow">
+      <div class="step">晨读默写 10 分钟<span>翻概念本、默写当天公式定律</span></div>
+      <div class="arrow">→</div>
+      <div class="step">章节学习 + 例题 1.5–2 小时<span>跟教材 / 视频，弄懂再做</span></div>
+      <div class="arrow">→</div>
+      <div class="step">当日小节练习<span>不翻书，独立完成</span></div>
+      <div class="arrow">→</div>
+      <div class="step">错题复盘 20 分钟<span>记题目 + 错因 + 正解步骤</span></div>
+    </div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>资料</th><th>怎么用</th><th>取舍提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主教材（主线）</td>
+            <td>高教社《电工学（第八版）上册·电工技术》（秦曾煌 / 姜三勇）＋ 下册《电子技术》</td>
+            <td>电路部分看上卷，二极管/三极管/运放看下卷；对照考纲章节选读</td>
+            <td>非电类少学时版本，难度友好；考纲不涉及的章节跳过</td>
+          </tr>
+          <tr>
+            <td>配套习题</td>
+            <td>教材章后习题（选择 / 基本题 / 拓宽题分层）</td>
+            <td>先做基本题打基础，拓宽题量力而行</td>
+            <td>例题务必先盖住答案自己做一遍</td>
+          </tr>
+          <tr>
+            <td>本地刷题</td>
+            <td>广西专升本电子信息大类电工电子模拟卷（刷题小程序 / 机构题库）</td>
+            <td>强化阶段按套卷掐表练，重点做电路计算与运放分析</td>
+            <td>选“电子与信息大类”对应题库，别刷成装备制造/能源动力卷</td>
+          </tr>
+          <tr>
+            <td>真题 / 模拟卷</td>
+            <td>广西专升本电子信息大类电工电子往届题、模拟卷</td>
+            <td>冲刺阶段成套复盘，至少二刷错题</td>
+            <td>应用题按步骤给分，过程写全</td>
+          </tr>
+          <tr>
+            <td>概念 / 公式本（自制·最高频）</td>
+            <td>自整理：基本定律、串并联公式、三要素、容抗感抗、运放增益公式、门电路逻辑</td>
+            <td>每天早晚各翻一遍，晨读默写</td>
+            <td>自己抄一遍记得最牢，不用另买厚手册</td>
+          </tr>
+          <tr>
+            <td>视频课（补差）</td>
+            <td>B站 / 机构电工电子基础课，只跟考纲对应章节</td>
+            <td>教材卡壳时看讲解；听不懂就换老师</td>
+            <td>只补卡点章节，别全程刷视频当学习</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 硬原则 -->
+  <section class="card">
+    <h2>八、几条硬原则</h2>
+    <ol class="prin">
+      <li><b>顺序不能跳：</b>电路概念 → 直流 → 交流 → 动态 → 二极管 → 三极管 → 运放 → 逻辑代数 → 组合逻辑 → 时序逻辑。直流电路是后面所有计算的地基。</li>
+      <li><b>先抓“掌握”层级：</b>大纲标“掌握”的是选择、填空、应用题主战场；标“了解”的记结论和套路即可，别陷在推导里。</li>
+      <li><b>电路题靠方法：</b>KCL/KVL 列方程、串并联逐步化简、运放套增益公式，步骤写全、别跳步，做不完也拿过程分。</li>
+      <li><b>错题本记三样：</b>原题、错因（公式记错 / 方法选错 / 计算粗心）、正确步骤；每天复盘前一天错题，比刷新题重要。</li>
+      <li><b>注意大类边界：</b>本清单按电子与信息大类大纲整理；若你报考装备制造或能源动力大类，电机控制等章节以对应大类大纲为准。</li>
+    </ol>
+    <div class="note">大纲依据：广西招生考试院《广西普通高等教育专升本考试大纲与说明（电子与信息大类）（2027 年版）》；教材信息来自高等教育出版社图书目录。</div>
+  </section>
+
+</div>
+  </div>
+</div>
+
+<div class="subject-panel" id="net" data-subject="net">
+  <div class="panel-bar">
+    <a class="back-home" href="#home">← 返回总览</a>
+    <span class="panel-bar-title">计算机网络基础</span>
+  </div>
+  <div class="subject-body">
+<div class="wrap">
+
+  <header>
+    <h1>广西专升本 · 计算机网络基础复习清单</h1>
+    <div class="meta">依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）2027 年版》· 计算机网络基础部分｜与数学、电工、C 语言并行备考</div>
+    <div class="check">
+      <input type="checkbox" id="net_todayCheck">
+      <div class="label">今日已复习</div>
+      <div class="stats" id="net_stats"></div>
+    </div>
+  </header>
+
+  <!-- 每日一读 跳转 -->
+  <section class="card" id="dailyEntry">
+    <h2>📖 配套 · 网络基础「每日一读」（背诵版）</h2>
+    <p style="font-size:13px;margin:0 0 10px;">《每日一读》收录在本页底部（附录）：把概念、端口表、子网划分流程、易错点压缩成的"每天读一遍"版本。分工：<b>这份清单管"按天推进"</b>（勾选框记进度），<b>每日一读管"天天复述"</b>（15 分钟过一遍）。</p>
+    <div>
+      <span class="chip">① 分层地图</span>
+      <span class="chip">② 六模块必背清单</span>
+      <span class="chip">③ 速查表</span>
+      <span class="chip">④ 子网划分流程</span>
+      <span class="chip">⑤ 高频易错 10 条</span>
+      <span class="chip">⑥ 每日自测 10 题</span>
+      <span class="chip">⑦ 15 分钟读法</span>
+    </div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <a class="jump-btn" href="#dailyTask">跳到 34 天逐日任务 ↓</a>
+    <a class="jump-btn" href="#dailyRead">跳到「每日一读」↓</a>
+    </div>
+  </section>
+
+  <!-- 考情 -->
+  <section class="card">
+    <h2>一、考情速览</h2>
+    <div class="kpi">
+      <div><div class="num">100 分</div><div class="lab">计算机网络基础（单科）</div></div>
+      <div><div class="num">300 分 / 150 分钟</div><div class="lab">专业基础综合课合卷（三门各 100）</div></div>
+      <div><div class="num">6 章</div><div class="lab">按 OSI / TCP-IP 层次分层考</div></div>
+      <div><div class="num">应用 6 题 75 分</div><div class="lab">网络必占一道排障 / 配置题</div></div>
+    </div>
+    <div class="note">合卷题型：单选 30 题 120 分、判断 15 题 45 分、填空 30 题 60 分、应用 6 题 75 分；计算机网络在其中占 100 分。大纲未单独拆分网络部分题量，以合卷实际为准。</div>
+    <div class="note">考纲能力倾斜：全篇"掌握"集中在 <b>体系结构、交换机与 ARP、CSMA/CD、IP 地址与子网划分、TCP/UDP、DNS 与端口号</b>；"了解"集中在物理层介质编码、路由协议、FTP 邮件 DHCP 的流程细节。分值大头在网络层与传输层。</div>
+  </section>
+
+  <!-- 阶段节奏 -->
+  <section class="card">
+    <h2>二、复习三段节奏（四门并行，按距考试天数伸缩）</h2>
+    <div class="grid">
+      <div class="stage">
+        <h3>阶段一 · 基础筑基（34 天）</h3>
+        <p>按 ①→⑥ 层次顺序逐节过；概念能默写、子网能算对、拓扑能画清。每章最后一天复盘 + 小测。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段二 · 强化刷题（约 30 天）</h3>
+        <p>按章刷题：选择题抠概念细节，填空背端口与协议，应用题专练子网划分与故障排查。做 2~3 个仿真实验。</p>
+      </div>
+      <div class="stage">
+        <h3>阶段三 · 冲刺复盘（约 15 天）</h3>
+        <p>合卷模拟掐表做；错题清零，端口表与层次表每天默写一遍。</p>
+      </div>
+    </div>
+    <div class="note">每天固定节奏：15 分钟背昨天的端口/协议 → 60 分钟新章节 → 20 分钟算题（子网划分每天至少 2 道）。网络这门课"背一半、算一半"，缺一头都拿不到分。</div>
+  </section>
+
+  <!-- 六章地图 -->
+  <section class="card">
+    <h2>三、考纲 6 章 · 每日考点（基础阶段天数）</h2>
+    <div class="grid">
+
+      <div class="chap card" style="margin:0;">
+        <h2>① 计算机网络概述<span class="tag-days">3 天</span></h2>
+        <div>
+          <span class="chip">电路交换 vs 存储转发包交换</span>
+          <span class="chip">协议·层次·接口</span>
+          <span class="chip">OSI 七层 / TCP-IP 四层及各层功能</span>
+          <span class="chip gray">了解：发展、概念、分类、组成</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>② 物理层<span class="tag-days">4 天</span></h2>
+        <div>
+          <span class="chip">物理层与物理协议基本概念</span>
+          <span class="chip">多路复用分类与特点</span>
+          <span class="chip gray">了解：数据通信、传输介质、数据编码</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>③ 数据链路层<span class="tag-days">7 天 · 实验题来源</span></h2>
+        <div>
+          <span class="chip">数据链路层功能与服务</span>
+          <span class="chip">CSMA/CD 工作原理</span>
+          <span class="chip">ARP 协议</span>
+          <span class="chip">二层交换机基本配置</span>
+          <span class="chip gray">了解：差错控制、交换机原理、VLAN 原理</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>④ 网络层<span class="tag-days">10 天 · 绝对重心</span></h2>
+        <div>
+          <span class="chip">网络层功能与服务</span>
+          <span class="chip">IP 协议与 IP 路由、IPv4 与 IPv6 区别</span>
+          <span class="chip">IP 地址分类、子网掩码与子网划分</span>
+          <span class="chip">ping / traceroute 排障</span>
+          <span class="chip">路由器与三层交换机配置</span>
+          <span class="chip gray">了解：NAT、ICMP、RIP、OSPF</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑤ 传输层<span class="tag-days">5 天</span></h2>
+        <div>
+          <span class="chip">传输层功能与服务</span>
+          <span class="chip">连接管理（三次握手 / 四次挥手）</span>
+          <span class="chip">UDP 与 TCP</span>
+          <span class="chip gray">了解：拥塞控制、流量控制</span>
+        </div>
+      </div>
+
+      <div class="chap card" style="margin:0;">
+        <h2>⑥ 应用层<span class="tag-days">5 天 · 默写得分区</span></h2>
+        <div>
+          <span class="chip">DNS 概念与解析服务过程</span>
+          <span class="chip">WWW 概念与服务过程</span>
+          <span class="chip">常用服务端口</span>
+          <span class="chip gray">了解：FTP、电子邮件、DHCP</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">天数按"掌握"级别加权：网络层 10 天（子网划分要练到成条件反射）、数据链路层 7 天（VLAN 与交换机是应用题来源）；物理层给 4 天认编码与复用即可。</div>
+  </section>
+
+  <!-- 考点权重 -->
+  <section class="card">
+    <h2>四、各章考点权重（参考估算）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">⚠️ 官方只公布三门各 100 分与合卷题型分布，<b>没有</b>公布网络内部各章分值。下面按大纲"掌握 / 了解"层级数量 + 题型示例反推，<b>非官方分值，仅供排优先级</b>。</div>
+
+    <div class="weight-row"><div class="weight-name">① 计算机网络概述</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:10%"></div></div><div class="weight-val">约 10 分</div></div>
+    <div class="weight-row"><div class="weight-name">② 物理层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:6%"></div></div><div class="weight-val">约 6 分</div></div>
+    <div class="weight-row"><div class="weight-name">③ 数据链路层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:16%"></div></div><div class="weight-val">约 16 分</div></div>
+    <div class="weight-row"><div class="weight-name">④ 网络层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:28%"></div></div><div class="weight-val">约 28 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑤ 传输层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:18%"></div></div><div class="weight-val">约 18 分</div></div>
+    <div class="weight-row"><div class="weight-name">⑥ 应用层</div><div class="weight-bar-wrap"><div class="weight-bar" style="width:22%"></div></div><div class="weight-val">约 22 分</div></div>
+
+    <div class="weight-sum">
+      <div><div class="num">约 32%</div><div class="lab">体系结构与底层（①②③ 章）</div></div>
+      <div><div class="num">约 46%</div><div class="lab">网络层 + 传输层（④⑤ 章）</div></div>
+      <div><div class="num">约 22%</div><div class="lab">应用层（⑥ 章）</div></div>
+    </div>
+    <div class="note">排优先级：<b>④ 网络层 + ⑥ 应用层</b> 合计约 50%，且第六章的端口号、DNS 全是"背了就得分"的填空与选择，性价比最高，别放到最后才看。</div>
+  </section>
+
+  <!-- 逐日任务 -->
+  <section class="card" id="dailyTask">
+    <h2>五、基础阶段 34 天 · 逐日任务</h2>
+    <div class="note" style="margin-top:0;margin-bottom:10px;">每天：背昨天的端口/协议 → 学当天任务（手画拓扑、手算子网） → 做对应练习 → 记错题。过关标准达不到就隔天补，不硬赶进度。左边勾掉即记为已学。</div>
+    <div class="day-progress" id="net_dayProgress"></div>
+    <div class="daylist" id="net_dayList"></div>
+    <div class="note">勾完当天任务，如果觉得概念还是虚，就跳到背诵版再顺一遍：<a href="#dailyRead" style="color:var(--accent);font-weight:600;">↓ 网络基础 · 每日一读（本页向下）</a></div>
+  </section>
+
+  <!-- 真题样本 -->
+  <section class="card">
+    <h2>六、考纲题型样本（官方示例，务必练透）</h2>
+    <div class="sample"><b>单选</b>｜某台计算机无法打开网页，但能正常登录 QQ 和微信，最可能的原因是：A. 线路故障　B. 路由故障　C. DNS 解析故障　D. 操作系统故障 → <b>答案 C</b>（能登 QQ 说明连通性与路由都正常，只有域名解析挂了）</div>
+    <div class="sample"><b>判断</b>｜在 TCP/IP 参考模型中，TCP 协议工作在网络层 → <b>错误</b>（TCP 在传输层；网络层是 IP）</div>
+    <div class="sample"><b>填空</b>｜计算机网络系统由通信子网和 ___ 子网组成 → <b>资源</b></div>
+    <div class="sample"><b>应用（15 分，5 空）</b>｜校园网划分 VLAN10（教务处）、VLAN20（学工处），AR2 上配了 DHCP，PC1 接入 SWA 后既 ping 不通 PC2 也 ping 不通学工处。① PC1 的 IP 为 169.254.X.X，说明它未能从 <b>DHCP</b> 服务器获得合法地址②检查网卡是否正常应 ping 本机回环地址 <b>127.0.0.1</b>③要让 VLAN 跨交换机通信，SWA 与 SWB 的互联口 GE0/0/3 必须设为 <b>trunk</b> 模式并放行 VLAN10、20④端口被划进错误 VLAN 时，应把 SWA 的 GE<b>0/0/1</b> 划入 VLAN<b>10</b></div>
+    <div class="note">这题的三个必背点：<b>①</b> 169.254 开头是 APIPA 自动私有地址，出现它＝DHCP 失败；<b>②</b> 同 VLAN 内通信用 access 口二层转发，跨 VLAN 必须走三层（路由或三层交换）；<b>③</b> trunk 是唯一能同时承载多个 VLAN 的链路类型。</div>
+  </section>
+
+  <!-- 资料清单 -->
+  <section class="card">
+    <h2>七、每天必看资料清单</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th style="width:96px;">类型</th><th>具体资料</th><th style="width:150px;">怎么用</th></tr>
+        <tr><td><b>主教材</b></td><td>谢希仁《计算机网络（第八版）》电子工业出版社（五层体系讲法，与考纲 OSI/TCP-IP 要求完全对应）</td><td>按天读对应小节，边读边画层次图</td></tr>
+        <tr><td><b>配套题册</b></td><td>该书同步辅导与习题解析，或高教社《广西普通高等教育专升本考试复习指导》系列</td><td>每天 10 道选择 + 3 道填空</td></tr>
+        <tr><td><b>真题</b></td><td>近 3~5 年广西专升本电子与信息大类真题中的网络部分</td><td>强化阶段分类刷，冲刺阶段整套掐表</td></tr>
+        <tr><td><b>计算专练</b></td><td>自制子网划分练习纸：给 IP + 掩码，求网络号、广播地址、可用主机数、可用范围</td><td>每天 2~3 道，必须手算不许查</td></tr>
+        <tr><td><b>仿真工具</b></td><td>Cisco Packet Tracer 或华为 eNSP：做 VLAN 划分、trunk、静态路由、DHCP 四个实验</td><td>每个实验做完截图存档，考应用題时脑子里有画面</td></tr>
+        <tr><td><b>命令行工具</b></td><td>本机 cmd / PowerShell：ping、tracert、ipconfig /all、arp -a、nslookup</td><td>每天随手敲一次，结果会读</td></tr>
+        <tr><td><b>自制卡片</b></td><td>两张：①端口号表（20/21、22、23、25、53、67/68、80、110、143、443、3389）②分层与协议对应表</td><td>早晚各背一遍，考前只看这两张</td></tr>
+      </table>
+    </div>
+    <div class="note">网络这门课的分数结构：概念题靠"层次图 + 端口表"，计算题靠"子网划分熟练度"，应用題靠"实验里踩过的坑"。三样都缺不了。</div>
+  </section>
+
+  <!-- 原则 -->
+  <section class="card">
+    <h2>八、硬性原则（基础弱必须守）</h2>
+    <ol class="prin">
+      <li><b>不跳章。</b>按 ①→⑥ 层次顺序走，前一天过关标准没过，就不进下一天。网络知识是层层叠的，跳过底层后面全是背不住的名词。</li>
+      <li><b>手画拓扑。</b>每章学完自己画一张层次/拓扑图，不画就不算学完。图能画出来，概念题基本稳了。</li>
+      <li><b>子网划分每天不断。</b>哪怕只有 10 分钟，也要算 1 道。这是全卷最稳的计算分。</li>
+      <li><b>端口号当单词背。</b>整理成一张表，每天早晚各一遍，七天就能默写。</li>
+      <li><b>错题只记错因。</b>例如"把 TCP 记到网络层了""trunk 和 access 搞反了"，一句话即可。</li>
+      <li><b>四门并行不偏科。</b>数学、电工、C 语言、网络各占固定时段，单科突击会让合卷其他门崩盘。</li>
+      <li><b>排障题按层查。</b>物理→链路→网络→传输→应用，自下而上逐层排除，这是应用題的万能答题框架。</li>
+    </ol>
+  </section>
+
+
+    <!-- 附录 · 每日一读 -->
+  <section class="card" id="dailyRead">
+    <h2>附录 · 网络基础「每日一读」（15 分钟背诵版）</h2>
+    <div class="note" style="margin-top:0;margin-bottom:8px;">分工：上半页的清单管「按天推进」，这里管「天天复述」——每天勾完任务，往下过一遍。</div>
+
+
+<header>
+  <h1>计算机网络基础 · 每日一读</h1>
+  <div class="meta">广西普通高等教育专升本考试 · 大纲与说明（电子与信息大类）2027 年版 · 专业基础综合课三科之一</div>
+  <div class="chips">
+    <div class="chip"><b>100 分</b><span>本科目满分</span></div>
+    <div class="chip"><b>300 分</b><span>三科合卷满分</span></div>
+    <div class="chip"><b>150 分钟</b><span>全卷考试时间</span></div>
+    <div class="chip"><b>闭卷 笔试</b><span>合卷形式</span></div>
+  </div>
+</header>
+
+<div class="note">
+  <b>全卷题型结构（考纲原文）：</b>单项选择 30 题 120 分 ｜ 判断题 15 题 45 分 ｜ 填空 30 题 60 分 ｜ 应用题 6 题 75 分。
+  考纲未细分到单科题量，但可以确定：<b>选择题＋判断题＋填空题＝225 分，占 75%</b>，网络这科拿分的主战场是「判断对错、填对名词、选对唯一答案」，不是长篇推演。
+</div>
+
+<h2>一、先建地图：网络这科到底考几块</h2>
+<p>考纲把网络基础分成 <b>6 个模块、35 个考点</b>，全部挂在这张分层图上。看图记结构，比按章死背省一半力气。</p>
+
+<div class="card">
+  <h3 class="stack-title">OSI 七层 ↔ TCP/IP 体系结构（对照图）<span>左＝OSI 七层　中＝TCP/IP　右＝该层考点</span></h3>
+  <div class="stack-head">
+    <div class="sh">OSI 七层</div>
+    <div class="sh">TCP/IP</div>
+    <div class="sh">常见协议 · 设备 · 数据单位</div>
+  </div>
+  <div class="stack">
+    <!-- 应用层及上面两层 -->
+    <div class="cell osi p-app" style="grid-row:1;">应用层<em>L7</em></div>
+    <div class="cell tcp p-app" style="grid-row:1 / span 3;">应用层</div>
+    <div class="cell proto" style="grid-row:1;"><span class="ps">DNS · HTTP · FTP · SMTP · DHCP</span><span class="dv">设备：网关 / 应用服务器</span></div>
+
+    <div class="cell osi p-app" style="grid-row:2;">表示层<em>L6</em></div>
+    <div class="cell proto" style="grid-row:2;"><span class="ps">编码 / 加密 / 压缩</span><span class="dv">教材里并入应用层考</span></div>
+
+    <div class="cell osi p-app" style="grid-row:3;">会话层<em>L5</em></div>
+    <div class="cell proto" style="grid-row:3;"><span class="ps">会话建立 / 同步</span><span class="dv">教材里并入应用层考</span></div>
+
+    <!-- 传输层 -->
+    <div class="cell osi p-tra" style="grid-row:4;">传输层<em>L4 · 端到端</em></div>
+    <div class="cell tcp p-tra" style="grid-row:4;">传输层</div>
+    <div class="cell proto" style="grid-row:4;"><span class="ps">TCP · UDP</span><span class="dv">数据单位：报文段 / 用户数据报</span></div>
+
+    <!-- 网络层 -->
+    <div class="cell osi p-net" style="grid-row:5;">网络层<em>L3 · 寻址路由</em></div>
+    <div class="cell tcp p-net" style="grid-row:5;">网际层</div>
+    <div class="cell proto" style="grid-row:5;"><span class="ps">IP · ICMP · NAT · RIP · OSPF</span><span class="dv">设备：路由器 / 三层交换机　单位：分组（数据报）</span></div>
+
+    <!-- 链路层 + 物理层 -->
+    <div class="cell osi p-lnk" style="grid-row:6;">数据链路层<em>L2 · 相邻结点</em></div>
+    <div class="cell tcp p-lnk" style="grid-row:6 / span 2;">网络接口层</div>
+    <div class="cell proto" style="grid-row:6;"><span class="ps">以太网帧 · CSMA/CD · ARP · VLAN</span><span class="dv">设备：交换机 / 网桥　单位：帧</span></div>
+
+    <div class="cell osi p-phy" style="grid-row:7;">物理层<em>L1 · 比特流</em></div>
+    <div class="cell proto" style="grid-row:7;"><span class="ps">双绞线 · 光纤 · 编码 · 多路复用</span><span class="dv">设备：中继器 / 集线器　单位：比特</span></div>
+  </div>
+  <div class="legend">
+    左边灰色块＝<b>OSI 七层</b>（考纲要求掌握体系结构与各层功能）；中间色块＝<b>TCP/IP 体系</b>（网络接口层／网际层／传输层／应用层）；
+    右边＝该层常考协议与设备。颜色只作分组用，不代表分值。
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">数据往下走，一层包一层</h3>
+  <div class="enc">
+    <div class="bar"><div class="box">应用数据「GET /index.html」</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋TCP 头 ＝ <b>报文段</b>（源/目的端口）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋IP 头 ＝ <b>数据报／分组</b>（源/目的 IP）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＋帧头＋帧尾 ＝ <b>帧</b>（源/目的 MAC＋FCS）</div></div>
+    <div class="bar"><div class="arw">↓</div><div class="box">＝ <b>比特流</b> 010110… 上线传输</div></div>
+  </div>
+  <div class="legend">填空题最爱问：「数据在传输层叫＿＿，在网络层叫＿＿，在链路层叫＿＿」。顺序就是：报文段 → 分组 → 帧。</div>
+</div>
+
+<h2>二、六个模块的必背清单</h2>
+
+<!-- ========== 模块1 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 1　计算机网络概述<span class="tag t-must">掌握</span></h3>
+  <ul>
+    <li><span class="k">定义</span>：把地理位置不同、具有独立功能的多台计算机，用通信设备和线路连起来，在网络协议和软件管理下实现<b>资源共享与信息传递</b>的系统。</li>
+    <li><span class="k">功能</span>：数据通信、资源共享、分布式处理、提高可靠性。</li>
+    <li><span class="k">组成（高频填空）</span>：网络＝<b>资源子网</b>（主机、终端、软件、数据）＋<b>通信子网</b>（通信设备、传输介质、协议）。</li>
+    <li><span class="k">分类</span>：按范围 PAN／LAN／MAN／WAN；按拓扑 星型／总线／环型／树型／网状；按使用者 公用网／专用网。</li>
+    <li><span class="k">三种交换方式</span>：
+      <br>· <b>电路交换</b>：建立连接→通信→释放，独占物理通路，时延小、实时性好，线路利用率低；
+      <br>· <b>报文交换</b>：整个报文存储转发，无需建链，时延大，不适合实时；
+      <br>· <b>分组交换</b>：切成分组存储转发，线路利用率最高、灵活可靠，可能失序需重组。</li>
+    <li><span class="k">协议三要素</span>：<b>语法</b>（格式）、<b>语义</b>（含义与应答）、<b>时序／同步</b>（顺序与时机）——三要素必背，选择题常考。</li>
+    <li><span class="k">时延</span>：发送时延＝数据长度／带宽；传播时延＝距离／传播速率；再加处理时延、排队时延。RTT＝往返时间。</li>
+  </ul>
+  <div class="warn"><b>易错：</b>「协议」是水平方向同层之间的规则；「接口／服务」是垂直方向上下层之间的调用。别把服务当协议考。</div>
+</div>
+
+<!-- ========== 模块2 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 2　物理层<span class="tag t-know">基本是了解</span></h3>
+  <ul>
+    <li><span class="k">四大特性</span>：机械、电气、功能、过程（规程）——「机、电、功、过」四个字记死。</li>
+    <li><span class="k">基本概念</span>：数据／信号；模拟／数字；<b>码元</b>；<b>波特率</b>（码元/秒）与 <b>比特率</b>（bps），关系：比特率 ＝ 波特率 × log₂N。</li>
+    <li><span class="k">信道容量</span>：奈氏准则 C＝2W·log₂N（无噪声）；香农定理 C＝W·log₂(1+S/N)，信噪比 dB＝10lg(S/N)。</li>
+    <li><span class="k">传输介质</span>：双绞线（UTP/STP，五类/超五类/六类）、同轴电缆、光纤（单模远距离、多模近距离）、无线（无线电、微波、红外）。</li>
+    <li><span class="k">数据编码</span>：不归零、归零、<b>曼彻斯特编码</b>（每位中间必跳变、自带同步、编码效率 50%）、差分曼彻斯特（看位<b>开始</b>有无跳变判 0/1）。</li>
+    <li><span class="k">多路复用</span>：频分 FDM、时分 TDM、统计时分 STDM、波分 WDM、码分 CDM（各用户用正交码，抗干扰强、保密好）。</li>
+  </ul>
+  <div class="note">物理层设备只有两个：<b>中继器</b>（放大整形）、<b>集线器</b>（多端口中继器）。二者都工作在物理层，<b>既不隔离冲突域也不隔离广播域</b>，所有端口共享带宽——这是判断题的老陷阱。</div>
+</div>
+
+<!-- ========== 模块3 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 3　数据链路层<span class="tag t-must">掌握 ARP / CSMA-CD / 交换机配置</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：成帧、差错控制、流量控制、介质访问控制。</li>
+    <li><span class="k">差错控制</span>：<b>奇偶校验</b>（只能检出奇数位错，不能纠错）；<b>CRC 循环冗余校验</b>（模 2 除法，余数为 0 判无错，检错强、不能纠错）；海明码（可纠 1 位错）。</li>
+    <li><span class="k">交换机工作原理（必考）</span>：收到帧→记录<b>源 MAC 与入端口</b>进 MAC 地址表（自学习）→按<b>目的 MAC</b> 查表：查到就单播转发，查不到就<b>泛洪</b>；广播帧也泛洪。</li>
+    <li><span class="k">冲突域／广播域</span>：交换机<b>隔离冲突域</b>（每端口一个冲突域），但<b>不隔离广播域</b>；路由器、VLAN 才隔离广播域。</li>
+    <li><span class="k">VLAN</span>：逻辑上把一台交换机切成多个广播域，与物理位置无关；<b>Access 口</b>接终端、只属于一个 VLAN；<b>Trunk 口</b>连交换机/路由器、可承载多个 VLAN（打 802.1Q 标签）。</li>
+    <li><span class="k">ARP 协议</span>：已知 IP 求 MAC，<b>请求用广播、应答用单播</b>，结果存 ARP 缓存。同网段直接 ARP，跨网段 ARP 的是网关。</li>
+    <li><span class="k">CSMA/CD</span>：先听后发→边发边听→冲突停发→随机退避重发。10 Mbps 以太网争用期 2τ＝51.2 μs，<b>最小帧长 64 字节</b>。</li>
+    <li><span class="k">二层交换机基本配置</span>（考纲明确不要求具体软件命令）：建 VLAN、把端口划进 VLAN、把互联端口设为 trunk 并放行相应 VLAN、查看 MAC 地址表。</li>
+  </ul>
+  <div class="warn"><b>应用题原型（考纲示例）：</b>PC 从 DHCP 拿到 <b>169.254.x.x</b> → 说明没拿到合法地址（DHCP 失败）；查网卡好不好 → ping <b>127.0.0.1</b>；两台交换机要通两个 VLAN → 互联口必须设成 <b>trunk</b>；某 PC 上不了网 → 检查它接的端口有没有被划进对的 VLAN。</div>
+</div>
+
+<!-- ========== 模块4 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 4　网络层<span class="tag t-must">掌握 IP 与子网划分</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：逻辑寻址、路由选择、分组转发、拥塞控制、异构网络互联。</li>
+    <li><span class="k">IP 协议</span>：无连接、不可靠、尽力而为；首部固定 20 字节；<b>TTL</b> 每过一台路由器减 1，减到 0 丢弃并回 ICMP 超时——防环、限制生存时间。</li>
+    <li><span class="k">IP 地址分类</span>：IPv4 是 32 位地址，分成 4 段、每段 8 位（0–255），<b>看第一段（首字节）的数字落在哪个区间，就能判断是第几类</b>。下面每类单独一行：
+      <div class="table-scroll" style="margin:8px 0;">
+        <table>
+          <tr>
+            <th style="width:52px;">分类</th>
+            <th style="width:96px;">首字节范围</th>
+            <th style="width:104px;">判断看首位</th>
+            <th style="width:132px;">默认掩码</th>
+            <th style="width:92px;">每网可用主机</th>
+            <th style="width:118px;">完整地址举例</th>
+            <th>用途</th>
+          </tr>
+          <tr>
+            <td><b>A 类</b></td>
+            <td>1 ～ 126</td>
+            <td>0xxxxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 0</span></td>
+            <td>255.0.0.0<br><span style="font-size:11px;color:var(--sub);">＝ /8（网络 8 位＋主机 24 位）</span></td>
+            <td>16 777 214</td>
+            <td>10.1.2.3<br>网络地址 10.0.0.0<br>广播 10.255.255.255</td>
+            <td>超大型网络，早已分完</td>
+          </tr>
+          <tr>
+            <td><b>B 类</b></td>
+            <td>128 ～ 191</td>
+            <td>10xxxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 10</span></td>
+            <td>255.255.0.0<br><span style="font-size:11px;color:var(--sub);">＝ /16（16＋16）</span></td>
+            <td>65 534</td>
+            <td>172.16.5.8<br>网络地址 172.16.0.0<br>广播 172.16.255.255</td>
+            <td>中型网络（高校、企业）</td>
+          </tr>
+          <tr>
+            <td><b>C 类</b></td>
+            <td>192 ～ 223</td>
+            <td>110xxxxx<br><span style="font-size:11px;color:var(--sub);">首位是 110</span></td>
+            <td>255.255.255.0<br><span style="font-size:11px;color:var(--sub);">＝ /24（24＋8）</span></td>
+            <td>254</td>
+            <td>192.168.1.100<br>网络地址 192.168.1.0<br>广播 192.168.1.255</td>
+            <td>小型网络，<b>考试最常见</b></td>
+          </tr>
+          <tr>
+            <td><b>D 类</b></td>
+            <td>224 ～ 239</td>
+            <td>1110xxxx<br><span style="font-size:11px;color:var(--sub);">首位是 1110</span></td>
+            <td>无掩码<br><span style="font-size:11px;color:var(--sub);">不划分子网</span></td>
+            <td>不适用</td>
+            <td>239.1.1.1</td>
+            <td><b>组播（多播）地址</b>，一对多发送</td>
+          </tr>
+          <tr>
+            <td><b>E 类</b></td>
+            <td>240 ～ 255</td>
+            <td>1111xxxx<br><span style="font-size:11px;color:var(--sub);">首位是 1111</span></td>
+            <td>无掩码</td>
+            <td>不适用</td>
+            <td>250.0.0.1</td>
+            <td>保留做研究，<b>不分配给用户</b></td>
+          </tr>
+        </table>
+      </div>
+      <div class="note" style="margin:8px 0;">
+        <b>三个必记的点：</b>①<b>边界数字</b>：126 / 127、191 / 192、223 / 224、239 / 240，考"127 属于哪类""224 是什么地址"就靠它；②<b>127.0.0.0/8 不是普通 A 类网</b>，它是环回地址（127.0.0.1＝本机），所以 A 类首字节只到 126；③<b>可用主机数＝2^主机位 − 2</b>，减掉的两个就是网络地址（主机位全 0）和广播地址（主机位全 1）。
+      </div>
+      <div style="margin:12px 0 4px;font-weight:700;font-size:13.5px;">怎么判断一个地址属于哪一类（三步照套）</div>
+      <ol style="margin:6px 0;">
+        <li><b>只看第一段</b>（最左边那一个数），后三段一律不管。</li>
+        <li><b>拿它去对区间</b>：1~126＝A 类 ｜ 128~191＝B 类 ｜ 192~223＝C 类 ｜ 224~239＝D 类 ｜ 240~255＝E 类。</li>
+        <li><b>顺手写出默认掩码和网络地址</b>：A 类 /8（255.0.0.0）、B 类 /16、C 类 /24；网络地址＝第一段照着写、后面全补 0。</li>
+      </ol>
+      <div style="margin:10px 0 4px;font-weight:700;font-size:13.5px;">套一遍（考试就考这种）</div>
+      <div class="note" style="margin:6px 0;">
+        <b>192.168.1.100</b> → 第一段是 <b>192</b> → 192 落在 192~223 这个区间 → 所以它是 <b>C 类地址</b>；默认掩码 255.255.255.0（/24）；网络地址 192.168.1.0；广播地址 192.168.1.255；可用主机 254 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>10.1.2.3</b> → 第一段 <b>10</b> → 落在 1~126 → <b>A 类地址</b>；掩码 255.0.0.0（/8）；网络地址 10.0.0.0；广播 10.255.255.255；可用主机 16 777 214 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>172.16.5.8</b> → 第一段 <b>172</b> → 落在 128~191 → <b>B 类地址</b>；掩码 255.255.0.0（/16）；网络地址 172.16.0.0；广播 172.16.255.255；可用主机 65 534 台。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>239.1.1.1</b> → 第一段 <b>239</b> → 落在 224~239 → <b>D 类地址</b>；它是组播地址，没有掩码、不能分配给某台主机。
+      </div>
+      <div class="note" style="margin:6px 0;">
+        <b>127.0.0.1</b> → 第一段 <b>127</b> → 它<b>不属于 A 类</b>（A 类只到 126）→ 这是<b>环回地址</b>，代表本机自己，不参与分类。
+      </div>
+    </li>
+    <li><span class="k">私有地址（必背）</span>：10.0.0.0/8（例 10.1.2.3）、172.16.0.0/12（例 172.16.5.8）、192.168.0.0/16（例 192.168.1.100）。这三段只能在内网使用，出公网必须经 NAT 转换。</li>
+    <li><span class="k">特殊地址</span>：127.0.0.0/8 环回（本机 127.0.0.1）；169.254.0.0/16 链路本地（DHCP 失败自动配置）；主机位全 0＝网络地址；主机位全 1＝广播地址；255.255.255.255 受限广播。</li>
+    <li><span class="k">IPv4 与 IPv6 区别</span>：32 位→128 位；首部简化、取消首部校验和；取消广播、改用组播；支持地址自动配置、内置 IPSec；地址空间与安全性大幅提升。</li>
+    <li><span class="k">路由器</span>：按路由表<b>最长前缀匹配</b>转发，逐跳下一跳；隔离广播域；三层交换机＝交换＋路由。</li>
+    <li><span class="k">NAT</span>：私有地址↔公有地址转换；常用 NAPT（PAT）用端口区分多台主机共享一个公网 IP。</li>
+    <li><span class="k">ICMP</span>：差错报告（目的不可达、超时）+ 询问报文（回送请求/应答）。<b>ping</b> 用它测连通；<b>traceroute</b> 靠逐次增大 TTL 找出路径。</li>
+    <li><span class="k">RIP 与 OSPF</span><span class="tag t-know">了解</span>：RIP 是距离矢量、以<b>跳数</b>为度量、最大 15 跳、30 s 周期更新、用 UDP 520 端口；OSPF 是链路状态、用 Dijkstra 算最短路径、按区域划分（0 区骨干）、以<b>带宽</b>算 cost、直接封装在 IP 上。</li>
+  </ul>
+  <div class="warn"><b>易错：</b>路由器封装的是 IP 分组，不负责纠错重传（可靠传输是 TCP 的事）；ARP 不属于网络层协议，但教材常和 IP 一起讲，考试出现时按「IP 求 MAC」的功能去判断。</div>
+</div>
+
+<!-- ========== 模块5 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 5　传输层<span class="tag t-must">掌握 TCP/UDP</span></h3>
+  <ul>
+    <li><span class="k">功能</span>：为<b>进程之间</b>提供端到端通信，用<b>端口号</b>做复用／分用，附带差错检测与流量控制。</li>
+    <li><span class="k">端口分类</span>：0–1023 熟知端口；1024–49151 登记端口；49152–65535 动态端口。</li>
+    <li><span class="k">UDP</span>：无连接、不可靠、首部仅 8 字节、支持广播/组播、开销小、实时性好（视频、语音、DNS 查询）。</li>
+    <li><span class="k">TCP</span>：面向连接、可靠（序号＋确认＋重传）、字节流、全双工、首部 20 字节。</li>
+    <li><span class="k">三次握手</span>：SYN → SYN+ACK → ACK，目的是<b>同步序号、确认双方收发能力、防止失效的连接请求</b>。</li>
+    <li><span class="k">四次挥手</span>：FIN → ACK → FIN → ACK，主动关闭方最后进入 <b>TIME_WAIT</b>，等 2MSL。</li>
+    <li><span class="k">流量控制</span>：滑动窗口，接收方通过窗口字段（rwnd）告诉发送方还能收多少，防止把接收方淹没。</li>
+    <li><span class="k">拥塞控制</span>：慢开始（拥塞窗口指数增长）→ 拥塞避免（线性增长）→ 快重传（收到 3 个重复 ACK 立即重传）→ 快恢复。<b>流量控制是端到端，拥塞控制是全局</b>，二者常被混考。</li>
+  </ul>
+</div>
+
+<!-- ========== 模块6 ========== -->
+<div class="card">
+  <h3 style="margin-top:0;">模块 6　应用层<span class="tag t-must">掌握 DNS / WWW / 端口</span></h3>
+  <ul>
+    <li><span class="k">DNS</span>：层次化域名系统，根→顶级域→权威域；域名解析有<b>递归查询</b>（交给别人查到底）与<b>迭代查询</b>（别人只告诉你下一步问谁）；默认 UDP 53。</li>
+    <li><span class="k">WWW</span>：URL 定位资源、HTTP 传输、HTML 描述页面。HTTP 是<b>无状态</b>协议，常用 GET／POST；状态码 200 成功、301/302 重定向、404 资源不存在、500 服务器错误。</li>
+    <li><span class="k">FTP</span>：<b>控制连接 21、数据连接 20</b>，两条连接分开——这是填空常考点。</li>
+    <li><span class="k">电子邮件</span>：<b>SMTP（25）发送／推送</b>，<b>POP3（110）或 IMAP（143）接收／拉取</b>。发送用推、接收用拉，别反。</li>
+    <li><span class="k">DHCP</span>：自动分配 IP，流程 <b>DISCOVER → OFFER → REQUEST → ACK</b>（四步记作 DORA），服务器 67／客户端 68，用广播，按<b>租约</b>使用。</li>
+  </ul>
+</div>
+
+<h2>三、必须背下来的速查表</h2>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">① 常用服务端口</h3>
+  <table>
+    <tr><th>端口</th><th>服务</th><th>端口</th><th>服务</th></tr>
+    <tr><td class="c">20 / 21</td><td>FTP 数据 / 控制</td><td class="c">80</td><td>HTTP</td></tr>
+    <tr><td class="c">22</td><td>SSH</td><td class="c">110</td><td>POP3</td></tr>
+    <tr><td class="c">23</td><td>Telnet</td><td class="c">143</td><td>IMAP</td></tr>
+    <tr><td class="c">25</td><td>SMTP</td><td class="c">443</td><td>HTTPS</td></tr>
+    <tr><td class="c">53</td><td>DNS</td><td class="c">161 / 162</td><td>SNMP</td></tr>
+    <tr><td class="c">67 / 68</td><td>DHCP 服务器 / 客户端</td><td class="c">3389</td><td>远程桌面</td></tr>
+  </table>
+</div>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">② TCP 与 UDP 对照</h3>
+  <table>
+    <tr><th>对比项</th><th>TCP</th><th>UDP</th></tr>
+    <tr><td>连接</td><td>面向连接（三次握手）</td><td>无连接</td></tr>
+    <tr><td>可靠性</td><td>可靠，确认＋重传</td><td>不可靠，尽力而为</td></tr>
+    <tr><td>数据形式</td><td>字节流</td><td>独立报文，保留边界</td></tr>
+    <tr><td>首部</td><td>20 字节</td><td>8 字节</td></tr>
+    <tr><td>通信方式</td><td>点对点、全双工</td><td>支持广播、组播</td></tr>
+    <tr><td>适用</td><td>文件、网页、邮件</td><td>视频、语音、DNS、DHCP</td></tr>
+  </table>
+</div>
+
+<div class="card tight">
+  <h3 style="margin-top:0;">③ 设备工作在哪一层（判断题密集区）</h3>
+  <table>
+    <tr><th>设备</th><th>层</th><th>关键结论</th></tr>
+    <tr><td>中继器 / 集线器</td><td>物理层</td><td>不隔离冲突域，也不隔离广播域</td></tr>
+    <tr><td>网桥 / 二层交换机</td><td>数据链路层</td><td>隔离冲突域，<b>不</b>隔离广播域</td></tr>
+    <tr><td>路由器 / 三层交换机</td><td>网络层</td><td>隔离冲突域，也隔离广播域</td></tr>
+    <tr><td>网关</td><td>应用层</td><td>协议转换，可跨异构网络</td></tr>
+  </table>
+</div>
+
+<h2>四、子网划分：一套能默写的流程</h2>
+<div class="card">
+  <p><span class="k">第一步　写掩码</span>：把 /n 换成二进制，前 n 位是网络位，后面是主机位。</p>
+  <p><span class="k">第二步　算块大小</span>：块＝2<sup>主机位数</sup>；落在哪个块的起点，网络地址就是那个数。</p>
+  <p><span class="k">第三步　报三个数</span>：网络地址＝起始值；广播地址＝网络地址＋块−1；可用主机范围＝网络地址＋1 ～ 广播地址−1；<b>可用主机数＝2<sup>主机位</sup>−2</b>（减去网络地址和广播地址）。</p>
+
+  <h3>例 1</h3>
+  <p>192.168.1.0/26 默认掩码 255.255.255.192，主机位 6 位 → 块 64，可切 <b>4 个子网</b>，每个子网 <b>2⁶−2＝62</b> 台可用主机。</p>
+  <h3>例 2</h3>
+  <p>172.16.10.33/27：块 32，33 落在 32–63 区间 → 网络地址 <b>172.16.10.32</b>，广播地址 <b>172.16.10.63</b>，可用 <b>.33 – .62</b>。</p>
+  <div class="note">应用题还有一种问法：给主机数和子网数，反推借几位。主机数 ≥ 2<sup>n</sup>−2 且子网数 ≤ 2<sup>借位数</sup>，两个条件同时满足的那个位数才是答案。</div>
+</div>
+
+<h2>五、高频易错 10 条</h2>
+<div class="card">
+  <ol>
+    <li>TCP 工作在<b>传输层</b>，不是网络层（考纲判断示例就考这个）。</li>
+    <li>交换机<b>不</b>隔离广播域；划分 VLAN 或上路由器才能隔离。</li>
+    <li>ARP <b>请求广播、应答单播</b>，不是双向广播。</li>
+    <li>169.254.x.x 不是私有地址，是 <b>DHCP 失败后的链路本地地址</b>。</li>
+    <li>127.0.0.1 用来测<b>本机协议栈/网卡</b>是否正常，通了不代表能上外网。</li>
+    <li>SMTP 是<b>发送</b>邮件，POP3/IMAP 是<b>接收</b>。</li>
+    <li>FTP 有<b>两条</b>连接：21 控制、20 数据。</li>
+    <li>子网划分的可用主机数要 <b>减 2</b>，别直接写 2<sup>n</sup>。</li>
+    <li>流量控制针对接收方（滑动窗口），拥塞控制针对整个网络，别互换。</li>
+    <li>TTL 是<b>生存时间/跳数</b>，不是延迟时间；过一台路由器减 1。</li>
+  </ol>
+</div>
+
+<h2>六、每日自测：10 题轮着做</h2>
+<p>每天挑 3 题遮住答案口答，答不出来的当天回去补那一块。</p>
+
+<details class="quiz"><summary><span class="no">1.</span> 计算机网络系统由通信子网和＿＿＿子网组成。</summary><div class="ans"><b>资源</b>子网（主机、终端、软件、数据）。</div></details>
+
+<details class="quiz"><summary><span class="no">2.</span> 二层交换机可以隔离＿＿＿域，但不能隔离＿＿＿域。</summary><div class="ans">隔离<b>冲突</b>域；不隔离<b>广播</b>域。</div></details>
+
+<details class="quiz"><summary><span class="no">3.</span> 主机 IP 为 192.168.10.100/26，写出网络地址、广播地址和可用范围。</summary><div class="ans">块 64，100 落在 64–127 → 网络地址 <b>192.168.10.64</b>，广播地址 <b>192.168.10.127</b>，可用 <b>.65 – .126</b>（62 台）。</div></details>
+
+<details class="quiz"><summary><span class="no">4.</span> 某 PC 拿到 169.254.20.5 的地址，最可能的原因是什么？</summary><div class="ans">没有从 <b>DHCP 服务器</b>获得合法 IP，系统自动配置了链路本地地址。</div></details>
+
+<details class="quiz"><summary><span class="no">5.</span> TCP 三次握手的第二步，标志位是什么？</summary><div class="ans"><b>SYN＝1、ACK＝1</b>（服务器同意并确认）；第三步是 ACK＝1。</div></details>
+
+<details class="quiz"><summary><span class="no">6.</span> 交换机收到一个目的 MAC 不在地址表里的帧，怎么处理？</summary><div class="ans"><b>泛洪</b>：从除入端口外的所有端口转发出去。</div></details>
+
+<details class="quiz"><summary><span class="no">7.</span> ARP 协议解决什么问题？请求和应答分别怎么发？</summary><div class="ans">解决 <b>已知 IP 求 MAC</b>；请求<b>广播</b>，应答<b>单播</b>。</div></details>
+
+<details class="quiz"><summary><span class="no">8.</span> 发送电子邮件用哪个协议、什么端口？接收呢？</summary><div class="ans">发送 <b>SMTP，25</b>；接收 <b>POP3（110）或 IMAP（143）</b>。</div></details>
+
+<details class="quiz"><summary><span class="no">9.</span> 100 Mbps 的链路传一个 100 MB 的文件，理论最短传输时间约多少？（不计开销）</summary><div class="ans">100 MB＝800 Mbit，800÷100＝<b>约 8 秒</b>。注意 B 是字节、b 是比特，差 8 倍。</div></details>
+
+<details class="quiz"><summary><span class="no">10.</span> TTL 字段的作用是什么？</summary><div class="ans"><b>限制分组的生存时间（跳数）</b>，每过一台路由器减 1，减到 0 丢弃并回 ICMP 超时，防止分组在网络里无限循环。</div></details>
+
+<h2>七、每天 15 分钟怎么读</h2>
+<div class="card">
+  <div class="day"><b>0–3 min</b><span>只看<b>第三部分速查表</b>（端口、TCP/UDP、设备层）。这三张表是白送分，天天过一遍，考场上不用想。</span></div>
+  <div class="day"><b>3–11 min</b><span>精读<b>一个模块</b>，按下面的循环轮：</span></div>
+  <div class="day"><b>循环</b><span>周一 → 模块 1 概述｜周二 → 模块 2 物理层｜周三 → 模块 3 链路层（最重）｜周四 → 模块 4 网络层＋子网划分（最重）｜周五 → 模块 5 传输层｜周六 → 模块 6 应用层｜周日 → 只看易错 10 条＋自测题</span></div>
+  <div class="day"><b>11–15 min</b><span>做 3 道自测，答错的题回到对应模块原文，只看那一行。</span></div>
+  <div class="day"><b>周末加练</b><span>拿一张白纸默写「分层图＋每层协议＋设备」和「子网划分三步」，写得出来才算真记住。</span></div>
+</div>
+
+<div class="note">
+  <b>优先级判断依据：</b>本页所有“掌握／了解”标签都直接对应考纲原文措辞——考纲写「掌握」的（交换机与 ARP、CSMA/CD、二层配置、IP 地址与子网划分、TCP/UDP、DNS/WWW/端口）出题概率最高；写「了解」的（RIP/OSPF、编码类型、传输介质特性）先过一遍有印象即可，别在这里耗时间。
+</div>
+
+<footer>
+  依据《广西普通高等教育专升本考试大纲与说明（电子与信息大类）》2027 年版整理 · 内容范围与考纲条目一一对应<br>
+  每日一读 · 计算机网络基础
+</footer>
+
+
+    <div style="margin-top:18px;"><a class="jump-btn ghost" href="#dailyEntry">↑ 回到顶部（跳转入口）</a></div>
+  </section>
+</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p class="site-footer-title">免责声明</p>
+  <p>本页面为个人整理的学习资料，仅供备考参考，不构成官方文件或任何考试承诺。考试大纲、招生政策、报名及考试安排等，请以广西招生考试院和相关招生院校发布的官方信息为准；资料内容可能存在疏漏或过时，请自行核对，因使用本资料产生的后果由使用者自行承担。</p>
+  <p>页面中的「掌握 / 了解」标注、复习节奏与时间安排均为依据公开考纲整理的个人理解，不代表命题方向。打卡与勾选记录仅保存在本机浏览器（localStorage），页面不收集、不上传任何个人信息；清除浏览器数据后记录会丢失。</p>
+  <p>页面内跳转的 B 站、MOOC、AI 对话等外部网站由第三方提供，其内容、服务与隐私政策与本页面无关。如本页内容侵犯了您的合法权益，请联系删除。</p>
+</footer>
+
+<script>
+/* ===== C 语言程序设计 scripts ===== */
+(function(){
+  var KEY="zsb_clang_checkins";
+  var box=document.getElementById("clang_todayCheck");
+  var st=document.getElementById("clang_stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+
+
+(function(){
+  var data=[
+    ["D1","①基础","C 语言程序结构（#include、main、语句、注释、花括号）","能不看书画出最小程序框架"],
+    ["D2","①基础","编辑—编译—连接—运行四步；装好环境跑通第一个程序","能独立建文件、编译、运行"],
+    ["D3","②数据类型","常量与变量、标识符命名规则、关键字","会正确命名（数字不开头、不用关键字）"],
+    ["D4","②数据类型","整型 int/short/long、字符型 char、浮点型 float/double 的定义与使用","会按需求选类型并正确输出"],
+    ["D5","②数据类型","数据类型转换：自动转换与强制转换","会算混合运算的结果类型"],
+    ["D6","②数据类型","算术、赋值、自增自减、优先级；本章复盘","会算 a++ 与 ++a 的区别 + 小测"],
+    ["D7","③顺序结构","基本 C 语句、赋值语句、复合语句","会写顺序执行的程序"],
+    ["D8","③顺序结构","printf 格式控制（%d %c %f %.2f %s）与转义字符","能按规定格式输出结果"],
+    ["D9","③顺序结构","scanf 输入、& 地址符、格式匹配常见错误；本章复盘","能写输入—计算—输出三件套 + 小测"],
+    ["D10","④选择结构","关系运算符与关系表达式","会写条件表达式并判真假"],
+    ["D11","④选择结构","逻辑运算符与逻辑表达式（&& || !、短路特性）","会算短路求值结果"],
+    ["D12","④选择结构","if / if-else / if-else if-else 多分支","能把分段函数写成 if 结构"],
+    ["D13","④选择结构","switch 语句与 break 作用；条件运算符（了解）；本章复盘","会写菜单式分支 + 小测"],
+    ["D14","⑤循环结构","while 循环：条件、循环体、死循环防范","会写不定次数的循环"],
+    ["D15","⑤循环结构","do-while 循环，与 while 的区别（先执行后判断）","能说清两者何时结果不同"],
+    ["D16","⑤循环结构","for 循环三个表达式的执行顺序、循环次数的推算","会手推循环次数与终值"],
+    ["D17","⑤循环结构","break 与 continue 的区别","会说清跳出整个循环 vs 本次"],
+    ["D18","⑤循环结构","循环嵌套：九九乘法表、图形打印；本章复盘","会写双重循环 + 小测"],
+    ["D19","⑥数组","一维数组定义、初始化、引用、遍历","会求数组和、均值、最值"],
+    ["D20","⑥数组","一维数组典型算法：冒泡排序、选择排序、顺序查找","能默写冒泡排序"],
+    ["D21","⑥数组","二维数组定义、初始化、按行遍历","会做矩阵输入输出与转置"],
+    ["D22","⑥数组","字符数组与字符串、'\0' 结束标志、常用字符串处理","会用字符数组存字符串并输出"],
+    ["D23","⑥数组","数组综合小练（计数、去重、逆序）；本章复盘","能独立写数组统计类程序 + 小测"],
+    ["D24","⑦函数","函数定义、调用、返回值、返回类型","会把一段代码拆成函数"],
+    ["D25","⑦函数","函数声明与函数原型、形参与实参、值传递","理解参数单向传递"],
+    ["D26","⑦函数","数组作为函数参数（传的是地址，能改原数组）","会写「数组进、结果出」的函数"],
+    ["D27","⑦函数","局部变量与全局变量、作用域；#define 与 #include（了解）","能说清变量的可见范围"],
+    ["D28","⑦函数","递归与嵌套调用（了解，认得阶乘/斐波那契）；本章复盘","认得递归写法 + 小测"],
+    ["D29","⑦函数","应用题专项：读程序补全函数（对照考纲裁判评分题）","能按题意补对 5 个空"],
+    ["D30","⑧指针","指针变量的定义、取地址 & 与解引用 *","会画变量与地址的对应图"],
+    ["D31","⑧指针","指针与一维数组：a[i] 与 *(a+i) 等价、指针遍历","会用指针遍历并输出数组"],
+    ["D32","⑧指针","指针作函数参数：交换两数、数组排序","能默写指针版 swap"],
+    ["D33","⑧指针","指针引用字符串、指向函数的指针（了解）；本章复盘","认得常见指针声明 + 小测"],
+    ["D34","⑨自定义类型","结构体定义、引用、结构体数组（了解）","会定义存学生信息的结构体"],
+    ["D35","⑨自定义类型","共用体与枚举（了解）","认得语法与适用场景"],
+    ["D36","⑩文件","文件打开关闭、顺序读写、随机读写（了解）；基础阶段总复盘","认得 fopen/fclose/fscanf/fprintf + 36 天回顾"]
+  ];
+  var DAY_KEY="zsb_clang_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("clang_dayList");
+  var prog=document.getElementById("clang_dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+
+/* ===== 数学 scripts ===== */
+(function(){
+  try{
+    var KEY = "zsb_math_checkins";
+    var box = document.getElementById("math_todayCheck");
+    var stats = document.getElementById("math_stats");
+    function today(){
+      var d = new Date();
+      return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; }
+    }
+    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function streak(arr){
+      var set = {}; arr.forEach(function(x){set[x]=1;});
+      var n=0, d=new Date();
+      if(!set[today()]){ d.setDate(d.getDate()-1); }
+      while(set[d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")]){
+        n++; d.setDate(d.getDate()-1);
+      }
+      return n;
+    }
+    var arr = load();
+    var t = today();
+    if(arr.indexOf(t)>=0){ box.checked = true; }
+    function render(){
+      var a = load();
+      stats.innerHTML = "累计打卡 "+a.length+" 天<br>连续 "+streak(a)+" 天";
+    }
+    box.addEventListener("change", function(){
+      var a = load();
+      if(box.checked){ if(a.indexOf(t)<0) a.push(t); }
+      else{ a = a.filter(function(x){return x!==t;}); }
+      save(a); render();
+    });
+    render();
+  }catch(e){
+    var s=document.getElementById("math_stats");
+    if(s){ s.textContent="打卡记录需在浏览器本地保存"; }
+  }
+})();
+
+
+(function(){
+  try{
+    var data=[
+      ["D1","①极限连续","函数概念与三要素；求定义域、值域","能求分式、根式、对数复合的定义域"],
+      ["D2","①极限连续","函数四性：有界、单调、奇偶、周期","会判断常见函数奇偶性与单调区间"],
+      ["D3","①极限连续","反函数概念与简单求法；函数四则运算","能由原函数写出简单反函数"],
+      ["D4","①极限连续","复合函数的复合与分解","能把复合函数拆到基本初等函数"],
+      ["D5","①极限连续","基本初等函数图像与性质；初等函数判定","认得出五类基本初等函数图像"],
+      ["D6","①极限连续","极限概念与性质；极限四则运算","会算直接代入型极限"],
+      ["D7","①极限连续","复合函数极限运算法则","中等代入型极限练熟"],
+      ["D8","①极限连续","重要极限①：lim sinx/x = 1","套用①求含三角函数的极限"],
+      ["D9","①极限连续","重要极限②：lim(1+1/x)^x = e","套用②求 1^∞ 型极限"],
+      ["D10","①极限连续","无穷小与无穷大概念、关系及阶的比较","会比较无穷小阶"],
+      ["D11","①极限连续","等价无穷小代换求极限","熟记常用等价无穷小并用于代换"],
+      ["D12","①极限连续","连续概念；某点连续判定","会判分段函数在分段点是否连续"],
+      ["D13","①极限连续","间断点定义与判定","能找间断点并判断类型"],
+      ["D14","①极限连续","连续函数运算连续性、初等函数连续性；闭区间连续性质","记住结论与用途"],
+      ["D15","①极限连续","第一章综合复盘","极限求法串讲 + 错题重做 + 基础小测"],
+      ["D16","②导数微分","导数定义；可导与连续的关系","理解定义式，知道可导必连续"],
+      ["D17","②导数微分","导数几何意义；切线、法线方程","会求曲线在指定点的切线与法线"],
+      ["D18","②导数微分","基本初等函数导数公式","背熟并默写求导公式表"],
+      ["D19","②导数微分","导数四则运算法则","会用和、差、积、商求导"],
+      ["D20","②导数微分","复合函数求导法则","重点多练多层复合求导"],
+      ["D21","②导数微分","反函数求导法","会求简单反函数的导数"],
+      ["D22","②导数微分","隐函数求导法","会对隐函数两边求导"],
+      ["D23","②导数微分","对数求导法","会用于幂指函数与连乘除形式"],
+      ["D24","②导数微分","参数方程确定函数求导","会求一阶导数"],
+      ["D25","②导数微分","高阶导数","会求二阶及简单 n 阶导数"],
+      ["D26","②导数微分","微分定义、公式与法则；可微/可导/连续关系","会求微分 dy"],
+      ["D27","②导数微分","第二章综合复盘","求导综合题 + 错题重做 + 小测"],
+      ["D28","③导数应用","罗尔、拉格朗日、柯西中值定理","记条件与结论，不硬抠证明"],
+      ["D29","③导数应用","洛必达法则求极限","会处理 0/0、∞/∞ 型"],
+      ["D30","③导数应用","函数单调性判定","会求单调区间"],
+      ["D31","③导数应用","函数极值概念与求法","会找驻点并判断极值"],
+      ["D32","③导数应用","最值求法及简单应用","会求闭区间最值与简单实际最值"],
+      ["D33","③导数应用","凹凸性判定；拐点求法","会判凹凸、找拐点"],
+      ["D34","③导数应用","函数作图步骤（了解）","本章题型串练"],
+      ["D35","③导数应用","第三章综合复盘","错题重做 + 小测"],
+      ["D36","④积分学","原函数与不定积分概念；基本性质","理解原函数与不定积分的关系"],
+      ["D37","④积分学","基本积分公式","背熟并默写积分公式表"],
+      ["D38","④积分学","直接积分法","用公式直接凑出被积函数"],
+      ["D39","④积分学","第一类换元法（凑微分）","掌握常见凑微分形式"],
+      ["D40","④积分学","第二类换元法（简单根式）","会用根式换元去根号"],
+      ["D41","④积分学","分部积分法","掌握 u 的选择规律与典型题型"],
+      ["D42","④积分学","定积分概念与性质；几何意义","会用几何意义读定积分"],
+      ["D43","④积分学","变上限积分函数及求导定理","会对变上限积分求导"],
+      ["D44","④积分学","牛顿-莱布尼茨公式","会用公式计算定积分"],
+      ["D45","④积分学","定积分换元积分法","会定积分换元（含上下限变换）"],
+      ["D46","④积分学","定积分分部积分法","会定积分分部积分"],
+      ["D47","④积分学","广义积分概念与计算","会判收敛并算简单广义积分"],
+      ["D48","④积分学","定积分简单应用","会求平面图形面积等几何应用"],
+      ["D49","④积分学","积分综合题型串练","不定 + 定积分混合练"],
+      ["D50","④积分学","第四章综合复盘","错题重做 + 小测"],
+      ["D51","⑤微分方程","微分方程概念：阶、解、通解、初始条件、特解","能识别基本概念"],
+      ["D52","⑤微分方程","可分离变量微分方程","会分离变量并积分求解"],
+      ["D53","⑤微分方程","一阶线性微分方程","会套通解公式求解"],
+      ["D54","⑤微分方程","降阶法高阶；二阶常系数齐次线性微分方程","会解齐次方程"],
+      ["D55","⑤微分方程","二阶线性解结构、二阶非齐次（了解）；基础阶段总复盘","全章错题清零 + 55 天回顾"]
+    ];
+    var DAY_KEY="zsb_math_day_checks";
+    function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+    function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+    var done=loadDays();
+    var box=document.getElementById("math_dayList");
+    var prog=document.getElementById("math_dayProgress");
+    if(!box) return;
+    function renderProg(){
+      if(!prog) return;
+      var n=done.length;
+      prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+    }
+    box.innerHTML=data.map(function(r){
+      var id=r[0], d=done.indexOf(id)>=0;
+      return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+        '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+        '<div class="no">'+id+'</div>'+
+        '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+    }).join("");
+    renderProg();
+    box.addEventListener("change", function(e){
+      var cb=e.target;
+      if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+      var id=cb.getAttribute("data-day");
+      var row=cb.closest(".day");
+      if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+      else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+      saveDays(done); renderProg();
+    });
+  }catch(e){
+    var b=document.getElementById("math_dayList");
+    if(b){ b.innerHTML='<div class="day"><div class="body"><div class="task">逐日任务加载失败，按上方五章考点顺序复习即可。</div></div></div>'; }
+  }
+})();
+
+/* ===== 英语 scripts ===== */
+(function(){
+  var KEY="zsb_eng_checkins";
+  var box=document.getElementById("eng_todayCheck");
+  var st=document.getElementById("eng_stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+
+
+(function(){
+  var data=[
+    ["D1","语法","句子成分与五大基本句型（主谓 / 主谓宾 / 主系表 / 双宾 / 宾补）","能划出任意简单句的主干"],
+    ["D2","语法","词性与句子成分的对应：空格该填名词、动词还是形容词","能据句子结构判词性"],
+    ["D3","语法","时态①：一般现在、一般过去、一般将来","能按时间状语选对时态"],
+    ["D4","语法","时态②：现在进行、过去进行、将来进行","能区分进行时与一般时"],
+    ["D5","语法","时态③：现在完成、过去完成（have done / had done）","能判断动作先后关系"],
+    ["D6","语法","语态：被动语态各时态构成、by 短语的省略","会把主动句改成被动句"],
+    ["D7","语法","情态动词：can/must/should/may ＋ 完成式（must have done）","会判推测语气"],
+    ["D8","语法","三大从句①：定语从句（which/that/who/whose、限制与非限制）","会按先行词选关系词"],
+    ["D9","语法","三大从句②：状语从句（时间、条件、原因、让步、结果）","会区分 because/although/unless"],
+    ["D10","语法","三大从句③：名词性从句（主语、宾语、表语、同位语）","会判从句类型与连接词"],
+    ["D11","语法","非谓语①：不定式与动名词作主语、宾语、表语","会区分 to do 与 doing"],
+    ["D12","语法","非谓语②：分词作定语与状语（现在分词 vs 过去分词）","会判主动用 -ing、被动用 -ed"],
+    ["D13","语法","主谓一致（就近、就远、集合名词、there be 句型）","会判谓语单复数"],
+    ["D14","语法","虚拟语气：if 虚拟三种时态、should 型、wish 从句","会写三种时间的虚拟句"],
+    ["D15","语法","倒装、强调、省略（认得即可，常考 not until 倒装）","认得常见倒装结构"],
+    ["D16","语法","语法复盘：把前 15 天错题按「时态 / 从句 / 非谓语」三类归档","错题归成三类，各补一遍"],
+    ["D17","阅读","Task 1 主旨题：标题题与 main idea 题怎么定位","能用首末段定主旨"],
+    ["D18","阅读","Task 1 细节题：According to the passage 回原文找同义替换","同义替换能对上原文"],
+    ["D19","阅读","Task 1 推断题与作者态度题","会排除绝对化、极端化选项"],
+    ["D20","阅读","Task 1 词义猜测题：上下文线索与构词法","能猜出生词大概意思"],
+    ["D21","阅读","长难句拆解：先找主干，再挂从句","能把 30 词长句拆成主干＋修饰"],
+    ["D22","阅读","Task 2 应用文①：广告、产品说明（注意 EXCEPT 与 NOT 题）","会抓条件与限制词"],
+    ["D23","阅读","Task 2 应用文②：信函、通知、招聘启事","会定位人名、时间、薪资等关键信息"],
+    ["D24","阅读","Task 3 填空：问句对应原文，答案抄词组","答案不超 4 个词"],
+    ["D25","阅读","Task 3 限定陷阱：词数、单位、大小写、单复数","抄写不走样，不超词数"],
+    ["D26","阅读","速度训练：300 词短文 8 分钟做完 5 题","能在 8 分钟内完成一篇"],
+    ["D27","阅读","真题 Task 1 + Task 2 连做，限时 25 分钟","正确率 70% 以上"],
+    ["D28","阅读","阅读复盘：错题分「主旨 / 细节 / 推断 / 词义」四类","每类错因写一句话"],
+    ["D29","翻译","英译汉①：先抓主谓宾，主句先译","能译出句子主干"],
+    ["D30","翻译","英译汉②：定语从句与后置定语的中文语序调整","会前置或断句译"],
+    ["D31","翻译","英译汉③：被动、it 形式主语、插入语的处理","译成中文习惯表达"],
+    ["D32","翻译","英译汉④：3/2/1/0 分档规则，练自评打分","能给自己的译文定档"],
+    ["D33","翻译","汉译英①：中文长句切分，一逗到底要断成 2~3 句","会把长句切短再译"],
+    ["D34","翻译","汉译英②：五个万能句型（it is...that / not only...but also / 定语从句 等）","能套用 5 个句型"],
+    ["D35","翻译","汉译英③：文化类词汇（中国结、剪纸、春节、京剧、团圆）","会译 20 个文化词"],
+    ["D36","翻译","翻译复盘：英译汉 8 题 + 汉译英 1 段，限时 20 分钟","得分 22/32 以上"],
+    ["D37","写作","应用文格式总览：标题、称呼、正文、落款与评分点","四件套摆对位置"],
+    ["D38","写作","通知 Notice：格式与七要素齐全","能独立写 80 词通知"],
+    ["D39","写作","书信 Letter：邀请、感谢、道歉、投诉四类的开头结尾句","背 8 个常用句式"],
+    ["D40","写作","简历与个人简介：姓名、专业、经历、技能怎么表达","会写 5 行英文简历"],
+    ["D41","写作","连接词与加分句式（firstly / besides / as a result；非谓语开头）","一篇里用上 3 个"],
+    ["D42","写作","限时成稿：20 分钟写一篇 80 词通知","能在 20 分钟内交稿"],
+    ["D43","写作","写作批改与重写：自己查拼写、时态、单复数","二稿错误比一稿少一半"],
+    ["D44","复盘","词汇大检查：3000 词里筛出还不认识的，建顽固词清单","顽固词不超过 300 个"],
+    ["D45","复盘","基础阶段总复盘：语法、阅读、翻译、写作四块错题清零","四块各列 3 个薄弱点"]
+  ];
+  var DAY_KEY="zsb_eng_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("eng_dayList");
+  var prog=document.getElementById("eng_dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+
+/* ===== 电工电子基础 scripts ===== */
+(function(){
+  try{
+    var KEY = "zsb_ee_checkins";
+    var box = document.getElementById("ee_todayCheck");
+    var stats = document.getElementById("ee_stats");
+    function today(){
+      var d = new Date();
+      return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; }
+    }
+    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function streak(arr){
+      var set = {}; arr.forEach(function(x){set[x]=1;});
+      var n=0, d=new Date();
+      if(!set[today()]){ d.setDate(d.getDate()-1); }
+      while(set[d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")]){
+        n++; d.setDate(d.getDate()-1);
+      }
+      return n;
+    }
+    var arr = load();
+    var t = today();
+    if(arr.indexOf(t)>=0){ box.checked = true; }
+    function render(){
+      var a = load();
+      stats.innerHTML = "累计打卡 "+a.length+" 天<br>连续 "+streak(a)+" 天";
+    }
+    box.addEventListener("change", function(){
+      var a = load();
+      if(box.checked){ if(a.indexOf(t)<0) a.push(t); }
+      else{ a = a.filter(function(x){return x!==t;}); }
+      save(a); render();
+    });
+    render();
+  }catch(e){
+    var s=document.getElementById("ee_stats");
+    if(s){ s.textContent="打卡记录需在浏览器本地保存"; }
+  }
+})();
+
+
+(function(){
+  try{
+    var data=[
+      ["D1","①电路概念","电流、电压、电位、电功率的定义与参考方向","会判断参考方向，算功率正负"],
+      ["D2","①电路概念","理想电压源、理想电流源的特性","能区分两类电源模型"],
+      ["D3","①电路概念","万用表测量电阻、电压、电流","掌握挡位选择与读数方法"],
+      ["D4","①电路概念","第一章复盘：物理量 + 电源 + 仪表综合小题","错题重做 + 基础小测"],
+      ["D5","②直流电路","电阻串联电路分析与等效电阻","会算串联总电阻与分压"],
+      ["D6","②直流电路","电阻并联电路分析与等效电阻","会算并联总电阻与分流"],
+      ["D7","②直流电路","混联电阻电路化简","能逐步化简求等效电阻"],
+      ["D8","②直流电路","基尔霍夫电流定律 KCL","会列节点电流方程"],
+      ["D9","②直流电路","基尔霍夫电压定律 KVL","会列回路电压方程、判电压升降正负"],
+      ["D10","②直流电路","KCL / KVL 综合求解支路电流电压","独立完成基础支路法题"],
+      ["D11","②直流电路","叠加定理","了解原理，会用叠加求简单电路"],
+      ["D12","②直流电路","戴维南定理；本章复盘","了解等效思路，会求简单戴维南等效 + 小测"],
+      ["D13","③交流电路","正弦交流电三要素（幅值 / 频率 / 初相）","会从波形读出三要素"],
+      ["D14","③交流电路","正弦交流电波形分析","会判相位、对应瞬时值"],
+      ["D15","③交流电路","电容伏安关系；容抗概念","理解电容在交流中的作用"],
+      ["D16","③交流电路","电感伏安关系；感抗概念","理解电感在交流中的作用"],
+      ["D17","③交流电路","R / L / C 单一参数交流电路电压电流关系","会定性比较相位关系"],
+      ["D18","③交流电路","第三章复盘：交流基础题串练","错题重做 + 小测"],
+      ["D19","④动态电路","RC、RL 电路充电规律","会画充电过程趋势"],
+      ["D20","④动态电路","RC、RL 电路放电规律","会画放电过程趋势"],
+      ["D21","④动态电路","时间常数概念","会用 τ=RC / L/R 比较充放电快慢"],
+      ["D22","④动态电路","换路定律；第四章复盘","会用换路定律定初始值 + 小测"],
+      ["D23","⑤二极管","半导体及二极管基本知识","认识 PN 结与单向导电性"],
+      ["D24","⑤二极管","二极管测量（万用表）","会判二极管好坏与极性"],
+      ["D25","⑤二极管","二极管简单应用电路分析（整流 / 限幅 / 稳压）","会读简单应用电路"],
+      ["D26","⑤二极管","线性直流稳压电源电路分析；本章复盘","认识整流-滤波-稳压链条 + 小测"],
+      ["D27","⑥三极管","三极管基本知识（结构 / 类型 / 电流放大作用）","认识 NPN / PNP"],
+      ["D28","⑥三极管","三极管测量（万用表判极性、好坏）","会测管脚与判别好坏"],
+      ["D29","⑥三极管","三极管放大 / 饱和 / 截止三种工作状态判断","会由各极电位判工作状态"],
+      ["D30","⑥三极管","三极管开关电路分析","理解饱和-截止对应开关通断"],
+      ["D31","⑥三极管","共发射极、共集电极放大电路；本章复盘","认得两种组态 + 小测"],
+      ["D32","⑦运放电路","运算放大器基本知识（虚短 · 虚断）","记住两个分析依据"],
+      ["D33","⑦运放电路","非线性电路：电压比较器分析","会判输出高低电平"],
+      ["D34","⑦运放电路","同相、反相放大器","会算电压放大倍数与反馈电阻"],
+      ["D35","⑦运放电路","加法器、减法器、差动放大器分析","认得典型电路结构"],
+      ["D36","⑦运放电路","运放综合应用题拆解；本章复盘","对照真题示例练读数 + 小测"],
+      ["D37","⑧逻辑基础","逻辑代数基本知识（与 / 或 / 非、基本定律、真值表）","会写基本逻辑式"],
+      ["D38","⑧逻辑基础","逻辑门电路基本知识（常用门符号与功能）","认得各门电路符号"],
+      ["D39","⑨组合逻辑","简单组合逻辑电路分析","会由电路写表达式、列真值表"],
+      ["D40","⑨组合逻辑","简单组合逻辑电路设计；本章复盘","会由功能搭简单组合逻辑"],
+      ["D41","⑩时序逻辑","RS、JK、D 触发器基本知识","认得触发方式与功能"],
+      ["D42","⑩时序逻辑","简单时序逻辑电路分析；基础阶段总复盘","全章错题清零 + 42 天回顾"]
+    ];
+    var DAY_KEY="zsb_ee_day_checks";
+    function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+    function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+    var done=loadDays();
+    var box=document.getElementById("ee_dayList");
+    var prog=document.getElementById("ee_dayProgress");
+    if(!box) return;
+    function renderProg(){
+      if(!prog) return;
+      var n=done.length;
+      prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+    }
+    box.innerHTML=data.map(function(r){
+      var id=r[0], d=done.indexOf(id)>=0;
+      return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+        '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+        '<div class="no">'+id+'</div>'+
+        '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+    }).join("");
+    renderProg();
+    box.addEventListener("change", function(e){
+      var cb=e.target;
+      if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+      var id=cb.getAttribute("data-day");
+      var row=cb.closest(".day");
+      if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+      else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+      saveDays(done); renderProg();
+    });
+  }catch(e){
+    var b=document.getElementById("ee_dayList");
+    if(b){ b.innerHTML='<div class="day"><div class="body"><div class="task">逐日任务加载失败，按上方 10 个模块顺序复习即可。</div></div></div>'; }
+  }
+})();
+
+/* ===== 计算机网络基础 scripts ===== */
+(function(){
+  var KEY="zsb_net_checkins";
+  var box=document.getElementById("net_todayCheck");
+  var st=document.getElementById("net_stats");
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  var data=load();
+  function render(){
+    if(box) box.checked=!!data[today()];
+    var n=0,k;
+    for(k in data){ if(data[k]) n++; }
+    if(st) st.textContent="累计打卡 "+n+" 天";
+  }
+  if(box){
+    box.addEventListener("change",function(){
+      data[today()]=box.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+      render();
+    });
+  }
+  render();
+})();
+
+
+(function(){
+  var data=[
+    ["D1","①概述","网络发展、概念、分类（按范围/拓扑）、组成","能说清 LAN/MAN/WAN 区别"],
+    ["D2","①概述","电路交换与存储转发包交换的概念及特点","会比较两种交换方式的优缺点"],
+    ["D3","①概述","协议、层次、接口；OSI 七层与 TCP-IP 四层及各层功能","能默写两层体系对应关系"],
+    ["D4","②物理层","物理层与物理协议基本概念；数据通信基础（码元、带宽、速率）","认得术语并换算速率"],
+    ["D5","②物理层","传输介质类型及主要特性（双绞线/同轴/光纤/无线）","会说清各介质适用场景"],
+    ["D6","②物理层","数据编码类型与基本方法（曼彻斯特、差分曼彻斯特、NRZ）","认得出编码波形"],
+    ["D7","②物理层","多路复用分类与特点（频分/时分/波分/码分）；本章复盘","会区分四种复用 + 小测"],
+    ["D8","③链路层","数据链路层功能与服务（成帧、差错控制、流量控制）","会背三大功能"],
+    ["D9","③链路层","差错控制方法：奇偶校验、CRC 循环冗余校验","会算校验位与 CRC 余数"],
+    ["D10","③链路层","CSMA/CD 工作原理（载波监听、冲突检测、退避重发）","能完整讲清工作过程"],
+    ["D11","③链路层","ARP 协议：同网段与跨网段的解析过程","会画 ARP 请求与应答"],
+    ["D12","③链路层","交换机工作原理、MAC 地址表、转发与泛洪","能说清收到帧后怎么处理"],
+    ["D13","③链路层","虚拟局域网 VLAN 原理、access 口与 trunk 口","理解 VLAN 隔离广播域"],
+    ["D14","③链路层","二层交换机基本配置思路（建 VLAN、端口划分、trunk）；本章复盘","会口述配置步骤 + 小测"],
+    ["D15","④网络层","网络层功能与服务；IP 协议与 IP 数据报格式","能说清路由转发做什么"],
+    ["D16","④网络层","IP 地址分类 A/B/C/D/E、私有地址、特殊地址","会判地址类别与可用性"],
+    ["D17","④网络层","子网掩码与子网划分核心算法（求网络号、广播地址）","会由 IP + 掩码算网络号"],
+    ["D18","④网络层","子网划分实战：等长子网、可用主机数、可用地址范围","会给部门划子网并写出范围"],
+    ["D19","④网络层","变长子网掩码思路；按主机数反推掩码","会按需求选掩码"],
+    ["D20","④网络层","IP 路由与路由表、直连/静态/默认路由","会读路由表选下一跳"],
+    ["D21","④网络层","IPv4 与 IPv6 区别（地址长度、表示法、首部简化）","会说清三条主要区别"],
+    ["D22","④网络层","路由器工作原理；NAT 与 ICMP（了解）","理解私有地址如何转公网"],
+    ["D23","④网络层","路由选择协议 RIP 与 OSPF（了解，距离矢量 vs 链路状态）","会区分两者特点"],
+    ["D24","④网络层","排障工具 ping、traceroute 用法与结果判读；路由器/三层交换机配置思路；本章复盘","会用 ping 定位故障层 + 小测"],
+    ["D25","⑤传输层","传输层功能与服务、端口号与复用分用","会说清端口的作用"],
+    ["D26","⑤传输层","TCP 连接管理：三次握手、四次挥手、状态与序号","会完整画握手挥手图"],
+    ["D27","⑤传输层","UDP 协议特点（无连接、不可靠、首部简单）与 TCP 对比","会做 TCP/UDP 对比表"],
+    ["D28","⑤传输层","TCP 流量控制（滑动窗口）与拥塞控制（了解）","认得窗口怎么变"],
+    ["D29","⑤传输层","传输层综合对比与真题小练；本章复盘","判断题正确率 80% 以上 + 小测"],
+    ["D30","⑥应用层","DNS：域名层次结构、递归与迭代解析过程","会讲清一次域名解析流程"],
+    ["D31","⑥应用层","WWW 与 HTTP：URL、请求响应过程、常见状态码","会说 HTTP 取网页全过程"],
+    ["D32","⑥应用层","FTP、电子邮件（SMTP/POP3/IMAP）、DHCP（了解）","认得各协议用途与角色"],
+    ["D33","⑥应用层","常用服务端口号（20/21、22、23、25、53、67/68、80、110、143、443、3389）","能默写全部端口号"],
+    ["D34","⑥应用层","应用层综合 + 考纲 VLAN/DHCP 应用题拆解；基础阶段总复盘","会答 DHCP/回环/trunk 类填空 + 34 天回顾"]
+  ];
+  var DAY_KEY="zsb_net_day_checks";
+  function loadDays(){ try{ return JSON.parse(localStorage.getItem(DAY_KEY)||"[]"); }catch(e){ return []; } }
+  function saveDays(a){ localStorage.setItem(DAY_KEY, JSON.stringify(a)); }
+  var done=loadDays();
+  var box=document.getElementById("net_dayList");
+  var prog=document.getElementById("net_dayProgress");
+  if(!box) return;
+  function renderProg(){
+    if(!prog) return;
+    var n=done.length;
+    prog.textContent="已完成 "+n+" / "+data.length+" 天"+(n===data.length?" · 全部完成！":"");
+  }
+  box.innerHTML=data.map(function(r){
+    var id=r[0], d=done.indexOf(id)>=0;
+    return '<div class="day'+(d?' done':'')+'" data-day="'+id+'">'+
+      '<input type="checkbox" class="day-check" data-day="'+id+'"'+(d?' checked':'')+'>'+
+      '<div class="no">'+id+'</div>'+
+      '<div class="body"><div class="task">'+r[2]+'<span class="tag">'+r[1]+'</span></div><div class="pass">过关：'+r[3]+'</div></div></div>';
+  }).join("");
+  renderProg();
+  box.addEventListener("change", function(e){
+    var cb=e.target;
+    if(!cb||!cb.classList||!cb.classList.contains("day-check")) return;
+    var id=cb.getAttribute("data-day");
+    var row=cb.closest(".day");
+    if(cb.checked){ if(done.indexOf(id)<0) done.push(id); if(row) row.classList.add("done"); }
+    else{ done=done.filter(function(x){return x!==id;}); if(row) row.classList.remove("done"); }
+    saveDays(done); renderProg();
+  });
+})();
+
+
+/* ===== 每日打卡 ===== */
+(function(){
+  var SUBS = [
+    {id:'math',  name:'数学',           short:'数学',  emoji:'📐', color:'#3B6FD4', soft:'rgba(155,187,244,0.24)', key:'zsb_math_checkins',  padded:true},
+    {id:'eng',   name:'英语',           short:'英语',  emoji:'📖', color:'#A9485F', soft:'rgba(232,168,186,0.24)', key:'zsb_eng_checkins',   padded:false},
+    {id:'clang', name:'C 语言程序设计', short:'C 语言', emoji:'💻', color:'#C2703A', soft:'rgba(232,178,140,0.26)', key:'zsb_clang_checkins', padded:false},
+    {id:'ee',    name:'电工电子基础',   short:'电工',  emoji:'⚡', color:'#2F8F83', soft:'rgba(148,212,208,0.24)', key:'zsb_ee_checkins',    padded:true},
+    {id:'net',   name:'计算机网络基础', short:'网络',  emoji:'🌐', color:'#5B5BD6', soft:'rgba(170,170,235,0.26)', key:'zsb_net_checkins',   padded:false}
+  ];
+  var WD = ['周日','周一','周二','周三','周四','周五','周六'];
+  var listEl = document.getElementById('ckList');
+  var histEl = document.getElementById('ckHistory');
+  if(!listEl || !histEl) return;
+
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmt(d, padded){
+    var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+    return padded ? (y + '-' + pad2(m) + '-' + pad2(dd)) : (y + '-' + m + '-' + dd);
+  }
+  function load(key){
+    try{ return JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){ return null; }
+  }
+  function isArr(v){ return Object.prototype.toString.call(v) === '[object Array]'; }
+  function hasDate(s, d){
+    var raw = load(s.key);
+    if(!raw) return false;
+    if(isArr(raw)) return raw.indexOf(fmt(d, true)) >= 0 || raw.indexOf(fmt(d, false)) >= 0;
+    return !!raw[fmt(d, s.padded)];
+  }
+  function totalDays(s){
+    var raw = load(s.key);
+    if(!raw) return 0;
+    if(isArr(raw)) return raw.length;
+    var n = 0, k;
+    for(k in raw){ if(raw[k]) n++; }
+    return n;
+  }
+  function boxOf(id){ return document.getElementById(id + '_todayCheck'); }
+  function isDone(s){ var b = boxOf(s.id); return !!(b && b.checked); }
+  function fireChange(el){
+    var ev;
+    try{ ev = new Event('change', {bubbles: true}); }
+    catch(e){ ev = document.createEvent('Event'); ev.initEvent('change', true, true); }
+    if(el.dispatchEvent) el.dispatchEvent(ev);
+  }
+
+  function buildList(){
+    var html = '';
+    SUBS.forEach(function(s){
+      html += '<div class="ck-row" data-sub="' + s.id + '" style="--c:' + s.color + ';--cs:' + s.soft + ';">' +
+        '<input type="checkbox" class="ck-check" data-sub="' + s.id + '" aria-label="' + s.name + ' 今日已复习">' +
+        '<span class="ck-emoji" aria-hidden="true">' + s.emoji + '</span>' +
+        '<span class="ck-name">' + s.name + '</span>' +
+        '<span class="ck-total" data-total="' + s.id + '"></span>' +
+        '<a class="ck-go" href="#' + s.id + '">进入 →</a>' +
+        '</div>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  function renderHistory(today){
+    var days = [], i;
+    for(i = 6; i >= 0; i--){
+      days.push(new Date(today.getFullYear(), today.getMonth(), today.getDate() - i));
+    }
+    var head = '<tr><th></th>';
+    days.forEach(function(d){
+      var isToday = fmt(d, true) === fmt(today, true);
+      head += '<th class="' + (isToday ? 'today' : '') + '">' + (d.getMonth() + 1) + '/' + d.getDate() +
+        '<br>' + (isToday ? '今天' : WD[d.getDay()]) + '</th>';
+    });
+    head += '</tr>';
+    var body = '';
+    SUBS.forEach(function(s){
+      body += '<tr><th><span class="ck-dot" style="background:' + s.color + '"></span>' + s.short + '</th>';
+      days.forEach(function(d){
+        var on = hasDate(s, d);
+        var isToday = fmt(d, true) === fmt(today, true);
+        body += '<td class="' + (on ? 'on' : 'off') + (isToday ? ' today' : '') + '">' + (on ? '●' : '○') + '</td>';
+      });
+      body += '</tr>';
+    });
+    histEl.innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+  }
+
+  function refresh(){
+    var now = new Date();
+    var n = 0, sumDays = 0;
+    SUBS.forEach(function(s){
+      var done = isDone(s);
+      if(done) n++;
+      var t = totalDays(s);
+      sumDays += t;
+      var row = listEl.querySelector('.ck-row[data-sub="' + s.id + '"]');
+      var cb = row ? row.querySelector('.ck-check') : null;
+      if(cb) cb.checked = done;
+      if(row) row.classList.toggle('done', done);
+      var tot = listEl.querySelector('[data-total="' + s.id + '"]');
+      if(tot) tot.textContent = '累计 ' + t + ' 天';
+    });
+    var dateEl = document.getElementById('ckDate');
+    if(dateEl) dateEl.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · ' + WD[now.getDay()];
+    var numEl = document.getElementById('ckTodayNum');
+    var pctEl = document.getElementById('ckPct');
+    var barEl = document.getElementById('ckBarFill');
+    var subEl = document.getElementById('ckSumSub');
+    var ring = document.getElementById('ckRing');
+    var pct = Math.round(n / SUBS.length * 100);
+    if(numEl) numEl.textContent = n + ' / ' + SUBS.length + ' 科';
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(barEl) barEl.style.width = pct + '%';
+    if(ring) ring.style.setProperty('--pct', pct + '%');
+    if(subEl) subEl.textContent = n === SUBS.length ? '今日五科全部完成，太棒了！' :
+      (n === 0 ? '点下面勾选今天已复习的科目，记录与各科页面同步' : '还差 ' + (SUBS.length - n) + ' 科完成今日打卡');
+    renderHistory(now);
+    var ckToday = document.querySelector('[data-ck-today]');
+    var ckTotal = document.querySelector('[data-ck-total]');
+    if(ckToday) ckToday.textContent = '今日已打卡 ' + n + ' / ' + SUBS.length + ' 科';
+    if(ckTotal) ckTotal.textContent = '累计打卡 ' + sumDays + ' 天次';
+  }
+
+  function onToggle(cb){
+    var id = cb.getAttribute('data-sub');
+    var b = boxOf(id);
+    if(b && b.checked !== cb.checked){
+      b.checked = cb.checked;
+      fireChange(b);
+    }
+    refresh();
+    if(window.__zsbRefreshHome) window.__zsbRefreshHome();
+  }
+
+  buildList();
+
+  listEl.addEventListener('change', function(e){
+    var cb = e.target;
+    if(cb && cb.classList && cb.classList.contains('ck-check')) onToggle(cb);
+  });
+  listEl.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('a')) return;
+    var row = e.target && e.target.closest ? e.target.closest('.ck-row') : null;
+    if(!row) return;
+    var cb = row.querySelector('.ck-check');
+    if(!cb || e.target === cb) return;
+    cb.checked = !cb.checked;
+    onToggle(cb);
+  });
+  SUBS.forEach(function(s){
+    var b = boxOf(s.id);
+    if(b) b.addEventListener('change', refresh);
+  });
+  window.addEventListener('hashchange', refresh);
+  window.__zsbCheckinRefresh = refresh;
+  refresh();
+})();
+
+/* ===== 总览 / 路由 ===== */
+(function(){
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.subject-panel'));
+  var home = document.getElementById('home');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#topbar a[data-nav]'));
+  var pref = ['clang','math','eng','ee','net'];
+
+  function fillHome(){
+    pref.forEach(function(p){
+      var stat = document.querySelector('[data-stat="' + p + '"]');
+      var prog = document.querySelector('[data-prog="' + p + '"]');
+      var sEl = document.getElementById(p + '_stats');
+      var pEl = document.getElementById(p + '_dayProgress');
+      var cb = document.getElementById(p + '_todayCheck');
+      if(stat){
+        var txt = sEl ? sEl.innerHTML.replace(/<br\s*\/?>/gi,' · ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() : '';
+        stat.textContent = (cb && cb.checked ? '今日已打卡 ✓' : '今日未打卡') + (txt ? ' · ' + txt : '');
+      }
+      if(prog){
+        prog.textContent = pEl ? pEl.textContent.trim() : '';
+      }
+    });
+  }
+  window.__zsbRefreshHome = fillHome;
+
+  function show(panelId, anchorId){
+    var found = false;
+    panels.forEach(function(p){
+      var on = p.id === panelId;
+      p.classList.toggle('active', on);
+      if(on) found = true;
+    });
+    home.classList.toggle('active', !found);
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-nav') === (found ? panelId : 'home'));
+    });
+    if(!found){
+      window.scrollTo(0, 0);
+      fillHome();
+      return;
+    }
+    if(anchorId && anchorId !== panelId){
+      var el = document.getElementById(anchorId);
+      if(el){ el.scrollIntoView({block:'start'}); return; }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function route(){
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if(!h || h === 'home'){ show(null, null); return; }
+    var el = document.getElementById(h);
+    if(!el){ show(null, null); return; }
+    var panel = el.closest ? el.closest('.subject-panel') : null;
+    if(panel){ show(panel.id, el.id); return; }
+    show(null, null);
+  }
+
+  window.addEventListener('hashchange', route);
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ fillHome(); route(); });
+  }else{
+    fillHome(); route();
+  }
+})();
+
+</script>
+</body>
+</html>
