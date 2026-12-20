@@ -2,8 +2,8 @@
 
 一个纯静态、单文件的专升本备考复习清单网页：把 **数学、英语、C 语言程序设计、电工电子基础、计算机网络基础** 五科复习清单和「每日打卡」合并到一个页面，带顶部导航、打卡同步、学习网站/AI 工具快捷入口，手机 / 平板 / 电脑均可直接打开使用。
 
-> 在线预览：把仓库里的 `广西专升本复习总览.html` 下载后双击即可离线使用（无需服务器、无需构建、无外部依赖）。
-> 也可以在 GitHub Pages 中发布后直接访问。
+> **在线预览**：<https://chenrunqiang.github.io/guangxi-zhuanshengben-review/>
+> 也可以把仓库里的 `广西专升本复习总览.html` 下载后双击离线使用（无需服务器、无需构建、无外部依赖）。
 
 ## 功能
 
@@ -26,6 +26,7 @@
 ├── 广西专升本电工电子基础复习清单.html  # 原始单科清单
 ├── 广西专升本计算机网络基础复习清单.html # 原始单科清单（已含每日一读附录）
 ├── 广西专升本计算机网络基础-每日一读.html # 每日一读独立版
+├── index.html                      # 自动跳转到复习总览（供 GitHub Pages 根路径访问）
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -37,10 +38,11 @@
 2. 用任意现代浏览器打开 `广西专升本复习总览.html`。
 3. 打卡与逐日勾选记录保存在本机浏览器的 `localStorage` 中；换浏览器 / 设备不会同步，清除浏览器数据会丢失记录。
 
-### 发布到 GitHub Pages（可选）
+### GitHub Pages 在线预览
 
-仓库 Settings → Pages → Source 选择分支（如 `main`），目录选 `/ (root)`，保存后即可通过 `https://<你的用户名>.github.io/<仓库名>/广西专升本复习总览.html` 访问。
-（可把 `index.html` 复制或重命名为 `广西专升本复习总览.html` 以支持根路径访问，本仓库保留中文文件名以便直接使用。）
+仓库已启用 GitHub Pages（`main` 分支根目录），并通过 `index.html` 自动跳转到主页面：
+
+<https://chenrunqiang.github.io/guangxi-zhuanshengben-review/>
 
 ## 贡献
 
